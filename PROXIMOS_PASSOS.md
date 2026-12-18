@@ -7,6 +7,7 @@ Atualizado em 2026-12-18. Método: **quick win a quick win**, passos pequenos e 
 Referências escolhidas (só mecânica e tema, nunca nomes ou arte): **Detroit: Become Human (principal)**, GTA V, Dark Souls, Duna, Cyberpunk 2077. Chrono Trigger: só referência, nada por enquanto.
 
 1. [x] **Humanoides viram androides + primeira discussão.** Feito: Sentinela, Ferro e nêmesis são androides; drones seguem robôs. Fala da ECO e cena "Ferro quer conversar" (guarda `S.postura`).
+1d. [x] **Andar pela nave** (2026-12-18, pedido do usuário): a Vagalume é um mapa em primeira pessoa com 6 salas (cabine, comando, ponte, oficina, hangar, núcleo da ECO). `E` perto de algo abre o que já existia (espelho → aparência, mesa → plano, quadro → hierarquia, bancada, Rosa, Ferro; a ECO fala). Marcador amarelo e linha no topo mostram o próximo passo; `M` ou o botão ≡ abre o menu antigo. **Falta teste humano** (escala, ritmo de andar, celular de verdade).
 1b. [x] **Androides com cara e tamanho de gente + interface clara** (2026-12-18, depois do primeiro teste do usuário): sprites 16×40 iguais a humanos, faíscas só quando atingidos; jogo ocupa a janela; nave com botão de próximo passo; quadro de assalto em 3 linhas; marcador de objetivo no mundo; HUD limpo; dicas na hora certa. **Falta teste humano** (sensação de controle, celular de verdade).
 1c. [x] **O espelho, 1º quick win: implantes com custo orgânico** (GDD seção 1.1). Bancada com % orgânico; ECO, Ferro e Rosa reagem. Próximos do espelho: hackear androide que pede para parar (escolha moral), Rosa e romance reagindo ao nível, árvore de habilidades com custo orgânico, Diretor como ponto extremo, final que depende de onde o jogador parou. Precisa de teste humano: o texto está bom? o custo faz diferença na hora de comprar?
 2. [x] **Equipe dividida e troca de personagem (estilo GTA V).** Feito: **Q** (ou Tab, 1/2/3) troca; **R** é a habilidade; **F** o equipamento. Kai, Rosa e Ferro jogáveis em pontos diferentes; quem fica parado segura a posição e atira. Falta: ECO jogável (câmeras), reviver colega caído, Kai sem habilidade própria (dar uma?), teste humano do equilíbrio entre os três.
@@ -40,7 +41,7 @@ Referências escolhidas (só mecânica e tema, nunca nomes ou arte): **Detroit: 
 - Os colegas não comentam o que acontece no assalto além de poucas falas de rádio.
 - Sem som nenhum; sem pausa; sem "novo jogo/apagar progresso"; sem ajuste de sensibilidade do mouse.
 - O equilíbrio dos três personagens (vida, cadência, dano) foi escolhido no olho; só a simulação sem navegador rodou.
-- A nave é um menu, não um lugar para andar.
+- ~~A nave é um menu, não um lugar para andar.~~ Resolvido em 2026-12-18: dá para **andar pela nave** (item 1d). Falta: cenas animadas da tripulação (Rosa e Ferro parados no lugar), sons e mais detalhes nas salas.
 - O artefato do claude.ai (público) precisa ser **atualizado a cada versão**; ele não acompanha o repositório sozinho.
 - Sem licença no repositório; GitHub Pages não ativado (ver "Distribuição").
 - `demo.html` passou de 1.800 linhas: separar por sistema (missão, telas, diálogos, dados) ou migrar para engine antes de crescer mais.

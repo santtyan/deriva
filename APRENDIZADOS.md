@@ -49,6 +49,15 @@ Sessão de 2026-12-18: do "Hello, World" à demo jogável.
 - **Publicado:** artefato do claude.ai atualizado (versão anterior ao espelho) e repositório no GitHub (commit `2fb0e32`, depois o do espelho e da documentação).
 - **Ainda sem teste humano:** equilíbrio entre os personagens, sensação da troca, celular de verdade, texto do espelho.
 
+## Aprendizados de andar pela nave
+
+- **Reaproveitar o motor em vez de copiar:** o laço das paredes e o desenho dos sprites saíram de `renderMissao` para `desenharParedes(p)` e `projetor(p)`; a missão e a nave usam os dois. A missão ficou idêntica (comparei foto antes e depois).
+- **Mundo ativo:** `celula`/`livre`/`mover` leem `mundo()`, que devolve `NV` (nave) quando `tela === "nave"` e `M` (missão) nas outras. O menu antigo virou a tela `menu` (atalho `M`).
+- **Objetos na nave** são sprites com colisão circular, não paredes; nomes e marcador do próximo passo vêm do mesmo `proj`.
+- **E ao trocar de tela:** `NV.eAnt = true` ao entrar, para o `E` que abriu uma tela não disparar outra de volta.
+- **Teste:** busca em largura prova que todo ponto é alcançável; andar 1.500 quadros com teclas provou que o jogador não sai do chão nem entra em objeto; cada ponto abre a tela certa.
+- **Foto pegou o que o teste não pega:** o botão Menu cobria a linha do próximo passo.
+
 ## Aprendizados da troca de personagem e do espelho
 
 - **Estado por personagem:** tudo que era do jogador (`vida`, `cd`, `dashT`, `escudo`, `qCd`) foi para cada membro de `M.time`; `M.jog` aponta para o ativo e quase todo o código antigo continuou valendo. Cuidado com o que "fica pendurado" ao trocar: um `dashT` não zerado deixava o colega invulnerável para sempre (agora zera em quem não é o ativo).

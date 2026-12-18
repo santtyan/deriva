@@ -55,6 +55,7 @@
   #nRet { width: 7.5em; height: 10em; }
   .radio { background: rgba(10, 30, 34, .9); border-left: 4px solid var(--ciano); padding: .6em .9em; margin: .6em 0 1em; max-width: 46em; }
   .radio b { color: var(--ciano); }
+  #nAndar { margin-bottom: .6em; }
   #t-nave { background: linear-gradient(rgba(13,10,20,.3), rgba(13,10,20,.82)); }
   .principal { display: block; width: 100%; text-align: left; font: inherit; color: #1b1208; background: var(--ocre); border: 0;
                border-radius: 6px; padding: .7em 1.2em; cursor: pointer; margin: .2em 0 .8em; }
@@ -174,6 +175,13 @@
   #hRadio.rosa b { color: var(--ocre); } #hRadio.rosa { border-color: var(--ocre); }
   #hHack { position: absolute; left: 50%; top: 58%; transform: translateX(-50%); width: 24cqw; height: .8em; background: rgba(0,0,0,.6); border: 2px solid var(--ciano); }
   #hHack div { height: 100%; background: var(--ciano); }
+  #hud.nave #hTime, #hud.nave #hHab, #hud.nave #hChefe, #hud.nave #hHack { display: none; }
+  #hNaveInfo { display: none; }
+  #hud.nave #hNaveInfo { display: flex; flex-direction: column; position: absolute; top: 2.5cqh; left: 2.5cqw; gap: .4em; align-items: flex-start; }
+  #hNaveT { background: rgba(0,0,0,.55); padding: .2em .7em; border-radius: 3px; color: #c9b8a6; font-size: .85em; }
+  #hMenu { pointer-events: auto; cursor: pointer; font: inherit; font-size: .85em; color: #ffe0b0; background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.3); border-radius: 3px; padding: .2em .7em; }
+  #hMenu kbd { margin-left: .3em; }
+  #jogo.naveAndar #tTiro, #jogo.naveAndar #tDash, #jogo.naveAndar #tQ, #jogo.naveAndar #tR, #jogo.naveAndar #tF { display: none; }
   #hDica { position: absolute; left: 0; right: 0; top: 62%; text-align: center; color: var(--ocre); text-shadow: 0 1px 0 #000; font-weight: 600; }
   .tela.on.painelMissao { display: grid; place-items: center; text-align: center; background: rgba(10, 8, 5, .84); }
   .painelMissao p { margin: .35em 0; }
@@ -238,6 +246,7 @@
         <canvas id="nRet" class="retrato" width="24" height="32"></canvas>
       </div>
       <div class="radio" id="nEco"></div>
+      <button class="cartao" data-ir="nave" id="nAndar"><b>◀ Andar pela nave</b><span>voltar ao primeira pessoa</span></button>
       <button class="principal" id="nPrincipal"><b id="nPrincipalT"></b><span id="nPrincipalD"></span></button>
       <div class="secundarios">
         <button class="cartao" data-ir="ranking"><b>Hierarquia</b><span id="nNem"></span></button>
@@ -287,6 +296,7 @@
       <div id="hChefe" hidden><span id="hChefeNome"></span><div class="barra"><div id="hChefeBarra"></div></div></div>
       <div id="hHack" hidden><div id="hHackBarra"></div></div>
       <div id="hDica"></div>
+      <div id="hNaveInfo"><span id="hNaveT"></span><button id="hMenu" type="button">≡ Menu <kbd>M</kbd></button></div>
       <div id="hRadio" hidden><b id="hRadioQuem"></b> <span id="hRadioTxt"></span></div>
     </div>
 
@@ -484,12 +494,18 @@
   // =====================================================================
   let tela = "", voltarCriacao = "nave";
   function irPara(id) {
+    const anterior = tela;
     tela = id;
-    document.querySelectorAll(".tela").forEach((t) => t.classList.toggle("on", t.id === "t-" + (id === "ferro" ? "rosa" : id)));   // a cena do Ferro usa a mesma tela de diálogo da Rosa
-    $("hud").hidden = id !== "missao";
-    $("jogo").classList.toggle("mirando", id === "missao");
+    const secao = id === "ferro" ? "rosa" : id === "menu" ? "nave" : id;   // a cena do Ferro usa a tela de diálogo da Rosa; o menu é o antigo t-nave
+    document.querySelectorAll(".tela").forEach((t) => t.classList.toggle("on", t.id === "t-" + secao && id !== "nave"));
+    $("hud").hidden = id !== "missao" && id !== "nave";
+    $("hud").classList.toggle("nave", id === "nave");
+    $("jogo").classList.toggle("mirando", id === "missao" || id === "nave");
+    $("jogo").classList.toggle("naveAndar", id === "nave");
+    if (id !== "missao" && id !== "nave") { mouse.down = false; try { if (document.exitPointerLock && document.pointerLockElement) document.exitPointerLock(); } catch (e) { /* nada */ } }
     if (id === "criacao") renderCriacao();
-    if (id === "nave") renderNave();
+    if (id === "nave") entrarNave(anterior);
+    if (id === "menu") renderNave();
     if (id === "ranking") renderRanking();
     if (id === "plano") renderPlano();
     if (id === "bancada") renderBancada();
@@ -531,16 +547,22 @@
   });
 
   // ---------- nave ----------
-  function renderNave() {
+  function falaEco() {
     const n = S.nem, nome = S.perfil.nome;
-    $("nCred").textContent = S.creditos;
-    retratoJogador($("nRet"), S.perfil, S.implantes);
     let eco;
     if (S.assaltos === 0) eco = "Tudo pronto, " + nome + ". O cofre da Doca 7 guarda um núcleo de dados, e quem o protege é " + nomeNem() + ".";
     else if (n.ultimo === "venceu") eco = nomeNem() + " subiu para " + n.posto + " às suas custas. Cuidado, " + nome + ".";
     else if (n.ultimo === "derrotado") eco = nomeNem() + " vai voltar, " + nome + ". A Halvard não desperdiça ninguém.";
     else eco = nomeNem() + " ficou obcecado por você, " + nome + ".";
     if (nivelCorpo() > S.espelhoEco) { eco = ECO_CORPO[nivelCorpo()](nome); S.espelhoEco = nivelCorpo(); salvar(); }   // a ECO comenta cada nível novo do seu corpo
+    return eco;
+  }
+  // o menu da nave (atalho com M): mesmos destinos de quando se anda pela Vagalume
+  function renderNave() {
+    const n = S.nem;
+    $("nCred").textContent = S.creditos;
+    retratoJogador($("nRet"), S.perfil, S.implantes);
+    const eco = (NV && NV.ultimaEco) || falaEco();
     $("nEco").innerHTML = "<b>ECO:</b> " + esc(eco);
     // o botão grande sempre mostra o próximo passo
     let alvo = "plano", titulo = S.assaltos === 0 ? "▶ Planejar o assalto" : "▶ Tentar a Doca 7 de novo", desc = S.assaltos === 0 ? "Núcleo de dados no cofre da Doca 7." : "A segurança da Doca 7 foi reforçada.";
@@ -843,16 +865,18 @@
   ];
   const MW = MAPA_BASE[0].length, MH = MAPA_BASE.length;
   const PORTA = { x: 14, y: 8 };
-  const COR = { "1": [74, 96, 140], "2": [196, 143, 74], "3": [138, 102, 52], "D": [190, 60, 50] };
+  const COR = { "1": [74, 96, 140], "2": [196, 143, 74], "3": [138, 102, 52], "D": [190, 60, 50], "P": [150, 118, 96], "W": [16, 18, 46] };   // P = painel quente e W = janela (só na nave)
 
   let M = null;                    // estado da missão
+  let NV = null;                   // mundo da nave (andar pela Vagalume); guarda a posição ao entrar em outras telas
+  const mundo = () => (tela === "nave" ? NV : M);   // o mapa ativo: a nave quando se anda por ela, senão a missão
   const teclas = {}, mouse = { down: false };
   let travado = false;
   const zbuf = new Float32Array(W).fill(99);
 
   const celula = (x, y) => {
-    const cx = Math.floor(x), cy = Math.floor(y);
-    return (cx < 0 || cy < 0 || cx >= MW || cy >= MH) ? "1" : M.mapa[cy][cx];
+    const cx = Math.floor(x), cy = Math.floor(y), mp = mundo().mapa;
+    return (cx < 0 || cy < 0 || cy >= mp.length || cx >= mp[0].length) ? "1" : mp[cy][cx];
   };
   const livre = (x, y, r) => celula(x - r, y - r) === "." && celula(x + r, y - r) === "." && celula(x - r, y + r) === "." && celula(x + r, y + r) === ".";
   function mover(o, dx, dy, r) {
@@ -950,6 +974,7 @@
   }
   function iniciarMissao() {
     const p = S.plano;
+    if (NV) NV.reaparecer = true;                                           // ao voltar do assalto, a nave começa no corredor
     // equipe dividida: Kai entra pelo noroeste, Rosa vigia o nordeste, Ferro guarda a escotilha de fuga
     const time = [novoMembro("kai", 2.5, 2.5, 0), novoMembro("rosa", 21.5, 1.5, 2.5), novoMembro("ferro", 5.5, 12.5, -2.0)];
     M = {
@@ -1026,6 +1051,10 @@
   addEventListener("keydown", (e) => {
     if (e.target.tagName === "INPUT") return;
     const k = e.key.toLowerCase();
+    if (tela === "nave") {
+      if (k === " " || k === "tab" || k.startsWith("arrow")) e.preventDefault();
+      if (k === "m" && !e.repeat) { teclas[k] = false; irPara("menu"); return; }
+    }
     if (tela === "missao") {
       if (k === " " || k === "tab" || k.startsWith("arrow")) e.preventDefault();
       if (M && M.estado === "intro" && k === "enter") comecarMissao();
@@ -1041,6 +1070,7 @@
   addEventListener("keyup", (e) => { teclas[e.key.toLowerCase()] = false; });
   addEventListener("blur", () => { for (const k in teclas) teclas[k] = false; mouse.down = false; });
   cv.addEventListener("mousedown", () => {
+    if (tela === "nave") { if (!travado) pedirMouse(); return; }
     if (tela !== "missao" || !M || M.estado !== "jogando") return;
     if (!travado) pedirMouse();
     mouse.down = true;
@@ -1048,6 +1078,7 @@
   addEventListener("mouseup", () => { mouse.down = false; });
   cv.addEventListener("contextmenu", (e) => e.preventDefault());
   addEventListener("mousemove", (e) => {
+    if (tela === "nave" && NV && travado) { NV.jog.ang += e.movementX * 0.0022; return; }
     if (tela !== "missao" || !M || M.estado !== "jogando") return;
     if (travado) M.jog.ang += e.movementX * 0.0022;
   });
@@ -1085,8 +1116,10 @@
     olhar = { id: e.pointerId, x: e.clientX };
   });
   zOlhar.addEventListener("pointermove", (e) => {
-    if (!olhar || e.pointerId !== olhar.id || !M || M.estado !== "jogando") return;
-    M.jog.ang += (e.clientX - olhar.x) * 0.0075; olhar.x = e.clientX;
+    if (!olhar || e.pointerId !== olhar.id) return;
+    const alvo = tela === "nave" && NV ? NV.jog : (M && M.estado === "jogando" ? M.jog : null);
+    if (!alvo) return;
+    alvo.ang += (e.clientX - olhar.x) * 0.0075; olhar.x = e.clientX;
   });
   const soltarOlhar = (e) => { if (olhar && e.pointerId === olhar.id) olhar = null; };
   zOlhar.addEventListener("pointerup", soltarOlhar); zOlhar.addEventListener("pointercancel", soltarOlhar);
@@ -1096,7 +1129,7 @@
     b.addEventListener("pointerdown", (e) => {
       e.preventDefault();
       try { b.setPointerCapture(e.pointerId); } catch (_) { /* nada */ }
-      if (M && M.estado === "jogando") apertar();
+      if ((M && M.estado === "jogando" && tela === "missao") || tela === "nave") apertar();
       b.classList.add("ap");
     });
     const fim = () => { if (soltar) soltar(); b.classList.remove("ap"); };
@@ -1525,13 +1558,9 @@
   // =====================================================================
   //  DESENHO
   // =====================================================================
-  function renderMissao() {
-    const p = M.jog;
-    g.save();
-    if (M.tremor > 0) g.translate(Math.round(Math.random() * 4 - 2), Math.round(Math.random() * 4 - 2));
-    g.drawImage(fundoMissao, 0, 0);
+  // ----- motor compartilhado: paredes e sprites em primeira pessoa (missão e nave) -----
+  function desenharParedes(p) {
     const dirX = Math.cos(p.ang), dirY = Math.sin(p.ang), plX = -dirY * PL, plY = dirX * PL;
-
     for (let x = 0; x < W; x++) {
       const cam = 2 * x / W - 1, rdx = dirX + plX * cam, rdy = dirY + plY * cam;
       let mx = Math.floor(p.x), my = Math.floor(p.y);
@@ -1551,17 +1580,42 @@
       let wx = lado === 0 ? p.y + dist * rdy : p.x + dist * rdx; wx -= Math.floor(wx);
       let sh = (lado ? 0.7 : 1) * Math.max(0.2, 1 - dist / 13);
       let b = COR[tipo];
-      if (tipo === "D") b = (wx * 6) % 1 < 0.5 ? [220, 180, 50] : [60, 40, 40];
+      if (tipo === "W") { /* janela: estrelas abaixo */ }
+      else if (tipo === "D") b = (wx * 6) % 1 < 0.5 ? [220, 180, 50] : [60, 40, 40];
       else if ((wx * 4) % 1 < 0.05) sh *= 0.7;
       g.fillStyle = `rgb(${b[0] * sh | 0},${b[1] * sh | 0},${b[2] * sh | 0})`;
       const topo = Math.floor(H / 2 - alt / 2);
       g.fillRect(x, topo, 1, Math.ceil(alt));
+      if (tipo === "W") { g.fillStyle = "#e8ecff"; for (let k = 0; k < 3; k++) { const f = (wx * (31 + k * 17) + k * 0.37) % 1; if (f < 0.07) g.fillRect(x, topo + alt * ((wx * 91 + k * 0.31) % 1), 1, 1); } }
       g.fillStyle = `rgba(255,255,255,${0.1 * sh})`; g.fillRect(x, topo + alt * 0.12, 1, Math.max(1, alt * 0.04));
     }
-
-    // sprites
+  }
+  function projetor(p) {
+    const dirX = Math.cos(p.ang), dirY = Math.sin(p.ang), plX = -dirY * PL, plY = dirX * PL;
     const inv = 1 / (plX * dirY - dirX * plY);
     const proj = (wx, wy) => { const sx = wx - p.x, sy = wy - p.y; return { tx: inv * (dirY * sx - dirX * sy), ty: inv * (-plY * sx + plX * sy) }; };
+    const colunas = (spr, it, alt, elev) => {
+      const esc0 = ESC / it.ty, cx = W / 2 * (1 + it.tx / it.ty), chao = H / 2 + esc0 / 2 - esc0 * elev;
+      const tam = esc0 * alt, topo = chao - tam, larg = tam * spr.width / spr.height, x0 = cx - larg / 2;
+      for (let x = Math.max(0, Math.floor(x0)); x < Math.min(W, Math.floor(x0 + larg)); x++) {
+        if (it.ty >= zbuf[x]) continue;
+        g.drawImage(spr, Math.floor((x - x0) / larg * spr.width), 0, 1, spr.height, x, topo, 1, tam);
+      }
+    };
+    return { proj, colunas };
+  }
+
+  function renderMissao() {
+    const p = M.jog;
+    g.save();
+    if (M.tremor > 0) g.translate(Math.round(Math.random() * 4 - 2), Math.round(Math.random() * 4 - 2));
+    g.drawImage(fundoMissao, 0, 0);
+    const dirX = Math.cos(p.ang), dirY = Math.sin(p.ang), plX = -dirY * PL, plY = dirX * PL;
+
+    desenharParedes(p);
+    const { proj, colunas } = projetor(p);
+
+    // sprites
     const lista = [];
     for (const e of M.inim) if (!e.morto) lista.push({ k: "e", e, ...proj(e.x, e.y) });
     for (const m of M.time) if (m !== p && !m.caido) lista.push({ k: "m", m, ...proj(m.x, m.y) });
@@ -1571,14 +1625,6 @@
     lista.push({ k: "s", spr: sprSaida(), alt: 0.9, elev: 0, ...proj(M.saida.x, M.saida.y) });
     lista.sort((a, b) => b.ty - a.ty);
 
-    const colunas = (spr, it, alt, elev) => {
-      const esc0 = ESC / it.ty, cx = W / 2 * (1 + it.tx / it.ty), chao = H / 2 + esc0 / 2 - esc0 * elev;
-      const tam = esc0 * alt, topo = chao - tam, larg = tam * spr.width / spr.height, x0 = cx - larg / 2;
-      for (let x = Math.max(0, Math.floor(x0)); x < Math.min(W, Math.floor(x0 + larg)); x++) {
-        if (it.ty >= zbuf[x]) continue;
-        g.drawImage(spr, Math.floor((x - x0) / larg * spr.width), 0, 1, spr.height, x, topo, 1, tam);
-      }
-    };
     for (const it of lista) {
       if (it.ty < 0.15) continue;
       if (it.k === "e") {
@@ -1720,6 +1766,173 @@
     }
   }
 
+
+  // =====================================================================
+  //  ANDAR PELA NAVE (a Vagalume em primeira pessoa; mesmo motor da missão)
+  // =====================================================================
+  // 1 casco · P parede interna · W janela · 2 caixas · . chão. Três salas em cima, corredor, três salas embaixo.
+  const MAPA_NAVE = [
+    "111111111111111111WWWWW11",
+    "1.....P.........P.......1",
+    "1.....P.........P.......1",
+    "1.....P.........P.......1",
+    "1PP..PPPPPP..PPPPPPP..PP1",
+    "1......................W1",
+    "1......................W1",
+    "1PP..PPPPPP..PPPPPPP..PP1",
+    "12....P.........P.......1",
+    "12....P.........P.......1",
+    "1.....P.........P.......1",
+    "1111111111111111111111111",
+  ];
+  const sprMesa = () => sprite("mesa", (R) => {
+    R("#2a2438", 4, 22, 3, 8); R("#2a2438", 25, 22, 3, 8); R("#3f3656", 2, 18, 28, 5); R("#5a4d7a", 2, 18, 28, 1);
+    R("rgba(79,209,255,.22)", 6, 5, 20, 13); R("#4fd1ff", 6, 17, 20, 1); R("#4fd1ff", 9, 9, 3, 1); R("#4fd1ff", 14, 7, 8, 1); R("#4fd1ff", 12, 12, 10, 1); R("#ffd24a", 20, 9, 2, 2);
+  });
+  const sprBancada = () => sprite("bancada", (R) => {
+    R("#2a2438", 3, 20, 3, 10); R("#2a2438", 26, 20, 3, 10); R("#6b5638", 1, 16, 30, 5); R("#8a7048", 1, 16, 30, 1);
+    R("#39404f", 5, 9, 6, 7); R("#c0392b", 6, 10, 4, 2); R("#59647c", 14, 11, 12, 5); R("#ffb454", 16, 7, 2, 4); R("#e8e8f0", 22, 8, 3, 3);
+  });
+  const sprEspelho = () => sprite("espelho", (R) => {
+    R("#6b5638", 1, 0, 14, 40); R("#9fd3e0", 3, 2, 10, 36); R("#d6f3fa", 4, 4, 3, 14); R("#7fb6c4", 8, 20, 4, 14);
+  }, 16, 40);
+  const sprQuadro = () => sprite("quadro", (R) => {
+    R("#1b1624", 2, 3, 28, 24); R("#c0392b", 2, 3, 28, 3); R("#d8c7b0", 5, 9, 14, 2); R("#d8c7b0", 5, 13, 20, 2); R("#d8c7b0", 5, 17, 11, 2); R("#d4a73a", 22, 9, 5, 2); R("#4a5a7a", 5, 21, 22, 2); R("#46506a", 14, 27, 4, 5);
+  });
+  const sprNucleoEco = (f) => sprite("eco" + f, (R) => {
+    R("#1f2a3a", 8, 24, 16, 8); R("#2f6f7a", 11, 6, 10, 18); R(f ? "#9ff6ff" : "#4fc3c8", 12, 8, 8, 14); R("#d6fbff", 14, 11, 4, 8); R("#1f2a3a", 8, 3, 16, 3);
+  });
+  const fundoNave = document.createElement("canvas"); fundoNave.width = W; fundoNave.height = H;
+  (function () {
+    const c = fundoNave.getContext("2d");
+    for (let y = 0; y < H / 2; y++) { const t = y / (H / 2); c.fillStyle = `rgb(${24 + t * 20 | 0},${20 + t * 18 | 0},${40 + t * 26 | 0})`; c.fillRect(0, y, W, 1); }
+    for (let y = H / 2; y < H; y++) { const t = (y - H / 2) / (H / 2); c.fillStyle = `rgb(${46 + t * 40 | 0},${38 + t * 32 | 0},${52 + t * 30 | 0})`; c.fillRect(0, y, W, 1); }
+  })();
+
+  function criarNave() {
+    NV = {
+      mapa: MAPA_NAVE.map((r) => r.split("")),
+      jog: { x: 2.5, y: 6.0, ang: 0, v: visualAliado("kai") },
+      pontos: [
+        { id: "espelho", nome: "Espelho", dica: "Mudar aparência", x: 3.5, y: 1.5, r: 0.3, ir: "criacao", spr: sprEspelho, alt: 0.8 },
+        { id: "mesa", nome: "Mesa de plano", dica: "Planejar o assalto", x: 10.2, y: 2.3, r: 0.4, ir: "plano", spr: sprMesa, alt: 0.65 },
+        { id: "quadro", nome: "Halvard", dica: "Ver a hierarquia da Halvard", x: 14.0, y: 1.5, r: 0.3, ir: "ranking", spr: sprQuadro, alt: 0.7, elev: 0.15 },
+        { id: "rosa", nome: "Rosa", dica: "Falar com a Rosa", x: 20.5, y: 1.8, r: 0.3, ir: "rosa", pessoa: "rosa", ang: Math.PI / 2 },
+        { id: "bancada", nome: "Bancada", dica: "Abrir a bancada de implantes", x: 12.0, y: 9.6, r: 0.45, ir: "bancada", spr: sprBancada, alt: 0.62 },
+        { id: "ferro", nome: "Ferro", dica: "Falar com o Ferro", x: 3.0, y: 9.3, r: 0.3, ir: "ferro", pessoa: "ferro", ang: -Math.PI / 4 },
+        { id: "eco", nome: "ECO", dica: "Ouvir a ECO", x: 20.5, y: 9.3, r: 0.35, acao: () => radioNave("ECO", falaEco(), true), spr: () => sprNucleoEco(Math.floor(performance.now() / 500) % 2), alt: 0.85 },
+      ],
+      tempo: 0, radioAtual: null, alvo: null, eAnt: false, ultimaEco: "", reaparecer: false,
+    };
+  }
+  function radioNave(quem, texto, guardar) {
+    NV.radioAtual = { quem, texto, t: 6 };
+    if (guardar) NV.ultimaEco = texto;
+  }
+  function entrarNave(anterior) {
+    if (!NV) criarNave();
+    if (NV.reaparecer) { Object.assign(NV.jog, { x: 5.0, y: 5.8, ang: 0 }); NV.reaparecer = false; }
+    for (const k in teclas) teclas[k] = false;
+    soltarJoy(); olhar = null;
+    if (anterior !== "menu") { NV.ultimaEco = falaEco(); radioNave("ECO", NV.ultimaEco); }
+    NV.eAnt = true;                                              // não repete o E que abriu a tela anterior
+  }
+  function proximoPasso() {
+    if (S.noite) return { id: "rosa", texto: "♥ A Rosa quer conversar" };
+    if (S.assaltos > 0 && !S.ferroFalou) return { id: "ferro", texto: "Ferro quer conversar" };
+    return { id: "mesa", texto: S.assaltos === 0 ? "▶ Planejar o assalto" : "▶ Tentar a Doca 7 de novo" };
+  }
+  function moverNave(o, dx, dy) {
+    const ok = (x, y) => livre(x, y, 0.2) && !NV.pontos.some((q) => Math.hypot(q.x - x, q.y - y) < q.r + 0.2);
+    if (ok(o.x + dx, o.y)) o.x += dx;
+    if (ok(o.x, o.y + dy)) o.y += dy;
+  }
+  function usarPonto(o) {
+    for (const k in teclas) teclas[k] = false;
+    if (o.ir) { if (o.ir === "criacao") voltarCriacao = "nave"; irPara(o.ir); }
+    else if (o.acao) o.acao();
+  }
+  function atualizarNave(dt) {
+    const p = NV.jog;
+    NV.tempo += dt;
+    if (NV.radioAtual) { NV.radioAtual.t -= dt; if (NV.radioAtual.t <= 0) NV.radioAtual = null; }
+    p.ang += ((teclas["arrowright"] ? 1 : 0) - (teclas["arrowleft"] ? 1 : 0)) * 2.4 * dt;
+    const dx = Math.cos(p.ang), dy = Math.sin(p.ang);
+    let fr = (teclas["w"] || teclas["arrowup"] ? 1 : 0) - (teclas["s"] || teclas["arrowdown"] ? 1 : 0);
+    let la = (teclas["d"] ? 1 : 0) - (teclas["a"] ? 1 : 0);
+    if (joy.ativo && Math.hypot(joy.x, joy.y) > 0.15) { fr = -joy.y; la = joy.x; }
+    const n = Math.max(1, Math.hypot(fr, la));
+    if (fr || la) moverNave(p, (fr * dx - la * dy) / n * 3 * dt, (fr * dy + la * dx) / n * 3 * dt);
+    let alvo = null, md = 1.8;
+    for (const o of NV.pontos) {
+      const d = Math.hypot(o.x - p.x, o.y - p.y), tol = d < 1.1 ? 1.1 : 0.55;
+      if (d < md && Math.abs(dif(Math.atan2(o.y - p.y, o.x - p.x), p.ang)) < tol) { alvo = o; md = d; }
+    }
+    NV.alvo = alvo;
+    const e = !!teclas["e"];
+    if (e && !NV.eAnt && alvo) usarPonto(alvo);
+    NV.eAnt = e;
+  }
+  function renderNave3D() {
+    const p = NV.jog;
+    g.drawImage(fundoNave, 0, 0);
+    desenharParedes(p);
+    const { proj, colunas } = projetor(p);
+    const prox = proximoPasso();
+    const lista = NV.pontos.map((o) => ({ o, ...proj(o.x, o.y) })).filter((it) => it.ty > 0.15).sort((a, b) => b.ty - a.ty);
+    for (const it of lista) {
+      const o = it.o;
+      if (o.pessoa) {
+        const frente = Math.abs(dif(Math.atan2(p.y - o.y, p.x - o.x), o.ang)) < 1.5 ? "f" : "c";
+        colunas(sprPessoa(visualAliado(o.pessoa), frente, false, false, false, "aliado"), it, o.pessoa === "ferro" ? 0.66 : 0.62, 0);
+      } else colunas(o.spr(), it, o.alt, o.elev || 0);
+      const esc0 = ESC / it.ty, sx = Math.round(W / 2 * (1 + it.tx / it.ty));
+      if (sx > 0 && sx < W && it.ty < zbuf[sx] && it.ty < 7) {                  // nome flutuante dos lugares e da tripulação
+        const sy = Math.round(H / 2 + esc0 / 2 - esc0 * ((o.pessoa ? 0.62 : o.alt + (o.elev || 0)) ) - 5);
+        g.font = "bold 7px sans-serif"; g.textAlign = "center";
+        g.fillStyle = o.id === prox.id ? "#ffd24a" : o.pessoa ? COR_MAPA[o.pessoa] : "rgba(255,255,255,.85)";
+        g.fillText(o.id === "rosa" && S.noite ? "Rosa ♥" : o.id === "ferro" && ((S.assaltos > 0 && !S.ferroFalou) || ferroEspelhoPendente()) ? "Ferro !" : o.nome, clamp(sx, 26, W - 26), sy - 2);
+      }
+    }
+    // marcador do próximo passo (losango sobre o ponto, ou seta na borda quando está fora da tela)
+    const al = NV.pontos.find((o) => o.id === prox.id), q = proj(al.x, al.y), d = Math.hypot(al.x - p.x, al.y - p.y);
+    if (d > 1.8) {
+      g.fillStyle = "#ffd24a";
+      if (q.ty > 0.2 && Math.abs(q.tx / q.ty) < 0.95) {
+        const sx = Math.round(W / 2 * (1 + q.tx / q.ty)), sy = clamp(Math.round(H / 2 - ESC / q.ty * 0.55), 22, H / 2);
+        g.beginPath(); g.moveTo(sx, sy - 5); g.lineTo(sx + 4, sy); g.lineTo(sx, sy + 5); g.lineTo(sx - 4, sy); g.closePath(); g.fill();
+      } else {
+        const dir = q.tx >= 0 ? 1 : -1, sx = dir > 0 ? W - 8 : 8, sy = H / 2;
+        g.beginPath(); g.moveTo(sx + 5 * dir, sy); g.lineTo(sx - 3 * dir, sy - 6); g.lineTo(sx - 3 * dir, sy + 6); g.closePath(); g.fill();
+      }
+    }
+    // mira pequena e minimapa
+    g.fillStyle = NV.alvo ? "#ffd24a" : "rgba(255,255,255,.7)"; g.fillRect(W / 2 - 1, H / 2 - 1, 2, 2);
+    const w3 = 3, mw = NV.mapa[0].length, mh = NV.mapa.length, m0x = W - mw * w3 - 4, m0y = 4;
+    g.fillStyle = "rgba(0,0,0,.55)"; g.fillRect(m0x - 1, m0y - 1, mw * w3 + 2, mh * w3 + 2);
+    for (let y = 0; y < mh; y++) for (let x = 0; x < mw; x++) {
+      const c = NV.mapa[y][x]; if (c === ".") continue;
+      g.fillStyle = c === "2" ? "#c48f4a" : c === "P" ? "#96766a" : c === "W" ? "#4f6fff" : "#4a608c";
+      g.fillRect(m0x + x * w3, m0y + y * w3, w3, w3);
+    }
+    for (const o of NV.pontos) { g.fillStyle = o.id === prox.id ? "#ffd24a" : o.pessoa ? COR_MAPA[o.pessoa] : "#d8c7b0"; g.fillRect(m0x + o.x * w3 - 1, m0y + o.y * w3 - 1, 2, 2); }
+    g.fillStyle = "#fff"; g.fillRect(m0x + p.x * w3 - 2, m0y + p.y * w3 - 2, 4, 4);
+    g.fillRect(m0x + (p.x + Math.cos(p.ang) * 1.4) * w3, m0y + (p.y + Math.sin(p.ang) * 1.4) * w3, 1, 1);
+  }
+  function hudNave() {
+    const p = NV.jog, prox = proximoPasso(), al = NV.pontos.find((o) => o.id === prox.id);
+    setHud("hNaveT", "textContent", "A Vagalume · " + S.creditos + " créditos · " + organico() + "% orgânico");
+    setHud("hObj", "textContent", prox.texto + " · " + Math.round(Math.hypot(al.x - p.x, al.y - p.y)) + " m");
+    setHud("hDica", "textContent", NV.alvo ? (toque ? "" : "E · ") + NV.alvo.dica : (S.dicas.nave ? "" : (toque ? "Arraste à esquerda para andar" : "WASD anda · mouse olha · E usa · M abre o menu")));
+    if (!NV.alvo && !S.dicas.nave && NV.tempo > 9) { S.dicas.nave = true; salvar(); }
+    $("tE").classList.toggle("perto", !!NV.alvo);
+    setHud("toque", "hidden", !toque);
+    const r = NV.radioAtual;
+    setHud("hRadio", "hidden", !r);
+    if (r) { setHud("hRadioQuem", "textContent", r.quem + ":"); setHud("hRadioTxt", "textContent", r.texto); setHud("hRadio", "className", ""); }
+  }
+  $("hMenu").addEventListener("click", () => irPara("menu"));
+
   // ----- fundo da nave (janela com estrelas e um planeta ocre) -----
   const estrelas = Array.from({ length: 80 }, () => ({ x: Math.random() * 320, y: Math.random() * 120, v: 2 + Math.random() * 6, b: Math.random() }));
   function desenharCenarioNave(dt) {
@@ -1743,6 +1956,7 @@
   function loop(agora) {
     const dt = Math.min((agora - ultimo) / 1000, 0.05); ultimo = agora;
     if (tela === "missao" && M) { atualizarMissao(dt); renderMissao(); hudMissao(); }
+    else if (tela === "nave" && NV) { atualizarNave(dt); if (tela === "nave") { renderNave3D(); hudNave(); } }
     else if (tela === "resultado" && M) renderMissao();
     else desenharCenarioNave(dt);
     requestAnimationFrame(loop);
@@ -1769,8 +1983,12 @@
   function cenaDepuracao(c) {
     semSalvar = true; S.criado = true;
     if (c === "criacao") { S.criado = false; irPara("criacao"); return; }
-    if (c === "nave") { S.assaltos = 1; irPara("nave"); return; }
-    if (c === "naveEspelho") { S.assaltos = 1; S.ferroFalou = true; S.implantes = { derme: true, otica: true }; S.espelhoEco = 0; irPara("nave"); return; }
+    if (c === "nave" || c === "naveAndar") { S.assaltos = 1; irPara("nave"); Object.assign(NV.jog, { x: 20.5, y: 6.3, ang: -Math.PI / 2 }); NV.radioAtual = null; return; }
+    if (c === "naveComando") { irPara("nave"); Object.assign(NV.jog, { x: 12.0, y: 4.7, ang: -Math.PI / 2 }); NV.radioAtual = null; return; }
+    if (c === "naveOficina") { S.assaltos = 1; S.implantes = { derme: true }; irPara("nave"); Object.assign(NV.jog, { x: 12.0, y: 6.1, ang: Math.PI / 2 }); NV.radioAtual = null; return; }
+    if (c === "naveHangar") { S.assaltos = 1; irPara("nave"); Object.assign(NV.jog, { x: 4.0, y: 6.1, ang: Math.PI / 2 }); NV.radioAtual = null; return; }
+    if (c === "naveMenu") { S.assaltos = 1; irPara("nave"); irPara("menu"); return; }
+    if (c === "naveEspelho") { S.assaltos = 1; S.ferroFalou = true; S.implantes = { derme: true, otica: true }; S.espelhoEco = 0; irPara("nave"); Object.assign(NV.jog, { x: 20.5, y: 6.3, ang: -Math.PI / 2 }); return; }
     if (c === "bancada") { S.assaltos = 1; S.implantes = { derme: true, otica: true }; irPara("bancada"); return; }
     if (c === "ferroEspelho") { S.assaltos = 1; S.ferroFalou = true; S.implantes = { derme: true }; irPara("ferro"); return; }
     if (c === "plano") { irPara("plano"); return; }

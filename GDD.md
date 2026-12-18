@@ -217,6 +217,8 @@ Cada marco é **jogável** e cabe em poucas sessões de código.
 
 Androides e humanos usam o mesmo corpo na missão (sprite 16×40); o androide só se revela ao soltar faíscas quando atingido. A interface foi refeita: o jogo ocupa a janela, a nave tem um botão do próximo passo e a missão tem marcador de objetivo e dicas contextuais.
 
+**Andar pela nave:** a Vagalume é um corredor com seis salas em primeira pessoa (cabine com o espelho, sala de comando com a mesa de plano e o quadro da Halvard, ponte com a Rosa, oficina com a bancada, hangar com o Ferro, núcleo da ECO). `E` usa o que está na sua frente; o próximo passo aparece como marcador e linha no topo; `M` abre o menu antigo como atalho.
+
 **O espelho (primeiro quick win):** cada um dos 4 implantes custa "orgânico" (Derme −12%, Reflexo −10%, Ótica −14%, Braço −12%); a bancada mostra o corpo e o nível (orgânico, com remendos, híbrido, mais de um terço máquina). A ECO comenta cada nível novo na nave, o Ferro ganha uma segunda conversa depois do primeiro implante e a Rosa fala do seu corpo no bate-papo.
 
 **Troca de personagem (Q):** no assalto você controla Kai, Rosa ou Ferro, cada um com vida, velocidade, tiro e habilidade próprios. A equipe começa dividida (Kai no noroeste, Rosa vigiando o nordeste, Ferro na escotilha de fuga). Quem fica parado segura a posição e só atira em inimigo já alertado; os inimigos alertados vão no membro mais próximo; quem cai fica fora, e se os três caem o assalto falha.

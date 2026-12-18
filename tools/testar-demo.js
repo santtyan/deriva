@@ -5,7 +5,7 @@ let src = fs.readFileSync(process.argv[2], "utf8").split("<script>")[1].split("<
 const fim = src.lastIndexOf("})();");
 src = src.slice(0, fim) +
   "window.__t = { get S(){return S}, get M(){return M}, get tela(){return tela}, irPara, iniciarMissao, comecarMissao, teclas, mouse, fimMissao, mostrarResultado," +
-  " renderRanking, renderPlano, renderBancada, renderNave, iniciarRosa, rMostrar, NOS, fMostrar, NOS_F, PORTA, usarHab, usarEquip, trocar, gerarHalvard, matar, joy };\n" + src.slice(fim);
+  " get NV(){return NV}, MAPA_NAVE, proximoPasso, usarPonto, renderRanking, renderPlano, renderBancada, renderNave, iniciarRosa, rMostrar, NOS, fMostrar, NOS_F, PORTA, usarHab, usarEquip, trocar, gerarHalvard, matar, joy };\n" + src.slice(fim);
 
 const noop = () => {};
 const ctxStub = new Proxy({}, { get: (_, k) => (k === "canvas" ? {} : noop), set: () => true });
@@ -81,6 +81,54 @@ for (const o of T.NOS_F.espelho.opcoes) {
 T.S.implantes = {}; T.S.espelhoEco = 0;
 T.irPara("nave"); passo();
 console.log("telas, romance, cena do Ferro e espelho OK");
+
+// ---- andar pela nave ----
+{
+  T.S.assaltos = 1; T.S.noite = false; T.S.ferroFalou = false; T.irPara("nave"); passo();
+  const NV = T.NV, mapa = T.MAPA_NAVE;
+  if (T.tela !== "nave" || !NV) throw new Error("não entrou na nave andável");
+  const chao = (x, y) => { const c = NV.mapa[Math.floor(y)]; return c !== undefined && c[Math.floor(x)] === "."; };
+  // 1) todo ponto de interação é alcançável a pé (busca em largura sobre o mapa)
+  const vis = new Set(), fila = [[Math.floor(NV.jog.x), Math.floor(NV.jog.y)]];
+  while (fila.length) {
+    const [x, y] = fila.pop(), k = x + "," + y;
+    if (vis.has(k) || !chao(x + 0.5, y + 0.5)) continue;
+    vis.add(k); fila.push([x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]);
+  }
+  for (const o of NV.pontos) if (!vis.has(Math.floor(o.x) + "," + Math.floor(o.y))) throw new Error("ponto inalcançável: " + o.id);
+  // 2) andar de verdade: o jogador nunca sai do chão nem entra em objeto
+  let ang = 0;
+  for (let i = 0; i < 1500; i++) {
+    if (i % 40 === 0) { ang = (i * 0.7) % 6.28; NV.jog.ang = ang; }
+    T.teclas["w"] = true; T.teclas["d"] = i % 3 === 0; passo();
+    if (!chao(NV.jog.x, NV.jog.y)) throw new Error("jogador fora do chão em " + NV.jog.x.toFixed(2) + "," + NV.jog.y.toFixed(2));
+    for (const o of NV.pontos) if (Math.hypot(o.x - NV.jog.x, o.y - NV.jog.y) < o.r + 0.15) throw new Error("jogador dentro de " + o.id);
+  }
+  T.teclas["w"] = false; T.teclas["d"] = false;
+  // 3) cada ponto, usado com E de perto e olhando para ele, abre a tela certa
+  const esperado = { espelho: "criacao", mesa: "plano", quadro: "ranking", rosa: "rosa", bancada: "bancada", ferro: "ferro" };
+  for (const o of NV.pontos) {
+    let achou = false;
+    for (let a2 = 0; a2 < 6.28 && !achou; a2 += 0.4) {
+      const x = o.x + Math.cos(a2) * 1.2, y = o.y + Math.sin(a2) * 1.2;
+      if (chao(x, y) && chao(x + 0.2, y) && chao(x - 0.2, y) && chao(x, y + 0.2) && chao(x, y - 0.2)) { Object.assign(NV.jog, { x, y, ang: Math.atan2(o.y - y, o.x - x) }); achou = true; }
+    }
+    if (!achou) throw new Error("sem lugar para ficar diante de " + o.id);
+    T.teclas["e"] = false; passo(); T.teclas["e"] = true; passo(); passo();
+    if (NV.alvo === null && T.tela === "nave" && o.id !== "eco") throw new Error("não mirou em " + o.id);
+    const quer = esperado[o.id] || "nave";
+    if (T.tela !== quer) throw new Error(o.id + " abriu " + T.tela + " e não " + quer);
+    T.teclas["e"] = false; T.irPara(T.tela === "nave" ? "nave" : "nave"); passo();
+  }
+  // 4) próximo passo e menu
+  T.S.noite = true; if (T.proximoPasso().id !== "rosa") throw new Error("próximo passo deveria ser a Rosa"); T.S.noite = false;
+  T.S.ferroFalou = true; T.S.assaltos = 1; if (T.proximoPasso().id !== "mesa") throw new Error("próximo passo deveria ser a mesa");
+  T.irPara("menu"); passo(); if (T.tela !== "menu") throw new Error("menu não abriu"); T.irPara("nave"); passo();
+  // 5) voltar de uma missão reaparece no corredor
+  T.irPara("plano"); T.iniciarMissao(); if (!NV.reaparecer) throw new Error("NV não marcou o reaparecimento");
+  T.irPara("nave"); passo(); if (NV.reaparecer || !chao(NV.jog.x, NV.jog.y)) throw new Error("reaparecimento falhou");
+  console.log("nave andável OK (" + NV.pontos.length + " pontos, todos alcançáveis)");
+}
 
 // ---- missões simuladas ----
 const planos = [];
