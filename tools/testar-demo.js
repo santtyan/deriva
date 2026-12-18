@@ -5,7 +5,7 @@ let src = fs.readFileSync(process.argv[2], "utf8").split("<script>")[1].split("<
 const fim = src.lastIndexOf("})();");
 src = src.slice(0, fim) +
   "window.__t = { get S(){return S}, get M(){return M}, get tela(){return tela}, irPara, iniciarMissao, comecarMissao, teclas, mouse, fimMissao, mostrarResultado," +
-  " renderRanking, renderPlano, renderBancada, renderNave, iniciarRosa, rMostrar, NOS, PORTA, usarParceiro, usarEquip, gerarHalvard, matar, joy };\n" + src.slice(fim);
+  " renderRanking, renderPlano, renderBancada, renderNave, iniciarRosa, rMostrar, NOS, fMostrar, NOS_F, PORTA, usarHab, usarEquip, trocar, gerarHalvard, matar, joy };\n" + src.slice(fim);
 
 const noop = () => {};
 const ctxStub = new Proxy({}, { get: (_, k) => (k === "canvas" ? {} : noop), set: () => true });
@@ -59,11 +59,21 @@ for (const caminho of [[0, 0, 0], [1, 1, 1], [2, 2, 2], [2, 2, 0], [0, 0, 0]]) {
     while (T.NOS[id] && T.NOS[id].auto) { id = T.NOS[id].auto; T.rMostrar(id); }
   }
 }
-console.log("telas e romance OK");
+// cena do Ferro: antes e depois do primeiro assalto, com as duas respostas
+T.S.assaltos = 0; T.irPara("ferro"); passo();
+T.S.assaltos = 1;
+for (const o of [0, 1]) {
+  T.S.ferroFalou = false; T.S.postura = 0; T.irPara("ferro");
+  const r = T.NOS_F.inicio.opcoes[o]; T.S.postura += r.p; T.fMostrar(r.n);
+  if (T.S.postura !== r.p || !T.S.ferroFalou) throw new Error("cena do Ferro não registrou a resposta");
+  T.irPara("ferro"); passo();
+}
+T.irPara("nave"); passo();
+console.log("telas, romance e cena do Ferro OK");
 
 // ---- missões simuladas ----
 const planos = [];
-for (const ab of ["silenciosa", "barulhenta"]) for (const pa of ["rosa", "ferro"]) for (const eq of ["emp", "kit"]) planos.push({ abordagem: ab, parceiro: pa, equip: eq });
+for (const ab of ["silenciosa", "barulhenta"]) for (const eq of ["emp", "kit"]) planos.push({ abordagem: ab, equip: eq });
 const resumo = { sucesso: 0, morte: 0, tempoLimite: 0 };
 let totalNemMortos = 0, rodadas = 0;
 function jogar(plano, roteiro) {
@@ -74,7 +84,9 @@ function jogar(plano, roteiro) {
   const M = T.M;
   for (let i = 0; i < 9000; i++) {
     if (M.estado === "resultado" || T.tela === "resultado") break;
-    const j = M.jog; if (roteiro !== "morrer") j.inv = 999;
+    if (i % 400 === 399) T.trocar();                                    // troca de personagem (Q) de tempos em tempos
+    if (i === 1000) T.trocar(2);
+    const j = M.jog; if (roteiro !== "morrer") for (const m of M.time) m.inv = 999;
     T.mouse.down = true; T.teclas["w"] = i % 200 < 140; T.teclas["a"] = i % 160 < 80; T.teclas["d"] = !T.teclas["a"];
     T.teclas[" "] = i % 90 === 0; T.teclas["q"] = false; T.teclas["e"] = false;
     j.ang += 0.02 * Math.sin(i / 70);
@@ -89,12 +101,13 @@ function jogar(plano, roteiro) {
       if (M.fase === "cofre" && M.nemesis.morto === false && i % 600 === 0 && roteiro === "matar") { T.matar(M.nemesis); }
       if (M.fase === "cofre" && i % 150 === 0) { j.x = M.loot.x; j.y = M.loot.y; }
       if (M.fase === "fuga" && i % 200 === 0) { j.x = M.saida.x; j.y = M.saida.y; }
-    } else { j.hp = Math.min(j.hp, 1); }
-    if (i === 50) { T.usarParceiro(); T.usarEquip(); }
+    } else { for (const m of M.time) m.hp = Math.min(m.hp, 1); }
+    if (i === 50) { T.usarHab(); T.usarEquip(); }
+    if (i % 300 === 150) T.usarHab();
     passo();
     if (M.estado === "resultado") break;
   }
-  const R = M.R; if (rodadas < 8) console.log("  run", roteiro, plano.abordagem, plano.parceiro, "→", R && R.res, "fase:", M.fase, "t=" + M.tempo.toFixed(1), "nêmesis morto:", M.nemesis.morto, "alarme:", M.alarme, "limpo:", M.limpo);
+  const R = M.R; if (rodadas < 8) console.log("  run", roteiro, plano.abordagem, "→", R && R.res, "fase:", M.fase, "t=" + M.tempo.toFixed(1), "nêmesis morto:", M.nemesis.morto, "alarme:", M.alarme, "limpo:", M.limpo);
   if (!R) { resumo.tempoLimite++; return; }
   resumo[R.res]++; if (M.nemesis.morto) totalNemMortos++; rodadas++;
 }

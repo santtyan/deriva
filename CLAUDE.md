@@ -1,6 +1,6 @@
 # Deriva — guia para o Claude
 
-RPG de ação espacial em primeira pessoa, retrô, em HTML + Canvas + JavaScript puro. Só humanos, robôs e IAs (sem aliens). Idioma do projeto: **português do Brasil** (código, textos e documentos).
+RPG de ação espacial em primeira pessoa, retrô, em HTML + Canvas + JavaScript puro. Só humanos, androides, robôs e IAs (sem aliens). Idioma do projeto: **português do Brasil** (código, textos e documentos).
 
 ## Leia primeiro
 - `GDD.md` — design (mundo, tripulação, assaltos, nêmesis, roteiro).
@@ -19,7 +19,9 @@ RPG de ação espacial em primeira pessoa, retrô, em HTML + Canvas + JavaScript
 
 ## Regras de conteúdo
 - **Sem cenas sexuais explícitas.** Romance vai até o corte de cena (fade to black) e a manhã seguinte; pode ser intenso e sensual, não explícito. O usuário pode escrever a parte explícita por conta própria, em módulo separado.
-- Usar só **mecânicas e atmosfera** das referências (Mass Effect 2, GTA V, Shadow of Mordor, Cowboy Bebop, Duna). Nunca nomes, personagens, história ou arte delas.
+- Usar só **mecânicas e atmosfera** das referências (Detroit: Become Human, Mass Effect 2, GTA V, Dark Souls, Shadow of Mordor, Cowboy Bebop, Duna, Cyberpunk 2077). Nunca nomes, personagens, história, termos ou arte delas.
+- **Detroit: Become Human é referência principal** (tema: androides têm consciência ou são só IA num corpo?). O jogo não responde a pergunta. Não copiar: luz na têmpora, sangue azul, braçadeira, códigos de modelo, a palavra "divergente".
+- **Androide x robô:** tudo que é feito para parecer gente é **androide** (Sentinelas, Ferro, nêmesis não humano). **Robô** só para máquinas que não imitam gente (drones). No código, `tipo: "robo"` do nêmesis continua por compatibilidade com saves; o texto visível diz "androide".
 - Nada sexual com menores, em nenhum contexto.
 
 ## Git e publicação

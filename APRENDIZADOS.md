@@ -34,3 +34,11 @@ Sessão de 2026-12-18: do "Hello, World" à demo jogável.
 - **Repositório público:** o commit saiu com nome e e-mail pessoal; foi trocado pelo e-mail `noreply` do GitHub antes de tornar público.
 - **Conteúdo sexual explícito não é escrito aqui**: romance vai até o corte de cena. O usuário pode escrever essa parte por conta própria, em módulo separado.
 - Não executar bibliotecas baixadas (como `lib/three.min.js`) em scripts de teste no Node; só checar a sintaxe do código próprio.
+
+## Aprendizados do Passo 1b (androides e interface)
+
+- **Teste sem tela não pega problema visual.** Eu disse que estava tudo certo porque a simulação em Node passou; o usuário abriu a demo e viu inimigos gigantes e uma interface confusa. Agora a regra é **olhar capturas de tela** antes de entregar: `tools/fotos.sh <pasta> <sufixo> [cenas]` tira fotos com o Firefox sem janela de cenas fixas (`demo.html?cena=nave|plano|criacao|intro|missao|missaoCostas|missaoNemesis`, que não mexem no save). Tamanho: `LARGURA=800 ALTURA=450 tools/fotos.sh …`.
+- O Firefox por **snap** só enxerga a pasta pessoal: perfil e capturas passam por `~/snap/firefox/common/` (o script já faz isso).
+- **Sprite quadrado (32×32) desenhado na altura da parede deixa o inimigo gigante.** Pessoa tem proporção ~0,4 e ~0,62 da altura da parede: o sprite agora é 16×40 e `colunas()` respeita a proporção.
+- **Androide igual a humano** reforça a pergunta do jogo (é alguém?): só as faíscas ao ser atingido o revelam.
+- **Interface:** um botão grande com o próximo passo na nave, plano pré-preenchido em 3 linhas, objetivo com marcador e distância no mundo, dicas só na primeira vez que importam. Esconder o HUD e o minimapa sobre o cartão de entrada.

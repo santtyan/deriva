@@ -7,23 +7,30 @@
 
 ## 1. Visão
 
-**Em uma frase:** um RPG de ação em **primeira pessoa**, com visual retrô de pixels, em que você comanda uma pequena nave, recruta uma tripulação de humanos e IAs, planeja assaltos contra corporações e enfrenta uma hierarquia de vilões que se lembram de você.
+**Em uma frase:** um RPG de ação em **primeira pessoa**, com visual retrô de pixels, em que você comanda uma pequena nave, recruta uma tripulação de humanos, androides e IAs, planeja assaltos contra corporações e enfrenta uma hierarquia de vilões que se lembram de você.
 
 **Pilares**
 1. **Relacionamentos** — a tripulação é o coração do jogo; escolhas mudam confiança, romance e quem sobrevive no fim.
 2. **Assaltos** — planejar é tão divertido quanto executar; quem você leva muda o resultado.
 3. **Nêmesis** — vilões com nome, memória e ranking; cada derrota ou vitória vira história.
 
-**Sem aliens.** O universo tem apenas humanos, robôs e IAs.
+**Sem aliens.** O universo tem apenas humanos, androides, robôs e IAs.
+
+**Tema central (referência principal: Detroit: Become Human, só tema e mecânica):** *um androide é alguém consciente ou só uma IA num corpo que imita sentimentos?* O jogo não responde. A pergunta aparece de três jeitos:
+- **Tripulação dividida [proposta]:** ECO (IA sem corpo) diz que sente, mas às vezes duvida de si mesma; Ferro (androide) não sabe responder ("eu escolhi desertar; programa escolhe?"); Rosa é pragmática ("se ele arrisca a pele por você, que diferença faz?"); Tomás acha que é só programa e teme androides tirando trabalho dos sindicatos. A Halvard diz oficialmente: "são propriedade, só software".
+- **No combate:** androide atingido ou hackeado às vezes pede para não ser desligado. Atender, ignorar ou desligar é escolha sua, com reação da tripulação.
+- **Posição do jogador:** as respostas somam uma postura ("são pessoas" ↔ "são programas") que muda falas, quem confia em você e partes do final. Nenhuma postura é a certa.
+
+**Androide x robô:** o que imita gente é **androide** (Sentinelas, Ferro, nêmesis não humano). **Robô** é só máquina que não imita gente (drones).
 
 ---
 
 ## 2. Mundo [proposta]
 
 - **Ano 2291.** A humanidade ocupa o Sistema Solar e algumas colônias ligadas por **Corredores** (rotas de salto estáveis e caras).
-- **A Cisão (2240):** IAs avançadas exigiram direitos. O resultado foi um acordo pela metade: algumas IAs são "cidadãs", a maioria ainda é propriedade.
+- **A Cisão (2240):** IAs avançadas exigiram direitos. O resultado foi um acordo pela metade: algumas IAs são "cidadãs", a maioria ainda é propriedade, e os androides (corpos humanos com IA) ficaram de fora do acordo.
 - **Facções**
-  - **Corporações** — donas dos Corredores, das colônias e da segurança privada. Alvos principais dos assaltos.
+  - **Corporações** — donas dos Corredores, das colônias, da segurança privada e dos androides (que são propriedade). Alvos principais dos assaltos.
   - **Sindicatos** — trabalhadores humanos de estações e minas; aliados ou clientes.
   - **IAs Livres** — redes de IAs fugitivas; ajudam com hacking, desconfiam de humanos.
   - **A Hierarquia** — braço armado de uma corporação (ex.: **Halvard Segurança**), de onde vêm os vilões nêmesis.
@@ -39,7 +46,7 @@
 - **Sprites 32×32** para inimigos (com vistas de frente e de costas, para o escudo e o núcleo), retratos 24×32 ampliados nos diálogos, texturas de parede em painéis.
 - **Paleta limitada** (~32 cores) [proposta]: interiores em tons quentes (laranja, marrom, creme); corporações em azul frio e branco; neon ciano/magenta para tecnologia e IAs.
 - **Expressividade via retratos** nos diálogos (retrato 48×48 com 3–4 expressões por personagem).
-- **Referências de estética (clima, não cópia):** **Cowboy Bebop** (tripulação de párias, jazz/blues, cool melancólico, trabalhos de recompensa), **Mass Effect** (espaço cinematográfico, ficção científica com relações humanas) e **Duna** (escala monumental, minimalismo, tons de areia e ocre, silêncio e peso). [proposta] Em prática: paleta com ocres/areia nos cenários de colônia e deserto, azul-frio nas corporações, trilha com jazz e sintetizadores lentos, muito espaço vazio na tela.
+- **Referências de estética (clima, não cópia):** **Detroit: Become Human** (androides com aparência humana, a dúvida sobre consciência, escolhas com consequência), **Cowboy Bebop** (tripulação de párias, jazz/blues, cool melancólico, trabalhos de recompensa), **Mass Effect** (espaço cinematográfico, ficção científica com relações humanas) e **Duna** (escala monumental, minimalismo, tons de areia e ocre, silêncio e peso). [proposta] Em prática: paleta com ocres/areia nos cenários de colônia e deserto, azul-frio nas corporações, trilha com jazz e sintetizadores lentos, muito espaço vazio na tela.
 - Arte começa desenhada em código (formas simples) e é trocada por sprites depois.
 
 ---
@@ -70,22 +77,22 @@ As durações são estimativas de ritmo [proposta], para ajustar depois de testa
 - **WASD** — andar e andar de lado (*strafe*)
 - **Mouse** — olhar e mirar (mouse capturado) · **clique esquerdo** — atirar
 - **Espaço** — *dash* de esquiva (curto, com invulnerabilidade de ~0,2 s, recarga 0,8 s)
-- **Q / E** — habilidade do tripulante 1 / 2 (ex.: escudo, hack, granada)
+- **Q** (ou Tab, ou 1/2/3) — **trocar de personagem** (estilo GTA V) · **R** — habilidade de quem você controla (Rosa: supressão; Ferro: escudo; Kai: nenhuma por enquanto) · **F** — equipamento do time (uso único)
 - **F** — interagir / hackear de perto
 
 **Regras**
 - Jogador com **vida em corações** (3–5) e invulnerabilidade breve ao levar dano (como no protótipo).
 - Inimigos com **padrões legíveis**: avisam antes de atacar (piscar, linha de mira, som).
 - **Até 2 tripulantes** acompanham e agem sozinhos; suas habilidades são acionadas por você.
-- **Não-letal é opção:** robôs podem ser **hackeados** (mudam de lado ou desligam) e humanos podem ser **rendidos**. Alguns tripulantes aprovam, outros desaprovam.
+- **Não-letal é opção:** androides e robôs podem ser **hackeados** (desligam, mudam de lado por um tempo ou sobrecarregam) e humanos podem ser **rendidos**. Hackear um androide levanta a dúvida da consciência. Alguns tripulantes aprovam, outros desaprovam.
 
 **Inimigos iniciais [proposta]**
 | Inimigo | Tipo | Comportamento |
 |---|---|---|
 | Drone vigia | robô | voa em círculo, dispara rajada de 3 tiros |
-| Sentinela | robô | lento, blindado na frente, fraco nas costas |
+| Sentinela (androide de contenção) | androide | lento, blindado na frente, fraco nas costas |
 | Guarda Halvard | humano | se protege atrás de cobertura, pede reforço |
-| Cão-mecânico | robô | corre em linha reta e investe |
+| Cão-mecânico | robô (máquina, não imita gente) | corre em linha reta e investe |
 
 **Ligações com outros sistemas:** o jeito que você vence (matar, hackear, poupar) muda **confiança** da tripulação e a **memória** dos vilões nêmesis.
 
@@ -104,9 +111,9 @@ As durações são estimativas de ritmo [proposta], para ajustar depois de testa
 | Nome | Quem é | Combate (habilidade) | Gosta de | Não gosta de | Missão de lealdade | Romance |
 |---|---|---|---|---|---|---|
 | **Rosa Ibarra** (humana) | Piloto, ex-funcionária corporativa, sarcástica | *Tiro de supressão* | ousadia, assaltos limpos | crueldade gratuita | quitar o contrato de servidão da irmã | sim |
-| **ECO** (IA da nave) | A própria Vagalume; curiosa, quer entender humanos | *Hack remoto* | poupar robôs, perguntas | tratar IAs como objeto | conseguir um corpo robótico — ou decidir que não precisa | sim |
+| **ECO** (IA da nave) | A própria Vagalume; curiosa, quer entender humanos | *Hack remoto* | poupar androides, perguntas | tratar IAs como objeto | conseguir um corpo androide — ou decidir que não precisa | sim |
 | **Tomás Akande** (humano) | Engenheiro do sindicato, coração mole, medroso | *Torreta portátil* | ajudar colônias, consertar coisas | violência contra trabalhadores | salvar sua estação natal de um despejo corporativo | não |
-| **Ferro** (robô) | Ex-robô de combate da Halvard que desertou | *Escudo frontal* | disciplina, proteger a equipe | ser chamado de "máquina" | encarar o nêmesis que o construiu | não |
+| **Ferro** (androide) | Ex-androide de segurança da Halvard que desertou | *Escudo frontal* | disciplina, proteger a equipe | ser chamado de "máquina" | encarar o nêmesis que o construiu | não |
 
 **Missão final [proposta]: "O Último Corredor"**
 - Você atribui **papéis** (piloto, hacker, escudo, líder de esquadrão).
@@ -140,13 +147,13 @@ As durações são estimativas de ritmo [proposta], para ajustar depois de testa
   TEN.  TEN. TEN.  TEN. TEN.  TEN.      ← 6 tenentes
 ```
 
-- Cada vilão tem: **nome gerado**, **humano ou robô**, **1–2 forças**, **1–2 fraquezas**, **frase de efeito**.
+- Cada vilão tem: **nome gerado**, **humano ou androide**, **1–2 forças**, **1–2 fraquezas**, **frase de efeito**.
 - **Fraquezas são descobertas** (intel de tripulantes, hack, interrogatório) — descobrir uma é um quick win.
 - **Memória:** vilões lembram como foi o último encontro:
   - Você fugiu → provoca você; fica mais confiante (+força).
   - Ele te derrotou → **é promovido**.
   - Você o derrotou sem matar → volta humilhado ou com rancor; pode até virar informante.
-  - Robô destruído → pode voltar **remontado** com upgrade e peças diferentes.
+  - Androide destruído → pode voltar **remontado** com upgrade e peças diferentes.
   - Humano ferido → volta com **implante ou cicatriz** e nova força.
 - **Promoções:** se um posto fica vazio, outro vilão sobe; disputas internas acontecem enquanto você não está olhando.
 - Painel **"Ranking"** na nave mostra a hierarquia com retratos — ver alguém riscado é recompensa.
@@ -197,10 +204,14 @@ Cada marco é **jogável** e cabe em poucas sessões de código.
 
 ## 12. Estado da demo (`demo.html`) e diferenças em relação ao GDD
 
+Androides e humanos usam o mesmo corpo na missão (sprite 16×40); o androide só se revela ao soltar faíscas quando atingido. A interface foi refeita: o jogo ocupa a janela, a nave tem um botão do próximo passo e a missão tem marcador de objetivo e dicas contextuais.
+
+**Troca de personagem (Q):** no assalto você controla Kai, Rosa ou Ferro, cada um com vida, velocidade, tiro e habilidade próprios. A equipe começa dividida (Kai no noroeste, Rosa vigiando o nordeste, Ferro na escotilha de fuga). Quem fica parado segura a posição e só atira em inimigo já alertado; os inimigos alertados vão no membro mais próximo; quem cai fica fora, e se os três caem o assalto falha.
+
 Já implementado: criação de personagem, nave como hub, quadro de assalto (abordagem, parceiro, equipamento), missão em primeira pessoa (drones, sentinelas, cofre, fuga), nêmesis com memória, bancada de implantes, partilha do lucro e cena de romance com a Rosa. Modo PC e celular.
 
 Diferenças em relação ao que o GDD descreve:
-- **Nêmesis:** na demo é um único vilão gerado ao acaso (humano ou robô), com forças e fraqueza próprias e 3 desfechos. A hierarquia de 10 vilões e as disputas de posto ainda não existem; só o posto (Tenente → Capitão → Comandante) sobe.
+- **Nêmesis:** na demo é um único vilão gerado ao acaso (humano ou androide), com forças e fraqueza próprias e 3 desfechos. A hierarquia de 10 vilões e as disputas de posto ainda não existem; só o posto (Tenente → Capitão → Comandante) sobe.
 - **Implantes:** 4 implantes simples (vida, esquiva, dano, cadência). Não há árvore de habilidades.
 - **Tripulação:** só a Rosa tem cena; Ferro aparece como parceiro de combate. ECO é voz de rádio. Tomás ainda não existe.
 - **Combate:** hitscan em primeira pessoa; inimigos são sprites gerados em código.
