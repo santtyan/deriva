@@ -1,0 +1,113 @@
+// Testa demo.html sem navegador: DOM falso, percorre todas as telas e simula missões. Uso: node tools/testar-demo.js demo.html   (TOQUE=1 simula o modo celular)
+const fs = require("fs");
+let src = fs.readFileSync(process.argv[2], "utf8").split("<script>")[1].split("</script>")[0];
+// expõe internos numa cópia temporária
+const fim = src.lastIndexOf("})();");
+src = src.slice(0, fim) +
+  "window.__t = { get S(){return S}, get M(){return M}, get tela(){return tela}, irPara, iniciarMissao, comecarMissao, teclas, mouse, fimMissao, mostrarResultado," +
+  " renderRanking, renderPlano, renderBancada, renderNave, iniciarRosa, rMostrar, NOS, PORTA, usarParceiro, usarEquip, gerarHalvard, matar, joy };\n" + src.slice(fim);
+
+const noop = () => {};
+const ctxStub = new Proxy({}, { get: (_, k) => (k === "canvas" ? {} : noop), set: () => true });
+const els = {};
+function elemento() {
+  const store = { style: {}, dataset: {}, classList: { add: noop, remove: noop, toggle: noop }, value: "Kai", tagName: "DIV" };
+  return new Proxy(function () {}, {
+    get: (_, k) => {
+      if (k in store) return store[k];
+      if (k === "getContext") return () => ctxStub;
+      if (k === "querySelectorAll") return () => [];
+      return noop;
+    },
+    set: (_, k, v) => { store[k] = v; return true; },
+  });
+}
+const doc = { getElementById: (id) => (els[id] = els[id] || elemento()), createElement: () => elemento(),
+              querySelectorAll: () => [], addEventListener: noop, pointerLockElement: null, exitPointerLock: noop, body: elemento(), documentElement: elemento() };
+const frames = []; let cancelado = false;
+const sandbox = {
+  document: doc, localStorage: { getItem: () => null, setItem: noop },
+  performance: { now: () => 0 }, requestAnimationFrame: (f) => frames.push(f),
+  addEventListener: noop,
+  setTimeout: (f) => f(),
+  clearInterval: () => { cancelado = true; },
+  setInterval: (f) => { cancelado = false; for (let i = 0; i < 3000 && !cancelado; i++) f(); return 1; },
+  matchMedia: process.env.TOQUE ? () => ({ matches: true }) : undefined,
+  Math, console, Float32Array, Int16Array, JSON, Object, Array, String, Number,
+};
+sandbox.window = sandbox;
+new Function(...Object.keys(sandbox), src)(...Object.values(sandbox));
+const T = sandbox.__t;
+let relogio = 0;
+const passo = () => { const f = frames.shift(); relogio += 16.7; f(relogio); };
+
+passo();
+console.log("início → tela:", T.tela);
+
+// ---- todas as telas e a cena da Rosa ----
+T.S.criado = true;
+for (const t of ["nave", "ranking", "plano", "bancada", "nave"]) { T.irPara(t); passo(); }
+T.S.noite = true;
+for (const caminho of [[0, 0, 0], [1, 1, 1], [2, 2, 2], [2, 2, 0], [0, 0, 0]]) {
+  T.S.confianca = 4; T.irPara("rosa");
+  T.rMostrar("inicio");
+  let id = "inicio";
+  for (let i = 0; i < 3; i++) {
+    const no = T.NOS[id];
+    const op = no.opcoes[caminho[i]];
+    id = op.n; T.rMostrar(id);
+    while (T.NOS[id] && T.NOS[id].auto) { id = T.NOS[id].auto; T.rMostrar(id); }
+  }
+}
+console.log("telas e romance OK");
+
+// ---- missões simuladas ----
+const planos = [];
+for (const ab of ["silenciosa", "barulhenta"]) for (const pa of ["rosa", "ferro"]) for (const eq of ["emp", "kit"]) planos.push({ abordagem: ab, parceiro: pa, equip: eq });
+const resumo = { sucesso: 0, morte: 0, tempoLimite: 0 };
+let totalNemMortos = 0, rodadas = 0;
+function jogar(plano, roteiro) {
+  T.S.plano = plano;
+  T.S.implantes = { derme: true, otica: true, braco: roteiro === "forte", reflexo: roteiro === "forte" };
+  T.irPara("plano"); T.iniciarMissao(); T.irPara("missao"); passo();
+  T.comecarMissao();
+  const M = T.M;
+  for (let i = 0; i < 9000; i++) {
+    if (M.estado === "resultado" || T.tela === "resultado") break;
+    const j = M.jog; if (roteiro !== "morrer") j.inv = 999;
+    T.mouse.down = true; T.teclas["w"] = i % 200 < 140; T.teclas["a"] = i % 160 < 80; T.teclas["d"] = !T.teclas["a"];
+    T.teclas[" "] = i % 90 === 0; T.teclas["q"] = false; T.teclas["e"] = false;
+    j.ang += 0.02 * Math.sin(i / 70);
+    if (process.env.TOQUE) { T.joy.ativo = i % 120 < 90; T.joy.x = Math.sin(i / 40); T.joy.y = -0.8; }
+    // empurra o roteiro: teleporta para as etapas para exercitar todos os caminhos
+    if (roteiro !== "morrer") {
+      if (M.fase === "infiltrar" && i === 300) { j.x = 14.5; j.y = 6.8; j.ang = Math.PI / 2; }
+      if ((M.fase === "infiltrar" || M.fase === "hackear") && i > 300) {
+        T.teclas["e"] = true; T.teclas["w"] = false; T.teclas["a"] = false; T.teclas["d"] = false; T.teclas[" "] = false;
+        j.x = 14.5; j.y = 6.8;                                       // fica parado na porta enquanto hackeia
+      }
+      if (M.fase === "cofre" && M.nemesis.morto === false && i % 600 === 0 && roteiro === "matar") { T.matar(M.nemesis); }
+      if (M.fase === "cofre" && i % 150 === 0) { j.x = M.loot.x; j.y = M.loot.y; }
+      if (M.fase === "fuga" && i % 200 === 0) { j.x = M.saida.x; j.y = M.saida.y; }
+    } else { j.hp = Math.min(j.hp, 1); }
+    if (i === 50) { T.usarParceiro(); T.usarEquip(); }
+    passo();
+    if (M.estado === "resultado") break;
+  }
+  const R = M.R; if (rodadas < 8) console.log("  run", roteiro, plano.abordagem, plano.parceiro, "→", R && R.res, "fase:", M.fase, "t=" + M.tempo.toFixed(1), "nêmesis morto:", M.nemesis.morto, "alarme:", M.alarme, "limpo:", M.limpo);
+  if (!R) { resumo.tempoLimite++; return; }
+  resumo[R.res]++; if (M.nemesis.morto) totalNemMortos++; rodadas++;
+}
+for (const p of planos) for (const r of ["forte", "matar", "morrer"]) {
+  T.gerarHalvard(); T.S.confianca = 4;
+  jogar(p, r);
+  T.irPara("nave"); T.irPara("ranking"); passo();
+}
+console.log("missões:", JSON.stringify(resumo), "| nêmesis derrubados:", totalNemMortos, "de", rodadas);
+console.log("TESTE CONCLUÍDO SEM EXCEÇÕES");
+
+// ---- textos dos três desfechos do nêmesis ----
+for (const [rot, plano] of [["matar", planos[0]], ["forte", planos[1]], ["morrer", planos[2]]]) {
+  T.gerarHalvard(); jogar(plano, rot);
+  console.log(rot.padEnd(7), "→", T.M.R.res.padEnd(7), "|", T.M.R.nemTxt, "| posto:", T.S.nem.posto, "| forças:", T.S.nem.forcas.join(","));
+}

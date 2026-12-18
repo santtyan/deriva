@@ -192,3 +192,19 @@ Cada marco é **jogável** e cabe em poucas sessões de código.
 - **Mouse para mirar** ou só teclado (atira na direção em que anda)?
 - Quantos tripulantes no total (4? 6?) e quais têm romance?
 - **Morte do jogador:** recomeçar a missão ou voltar à nave perdendo parte do saque?
+
+---
+
+## 12. Estado da demo (`demo.html`) e diferenças em relação ao GDD
+
+Já implementado: criação de personagem, nave como hub, quadro de assalto (abordagem, parceiro, equipamento), missão em primeira pessoa (drones, sentinelas, cofre, fuga), nêmesis com memória, bancada de implantes, partilha do lucro e cena de romance com a Rosa. Modo PC e celular.
+
+Diferenças em relação ao que o GDD descreve:
+- **Nêmesis:** na demo é um único vilão gerado ao acaso (humano ou robô), com forças e fraqueza próprias e 3 desfechos. A hierarquia de 10 vilões e as disputas de posto ainda não existem; só o posto (Tenente → Capitão → Comandante) sobe.
+- **Implantes:** 4 implantes simples (vida, esquiva, dano, cadência). Não há árvore de habilidades.
+- **Tripulação:** só a Rosa tem cena; Ferro aparece como parceiro de combate. ECO é voz de rádio. Tomás ainda não existe.
+- **Combate:** hitscan em primeira pessoa; inimigos são sprites gerados em código.
+- **Plataforma:** funciona no celular com joystick virtual e mira assistida.
+- **Faltam:** som e música, pausa, segundo mapa e a missão final.
+
+Pendências e ordem sugerida: `PROXIMOS_PASSOS.md`. Resultados e lições: `APRENDIZADOS.md`.
