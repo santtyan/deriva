@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deriva — demo</title>
+<meta name="claude:search" content="Demo jogável de um RPG de ação espacial em primeira pessoa com visual retrô de pixels. O jogador cria sua personagem, planeja um assalto a um cofre corporativo numa estação, enfrenta um vilão nêmesis que lembra dos encontros, compra implantes cibernéticos e vive uma cena de romance com a piloto da nave. Lembra FPS dos anos 90 misturado com RPG de tripulação e sistema de nêmesis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: dark; --bg: #0d0b12; --ink: #efe6d8; --ocre: #f2a65a; --ciano: #4fc3c8; --verm: #e04b4b;
+          --rosa: #ff6b9a; --painel: rgba(18, 13, 22, .93); --borda: #6b4a2b; }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at 50% -10%, #3a2618 0%, #0d0b12 55%);
+         color: var(--ink); font: 16px/1.5 "IBM Plex Sans", system-ui, sans-serif; overflow-x: clip; }
+  header, main, footer { max-width: 1000px; margin: 0 auto; padding: 0 16px; }
+  header { padding-top: 22px; padding-bottom: 12px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
+  h1 { font: 700 clamp(34px, 6vw, 52px)/1.05 "Pixelify Sans", system-ui, sans-serif; margin: 0; color: var(--ocre); }
+  header p { margin: 0; color: #c9b8a6; }
+  footer { padding-top: 12px; padding-bottom: 28px; color: #9d8f84; font-size: 14px; }
+  .teclas { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 12px; color: #c9b8a6; font-size: 14px; }
+  kbd { display: inline-block; min-width: 1.8em; text-align: center; padding: 1px 6px; border: 1px solid #6b5a4a;
+        border-bottom-width: 3px; border-radius: 4px; background: #1d1620; color: var(--ink); font: 600 13px "IBM Plex Sans", sans-serif; }
+
+  /* ---------- moldura do jogo ---------- */
+  #jogo { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; border: 4px solid var(--borda);
+          border-radius: 6px; box-shadow: 0 0 0 2px #000, 0 24px 70px rgba(0,0,0,.7); container-type: size; overflow: hidden;
+          user-select: none; }
+  .tela, #hud { font-size: clamp(11px, 1.7cqw, 16px); }
+  #tela { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; display: block; }
+  #jogo.mirando #tela { cursor: crosshair; }
+  .tela { position: absolute; inset: 0; display: none; overflow: auto; padding: 3.5cqh 4cqw; }
+  .tela.on { display: block; }
+  .vidro { background: var(--painel); }
+  h2 { font: 700 2.3em/1.05 "Pixelify Sans", system-ui, sans-serif; margin: 0 0 .2em; color: var(--ocre); }
+  h3 { font: 700 1.25em/1.1 "Pixelify Sans", system-ui, sans-serif; margin: .9em 0 .3em; color: var(--ocre); }
+  .sub { margin: 0 0 .9em; color: #c9b8a6; }
+  canvas.retrato { image-rendering: pixelated; background: #2a1f3a; border: 3px solid var(--ciano); display: block; }
+  .btn { font: 600 1em "IBM Plex Sans", sans-serif; color: #1b1208; background: var(--ocre); border: 0; border-radius: 4px;
+         padding: .55em 1.1em; cursor: pointer; min-height: 2.6em; }
+  .btn:hover { background: #ffc07a; } .btn:focus-visible, .op:focus-visible, .cartao:focus-visible, .escolha:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  .btn.sec { background: transparent; color: var(--ink); border: 2px solid #6b5a4a; }
+  .btn.sec:hover { border-color: var(--ocre); }
+  .btn:disabled { background: #4a4038; color: #8d8076; cursor: not-allowed; }
+
+  /* criação */
+  .grade2 { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4cqw; align-items: start; }
+  .campo { display: flex; align-items: center; gap: .8em; margin: .6em 0; }
+  .campo span { width: 5.5em; color: var(--ocre); font-weight: 600; }
+  input#cNome { font: 16px "IBM Plex Sans", sans-serif; background: #241c14; color: #fff; border: 2px solid #5a4a3a; border-radius: 4px; padding: .4em .7em; width: 12em; }
+  input#cNome:focus { outline: 2px solid var(--ocre); }
+  .ops { display: flex; flex-wrap: wrap; gap: .45em; }
+  .op { width: 2.3em; height: 2.3em; border: 2px solid #5a4a3a; border-radius: 4px; cursor: pointer; padding: 0; }
+  .op.txt { width: auto; padding: 0 .9em; background: #241c14; color: var(--ink); font: inherit; }
+  .op.sel { outline: 3px solid var(--ocre); outline-offset: 2px; }
+  #cPrev { width: 21cqw; height: 28cqw; max-height: 60cqh; max-width: 45cqh; }
+
+  /* nave */
+  .topo { display: flex; justify-content: space-between; gap: 1em; align-items: flex-start; }
+  #nRet { width: 7.5em; height: 10em; }
+  .radio { background: rgba(10, 30, 34, .9); border-left: 4px solid var(--ciano); padding: .6em .9em; margin: .6em 0 1em; max-width: 46em; }
+  .radio b { color: var(--ciano); }
+  .cartoes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8em; }
+  .cartao { text-align: left; font: inherit; color: var(--ink); background: var(--painel); border: 2px solid #4a3a2e; border-radius: 6px;
+            padding: .8em 1em; cursor: pointer; display: flex; flex-direction: column; gap: .2em; min-height: 5.2em; }
+  .cartao:hover { border-color: var(--ocre); }
+  .cartao b { font: 700 1.25em "Pixelify Sans", sans-serif; color: var(--ocre); }
+  .cartao span { color: #c9b8a6; }
+  .cartao .alerta { color: var(--rosa); font-weight: 600; }
+
+  /* listas e fichas */
+  .hier { display: grid; gap: .5em; margin: .6em 0; }
+  .nivel { display: flex; flex-wrap: wrap; gap: .5em; align-items: center; }
+  .nivel .rot { width: 7em; color: #9d8f84; }
+  .pessoa { padding: .35em .8em; border: 2px solid #4a3a2e; border-radius: 4px; background: #1a1420; }
+  .pessoa.nem { border-color: var(--verm); color: #ffb1a8; font-weight: 600; }
+  .pessoa.oculta { color: #6d6168; }
+  .ficha { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.2em; background: var(--painel); border: 2px solid var(--verm);
+           border-radius: 6px; padding: .9em 1.1em; margin: .8em 0; }
+  .ficha h3 { margin-top: 0; color: #ff8f86; }
+  .ficha p { margin: .25em 0; }
+  .ficha canvas { width: 6.6em; height: 8.8em; border-color: var(--verm); }
+  .fala { color: #ffcfa0; font-style: italic; }
+  ul.hist { margin: .3em 0 1em; padding-left: 1.2em; color: #c9b8a6; }
+  .grupo { margin: .7em 0; }
+  .grupo > b { display: block; color: var(--ocre); margin-bottom: .35em; }
+  .escolhas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6em; }
+  .escolha { text-align: left; font: inherit; color: var(--ink); background: #1a1420; border: 2px solid #4a3a2e; border-radius: 6px;
+             padding: .55em .8em; cursor: pointer; display: flex; gap: .7em; align-items: center; }
+  .escolha.sel { border-color: var(--ocre); background: #2a1d18; }
+  .escolha canvas { width: 2.6em; height: 3.5em; flex: none; border-width: 2px; }
+  .escolha small { display: block; color: #c9b8a6; font-size: .9em; }
+  .acoes { display: flex; flex-wrap: wrap; gap: .7em; margin-top: 1em; align-items: center; }
+  .aviso { color: #c9b8a6; font-size: .9em; }
+  .impl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .8em; align-items: center; background: #1a1420;
+          border: 2px solid #4a3a2e; border-radius: 6px; padding: .55em .9em; margin: .45em 0; }
+  .impl.tem { border-color: var(--ciano); }
+  .impl small { display: block; color: #c9b8a6; }
+
+  /* resultado */
+  .linhas p { margin: .3em 0; }
+  .valor { color: var(--ocre); font-weight: 600; }
+  .bom { color: #7fe08a; } .ruim { color: #ff8f86; }
+
+  /* cena da Rosa */
+  #t-rosa { padding: 0; }
+  #rRosa, #rJog { position: absolute; top: 6%; width: 16cqw; height: 21.3cqw; }
+  #rRosa { left: 9%; border-color: var(--ocre); } #rJog { right: 9%; }
+  .rot2 { position: absolute; top: calc(8% + 21.3cqw); font-size: .9em; }
+  #rRotR { left: 9%; color: var(--ocre); } #rRotJ { right: 9%; color: var(--ciano); }
+  #rConf { position: absolute; top: 3%; left: 50%; transform: translateX(-50%); text-align: center; font-size: .9em; }
+  #rConf .b { width: 11em; height: .7em; border: 2px solid var(--ocre); margin-top: .2em; background: #1a1325; }
+  #rConf .b div { height: 100%; background: var(--rosa); transition: width .5s; }
+  #rCaixa { position: absolute; left: 3%; right: 3%; bottom: 3%; min-height: 38%; background: var(--painel); border: 3px solid var(--ocre);
+            border-radius: 6px; padding: .8em 1.1em; }
+  #rNome { color: var(--ocre); font-weight: 700; }
+  #rTexto { min-height: 3em; margin: .2em 0 .5em; }
+  #rOps { display: flex; flex-direction: column; gap: .35em; }
+  #rOps button { text-align: left; font: inherit; background: #2a1f3a; color: var(--ink); border: 2px solid #5a4a7a; border-radius: 4px;
+                 padding: .35em .7em; cursor: pointer; }
+  #rOps button:hover, #rOps button:focus-visible { border-color: var(--ocre); outline: none; background: #3a2a52; }
+  #rOps .fim { color: var(--rosa); font-weight: 600; }
+  #rFade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; transition: opacity 2.2s;
+           display: grid; place-items: center; font-size: 1.5em; color: #ccc; }
+
+  /* HUD da missão */
+  #hud { position: absolute; inset: 0; pointer-events: none; }
+  #hud[hidden] { display: none; }
+  #hVidas { position: absolute; top: 2.5cqh; left: 2.5cqw; font-size: 1.7em; color: #ff5470; letter-spacing: .12em; text-shadow: 0 2px 0 #000; }
+  #hVidas i { color: #4a2a33; font-style: normal; }
+  #hHab { position: absolute; top: 10cqh; left: 2.5cqw; display: flex; flex-direction: column; gap: .3em; font-size: .9em; }
+  #hHab span { background: rgba(0,0,0,.55); padding: .15em .5em; border-radius: 3px; }
+  #hHab span.off { color: #7a6f68; }
+  #hObj { position: absolute; top: 2.5cqh; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,.55); padding: .2em .8em;
+          border-radius: 3px; color: #ffe0b0; white-space: nowrap; }
+  #hChefe { position: absolute; top: 9cqh; left: 50%; transform: translateX(-50%); width: 36cqw; text-align: center; color: #ffb1a8; font-weight: 600; text-shadow: 0 1px 0 #000; }
+  #hChefe .barra { height: .8em; background: #2a1a1a; border: 2px solid #000; margin-top: .15em; }
+  #hChefe .barra div { height: 100%; background: var(--verm); }
+  #hRadio { position: absolute; left: 2.5cqw; bottom: 3cqh; width: 50cqw; background: rgba(8, 20, 24, .85); border-left: 4px solid var(--ciano); padding: .4em .7em; }
+  #hRadio b { color: var(--ciano); } #hRadio.nem { border-color: var(--verm); } #hRadio.nem b { color: #ff8f86; }
+  #hRadio.rosa b { color: var(--ocre); } #hRadio.rosa { border-color: var(--ocre); }
+  #hHack { position: absolute; left: 50%; top: 58%; transform: translateX(-50%); width: 24cqw; height: .8em; background: rgba(0,0,0,.6); border: 2px solid var(--ciano); }
+  #hHack div { height: 100%; background: var(--ciano); }
+  #hDica { position: absolute; left: 0; right: 0; top: 64%; text-align: center; color: var(--ocre); text-shadow: 0 1px 0 #000; font-weight: 600; }
+  .tela.on.painelMissao { display: grid; place-items: center; text-align: center; background: rgba(10, 8, 5, .84); }
+  .painelMissao p { margin: .35em 0; }
+  /* controles de toque (celular) */
+  #toque { position: absolute; inset: 0; touch-action: none; }
+  #zMov { position: absolute; left: 0; top: 0; bottom: 0; width: 45%; }
+  #zOlhar { position: absolute; right: 0; top: 0; bottom: 0; width: 55%; }
+  #stick { position: absolute; width: 24cqh; height: 24cqh; margin: -12cqh 0 0 -12cqh; border-radius: 50%; display: none;
+           border: 2px solid rgba(255,255,255,.35); background: rgba(0,0,0,.25); pointer-events: none; }
+  #stick.on { display: block; }
+  #pino { position: absolute; left: 50%; top: 50%; width: 10cqh; height: 10cqh; margin: -5cqh 0 0 -5cqh; border-radius: 50%; background: rgba(242,166,90,.75); }
+  .tb { position: absolute; width: 14cqh; height: 14cqh; border-radius: 50%; border: 2px solid rgba(255,255,255,.5); background: rgba(20,15,26,.6);
+        color: #fff; font: 700 clamp(11px, 3.2cqh, 16px) "IBM Plex Sans", sans-serif; display: grid; place-items: center; touch-action: none; padding: 0; }
+  .tb.ap { background: rgba(242,166,90,.85); color: #1b1208; }
+  #tTiro { right: 4cqw; bottom: 9cqh; width: 22cqh; height: 22cqh; background: rgba(224,75,75,.6); font-size: clamp(12px, 4cqh, 20px); }
+  #tDash { right: calc(4cqw + 25cqh); bottom: 5cqh; }
+  #tE { right: calc(4cqw + 25cqh); bottom: 22cqh; opacity: .45; }
+  #tE.perto { opacity: 1; border-color: var(--ciano); background: rgba(79,195,200,.45); }
+  #tQ { right: 4cqw; bottom: 35cqh; }
+  #tF { right: calc(4cqw + 17cqh); bottom: 40cqh; }
+  body:not(.toque) .soToque { display: none; }
+  body.toque .soTeclado { display: none; }
+  .girar { display: none; margin: 0 0 10px; color: var(--ocre); }
+  @media (pointer: coarse) and (orientation: portrait) { .girar { display: block; } }
+  @media (pointer: coarse) { .teclas { display: none; } }
+  @media (pointer: coarse) and (orientation: landscape) and (max-height: 600px) {
+    header, footer, .girar { display: none; }
+    body { background: #000; }
+    main { padding: 0; max-width: none; }
+    #jogo { width: min(100vw, calc(100dvh * 16 / 9)); margin: 0 auto; border-width: 0; border-radius: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { #rFade, #rConf .b div { transition: none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Deriva</h1>
+  <p>Demo jogável · assalto, nêmesis, implantes e romance a bordo da Vagalume</p>
+</header>
+
+<main>
+  <p class="girar">Gire o celular e jogue deitado: o jogo ocupa a tela inteira.</p>
+  <div id="jogo">
+    <canvas id="tela" width="320" height="180"></canvas>
+
+    <!-- CRIAÇÃO -->
+    <section class="tela vidro" id="t-criacao">
+      <div class="grade2">
+        <div>
+          <h2>Quem comanda a Vagalume?</h2>
+          <p class="sub">Uma nave velha, endividada, e uma tripulação que confia em você. Ainda.</p>
+          <label class="campo"><span>Nome</span><input id="cNome" maxlength="12" autocomplete="off"></label>
+          <div class="campo"><span>Pele</span><div class="ops" id="cPele"></div></div>
+          <div class="campo"><span>Cabelo</span><div class="ops" id="cCabelo"></div></div>
+          <div class="campo"><span>Estilo</span><div class="ops" id="cEstilo"></div></div>
+          <div class="campo"><span>Casaco</span><div class="ops" id="cCasaco"></div></div>
+          <div class="acoes"><button class="btn" id="cOk">Embarcar ▶</button></div>
+        </div>
+        <canvas id="cPrev" class="retrato" width="24" height="32"></canvas>
+      </div>
+    </section>
+
+    <!-- NAVE (hub) -->
+    <section class="tela" id="t-nave">
+      <div class="topo">
+        <div>
+          <h2>A Vagalume</h2>
+          <p class="sub">Em órbita de Kessa-4 · <span class="valor" id="nCred"></span> créditos</p>
+        </div>
+        <canvas id="nRet" class="retrato" width="24" height="32"></canvas>
+      </div>
+      <div class="radio" id="nEco"></div>
+      <div class="cartoes">
+        <button class="cartao" data-ir="plano"><b>Quadro de assalto</b><span id="nPlano"></span></button>
+        <button class="cartao" data-ir="ranking"><b>Hierarquia da Halvard</b><span id="nNem"></span></button>
+        <button class="cartao" data-ir="bancada"><b>Bancada de implantes</b><span>Modifique seu corpo e sua aparência.</span></button>
+        <button class="cartao" data-ir="rosa"><b>Cabine do piloto</b><span id="nRosa"></span></button>
+      </div>
+    </section>
+
+    <section class="tela vidro" id="t-ranking"></section>
+    <section class="tela vidro" id="t-plano"></section>
+    <section class="tela vidro" id="t-bancada"></section>
+    <section class="tela vidro" id="t-resultado"></section>
+
+    <!-- CENA DA ROSA -->
+    <section class="tela" id="t-rosa">
+      <div id="rConf">Confiança de Rosa<div class="b"><div id="rBarra"></div></div><span id="rValor"></span></div>
+      <canvas id="rRosa" class="retrato" width="24" height="32"></canvas>
+      <canvas id="rJog" class="retrato" width="24" height="32"></canvas>
+      <div class="rot2" id="rRotR">Rosa</div><div class="rot2" id="rRotJ"></div>
+      <div id="rCaixa"><div id="rNome"></div><div id="rTexto"></div><div id="rOps"></div></div>
+      <div id="rFade"><span id="rFadeTxt"></span></div>
+    </section>
+
+    <!-- MISSÃO: tela de entrada -->
+    <section class="tela painelMissao" id="t-missao">
+      <div>
+        <h2>Doca 7 · cofre da Halvard</h2>
+        <p>Objetivo: hackear o cofre, pegar o núcleo de dados e fugir pela escotilha.</p>
+        <p class="aviso" id="mResumo"></p>
+        <p class="soTeclado"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> mover · mouse olhar · clique atirar · <kbd>Espaço</kbd> esquivar</p>
+        <p class="soTeclado"><kbd>E</kbd> segurar para hackear · <kbd>Q</kbd> habilidade do parceiro · <kbd>F</kbd> equipamento · <kbd>←</kbd><kbd>→</kbd> virar sem mouse</p>
+        <p class="soToque">Polegar esquerdo: andar · arraste no lado direito: olhar · ● atirar · ⤴ esquivar</p>
+        <p class="soToque">E: segure na porta do cofre · Q: parceiro · F: equipamento · a mira puxa de leve para o inimigo</p>
+        <p class="aviso">O escudo azul bloqueia tiros pela frente. Acerte pelas costas ou quando o inimigo estiver atordoado.</p>
+        <div class="acoes" style="justify-content:center"><button class="btn" id="mComecar">Começar</button><button class="btn sec soToque" id="mTelaCheia">Tela cheia</button></div>
+        <p class="aviso soTeclado">Teclado e mouse no computador; no celular, controles de toque.</p>
+      </div>
+    </section>
+
+    <!-- HUD -->
+    <div id="hud" hidden>
+      <div id="hVidas"></div>
+      <div id="hHab"><span id="hQ"></span><span id="hF"></span><span id="hD"></span></div>
+      <div id="hObj"></div>
+      <div id="hChefe" hidden><span id="hChefeNome"></span><div class="barra"><div id="hChefeBarra"></div></div></div>
+      <div id="hHack" hidden><div id="hHackBarra"></div></div>
+      <div id="hDica"></div>
+      <div id="hRadio" hidden><b id="hRadioQuem"></b> <span id="hRadioTxt"></span></div>
+    </div>
+
+    <!-- CONTROLES DE TOQUE -->
+    <div id="toque" hidden>
+      <div id="zMov"></div><div id="zOlhar"></div>
+      <div id="stick"><div id="pino"></div></div>
+      <button class="tb" id="tTiro" aria-label="Atirar">●</button>
+      <button class="tb" id="tDash" aria-label="Esquivar">⤴</button>
+      <button class="tb" id="tE" aria-label="Hackear">E</button>
+      <button class="tb" id="tQ" aria-label="Habilidade do parceiro">Q</button>
+      <button class="tb" id="tF" aria-label="Equipamento">F</button>
+    </div>
+  </div>
+
+  <div class="teclas">
+    <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> mover</span><span>Mouse olhar e mirar</span><span>Clique atirar</span>
+    <span><kbd>Espaço</kbd> esquiva</span><span><kbd>E</kbd> hackear</span><span><kbd>Q</kbd> parceiro</span><span><kbd>F</kbd> equipamento</span>
+    <span><kbd>Esc</kbd> solta o mouse</span>
+  </div>
+</main>
+<footer>Mundo, personagens e arte originais, desenhados em código. Feito em HTML e JavaScript puro.</footer>
+
+<script>
+(() => {
+  "use strict";
+  // =====================================================================
+  //  UTILIDADES
+  // =====================================================================
+  const $ = (id) => document.getElementById(id);
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const dif = (a, b) => ((a - b + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+  const girar = (atual, alvo, passo) => atual + clamp(dif(alvo, atual), -passo, passo);
+  const pick = (a) => a[Math.floor(Math.random() * a.length)];
+  const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  // =====================================================================
+  //  DADOS DO MUNDO
+  // =====================================================================
+  const OPCOES = {
+    pele: ["#f3c9a5", "#d9a27a", "#a8693f", "#6b4226"],
+    cabelo: ["#1b1b24", "#5b3a29", "#c9a227", "#b03a6f", "#d8d8e8"],
+    estilo: ["curto", "longo", "raspado"],
+    casaco: ["#2f7f8f", "#8a3b3b", "#4a6b2f", "#6a4fa3", "#c97b2b"],
+  };
+  const POSTOS = ["Tenente", "Capitão", "Comandante"];
+  const FORCAS = {
+    blindado: { nome: "Blindado", desc: "escudo frontal; tiros pela frente quase não causam dano" },
+    veloz: { nome: "Veloz", desc: "anda e investe mais rápido" },
+    atirador: { nome: "Atirador", desc: "rajadas de 5 tiros" },
+    regenera: { nome: "Regenerativo", desc: "recupera integridade se ficar sem levar dano" },
+    obcecado: { nome: "Obcecado", desc: "ataca com muito mais frequência" },
+  };
+  const FRAQUEZAS = {
+    costas: { nome: "Costas expostas", desc: "dano dobrado pelas costas" },
+    superaquece: { nome: "Superaquece", desc: "trava 1,5 s depois de cada rajada" },
+    emp: { nome: "Vulnerável a EMP", desc: "o EMP o derruba por 6 s" },
+    rosa: { nome: "Rancor da Rosa", desc: "perde a calma com a Rosa: +50% de dano se ela estiver no time" },
+  };
+  const NOMES = ["Dorna", "Kessler", "Mabe", "Oruk", "Silas", "Teodora", "Varga", "Ilse", "Brann", "Odile", "Rook", "Sabine"];
+  const APELIDOS = ["Ferrolho", "Lâmina-Fria", "Paciente", "Sirene", "Prensa", "Contadora", "Remendo", "Sem-Sono"];
+  const IMPLANTES = {
+    derme: { nome: "Derme de grafeno", desc: "+1 vida máxima.", custo: 200 },
+    reflexo: { nome: "Reflexo sináptico", desc: "A esquiva recarrega quase duas vezes mais rápido.", custo: 150 },
+    otica: { nome: "Ótica tática", desc: "+25% de dano e revela a fraqueza do nêmesis.", custo: 250 },
+    braco: { nome: "Braço estabilizado", desc: "Atira 40% mais rápido.", custo: 200 },
+  };
+
+  // =====================================================================
+  //  ESTADO (salvo no navegador quando possível)
+  // =====================================================================
+  const CHAVE = "deriva_demo_v1";
+  const estadoInicial = () => ({
+    perfil: { nome: "Kai", pele: "#d9a27a", cabelo: "#1b1b24", estilo: "curto", casaco: "#2f7f8f" },
+    criado: false, creditos: 150, implantes: {}, confianca: 4, romance: false, noite: false,
+    assaltos: 0, nem: null, hier: null, log: [],
+    plano: { abordagem: "silenciosa", parceiro: "rosa", equip: "emp" },
+  });
+  let S = estadoInicial();
+  function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify(S)); } catch (e) { /* sem armazenamento: segue sem salvar */ } }
+
+  function gerarHalvard() {
+    const livres = NOMES.slice().sort(() => Math.random() - 0.5);
+    const tipo = Math.random() < 0.5 ? "humano" : "robo";
+    const nome = tipo === "robo" ? "Unidade " + pick(["K", "VX", "R", "T"]) + "-" + rnd(10, 99) : livres.pop();
+    S.hier = { capitaes: [livres.pop(), livres.pop()], tenentes: [livres.pop(), livres.pop()] };
+    S.nem = { nome, apelido: pick(APELIDOS), tipo, posto: "Tenente",
+              forcas: ["blindado", pick(["veloz", "atirador", "regenera"])],
+              fraqueza: pick(Object.keys(FRAQUEZAS)), conhecida: false, encontros: 0, derrotas: 0, ultimo: null };
+  }
+  const nomeNem = () => S.nem.nome + " “" + S.nem.apelido + "”";
+
+  function falaNemesis() {
+    const n = S.nem, nome = S.perfil.nome;
+    if (n.ultimo === "venceu") return "Lembra de mim, " + nome + "? Da última vez você saiu daqui se arrastando.";
+    if (n.ultimo === "derrotado") return n.tipo === "robo"
+      ? "Me remontaram depois da Doca 7. Peças novas, " + nome + ". Rancor antigo."
+      : "Tá vendo esta cicatriz, " + nome + "? Foi você. Hoje eu devolvo.";
+    if (n.ultimo === "humilhado") return "Você roubou a Halvard debaixo do meu nariz. Não sai daqui de novo, " + nome + ".";
+    return "Então você é " + nome + ", da Vagalume. A Halvard paga bem pela sua cabeça.";
+  }
+
+  // =====================================================================
+  //  RETRATOS EM PIXEL ART (24x32)
+  // =====================================================================
+  function pincel(c) { return (cor, x, y, w, h) => { c.fillStyle = cor; c.fillRect(x, y, w, h); }; }
+
+  function retratoJogador(cv, p, imp, olharEsq) {
+    const r = pincel(cv.getContext("2d"));
+    r("#2a1f3a", 0, 0, 24, 32);
+    r(p.casaco, 4, 20, 16, 12);
+    if (imp.braco) { r("#9aa6bf", 17, 21, 3, 11); r("#6b7590", 17, 24, 3, 1); r("#6b7590", 17, 28, 3, 1); }
+    r("#c0392b", 8, 19, 8, 3);
+    if (p.estilo === "longo") { r(p.cabelo, 4, 6, 3, 18); r(p.cabelo, 17, 6, 3, 18); }
+    r(p.pele, 7, 6, 10, 13);
+    if (p.estilo === "raspado") r(p.cabelo, 7, 5, 10, 1);
+    else { r(p.cabelo, 5, 3, 14, 5); r(p.cabelo, 5, 6, 2, 6); r(p.cabelo, 17, 6, 2, 6); r(p.cabelo, 7, 6, 10, 2); }
+    r("#fff", 9, 10, 2, 2); r("#fff", 14, 10, 2, 2);
+    const o = olharEsq ? 0 : 1;
+    r("#2b1a14", 9 + o, 10, 1, 2); r("#2b1a14", 14 + o, 10, 1, 2);
+    if (imp.otica) { r("#4fc3c8", 14, 10, 2, 2); r("#d6fbff", 14 + o, 10, 1, 1); }
+    if (imp.reflexo) { r("#ff9a3c", 7, 9, 1, 2); }
+    if (imp.derme) { r("#4fc3c8", 8, 17, 1, 2); r("#4fc3c8", 15, 16, 1, 3); }
+    r("#8a4a3a", 10, 16, 5, 1);
+    r("#4fc3c8", 18, 10, 1, 2);
+  }
+
+  function retratoRosa(cv, rosto) {
+    const r = pincel(cv.getContext("2d"));
+    r("#2a1f3a", 0, 0, 24, 32);
+    r("#e0752b", 4, 20, 16, 12); r("#f4e3c1", 9, 20, 6, 3);
+    r("#3b2418", 4, 2, 16, 8); r("#3b2418", 3, 6, 4, 14); r("#3b2418", 17, 6, 4, 14);
+    r("#f0b88f", 7, 6, 10, 13); r("#3b2418", 7, 6, 10, 2);
+    if (rosto === "timida") { r("#2b1a14", 9, 11, 2, 1); r("#2b1a14", 14, 11, 2, 1); r("#f08aa0", 7, 13, 2, 1); r("#f08aa0", 15, 13, 2, 1); }
+    else { r("#fff", 9, 10, 2, 2); r("#fff", 14, 10, 2, 2); r("#2b1a14", 10, 10, 1, 2); r("#2b1a14", 15, 10, 1, 2); }
+    if (rosto === "neutro") r("#b0454f", 10, 16, 5, 1);
+    else { r("#b0454f", 9, 15, 1, 1); r("#b0454f", 10, 16, 5, 1); r("#b0454f", 15, 15, 1, 1); }
+  }
+
+  function retratoFerro(cv) {
+    const r = pincel(cv.getContext("2d"));
+    r("#2a1f3a", 0, 0, 24, 32);
+    r("#5f6b85", 3, 20, 18, 12); r("#46506a", 6, 22, 12, 8);
+    r("#7d89a3", 6, 4, 12, 14); r("#5f6b85", 6, 4, 12, 2);
+    r("#4fd1ff", 8, 9, 8, 3); r("#2a3045", 8, 15, 8, 1); r("#46506a", 11, 1, 2, 3);
+  }
+
+  function retratoNemesis(cv, n) {
+    const r = pincel(cv.getContext("2d"));
+    r("#2a1f3a", 0, 0, 24, 32);
+    if (n.tipo === "robo") {
+      r("#6e3434", 3, 20, 18, 12); r("#d4a73a", 3, 20, 18, 1);
+      r("#7a3b3b", 6, 5, 12, 13); r("#5a2a2a", 6, 5, 12, 2);
+      r("#ff4a4a", 8, 10, 8, 2);
+      if (n.derrotas > 0) { r("#8a93a6", 13, 13, 5, 4); r("#5f6b85", 6, 7, 3, 3); }    // peças remontadas
+      r("#d4a73a", 11, 2, 2, 3);
+    } else {
+      r("#4a2020", 3, 20, 18, 12); r("#d4a73a", 3, 20, 18, 1);
+      r("#c99a7a", 8, 9, 8, 10); r("#3a3a44", 6, 4, 12, 6); r("#3a3a44", 6, 4, 2, 12); r("#3a3a44", 16, 4, 2, 12);
+      r("#ff4a4a", 8, 10, 8, 2);
+      if (n.derrotas > 0) { r("#8a2a2a", 9, 13, 1, 1); r("#8a2a2a", 10, 14, 1, 1); r("#8a2a2a", 11, 15, 1, 1); }   // cicatriz
+      r("#6a3030", 10, 17, 4, 1);
+    }
+    for (let i = 0; i <= POSTOS.indexOf(n.posto); i++) r("#ffd24a", 4 + i * 3, 26, 2, 2);  // insígnias
+  }
+
+  // =====================================================================
+  //  TELAS
+  // =====================================================================
+  let tela = "", voltarCriacao = "nave";
+  function irPara(id) {
+    tela = id;
+    document.querySelectorAll(".tela").forEach((t) => t.classList.toggle("on", t.id === "t-" + id));
+    $("hud").hidden = id !== "missao";
+    $("jogo").classList.toggle("mirando", id === "missao");
+    if (id === "criacao") renderCriacao();
+    if (id === "nave") renderNave();
+    if (id === "ranking") renderRanking();
+    if (id === "plano") renderPlano();
+    if (id === "bancada") renderBancada();
+    if (id === "rosa") iniciarRosa();
+    salvar();
+  }
+
+  document.addEventListener("click", (e) => {
+    const alvo = e.target.closest ? e.target.closest("[data-ir]") : null;
+    if (alvo) irPara(alvo.dataset.ir);
+  });
+
+  // ---------- criação ----------
+  function renderCriacao() {
+    $("cNome").value = S.perfil.nome;
+    $("cOk").textContent = S.criado ? "Salvar ▶" : "Embarcar ▶";
+    for (const chave of ["pele", "cabelo", "estilo", "casaco"]) montarSeletor(chave);
+    retratoJogador($("cPrev"), S.perfil, S.implantes);
+  }
+  function montarSeletor(chave) {
+    const box = $("c" + chave[0].toUpperCase() + chave.slice(1));
+    box.innerHTML = OPCOES[chave].map((v, i) =>
+      `<button class="op${chave === "estilo" ? " txt" : ""}${S.perfil[chave] === v ? " sel" : ""}" data-chave="${chave}" data-i="${i}"
+        ${chave === "estilo" ? "" : `style="background:${v}" aria-label="${chave} ${i + 1}"`}>${chave === "estilo" ? v : ""}</button>`).join("");
+  }
+  $("t-criacao").addEventListener("click", (e) => {
+    const b = e.target.closest ? e.target.closest("[data-chave]") : null;
+    if (!b) return;
+    S.perfil[b.dataset.chave] = OPCOES[b.dataset.chave][+b.dataset.i];
+    montarSeletor(b.dataset.chave);
+    retratoJogador($("cPrev"), S.perfil, S.implantes);
+  });
+  $("cOk").addEventListener("click", () => {
+    S.perfil.nome = $("cNome").value.trim().slice(0, 12) || "Kai";
+    const primeira = !S.criado;
+    S.criado = true;
+    irPara(primeira ? "nave" : voltarCriacao);
+  });
+
+  // ---------- nave ----------
+  function renderNave() {
+    const n = S.nem, nome = S.perfil.nome;
+    $("nCred").textContent = S.creditos;
+    retratoJogador($("nRet"), S.perfil, S.implantes);
+    let eco;
+    if (S.assaltos === 0) eco = "Tudo pronto, " + nome + ". A Halvard guarda um núcleo de dados no cofre da Doca 7. Monte o plano no quadro de assalto e veja quem guarda o cofre: " + nomeNem() + ".";
+    else if (n.ultimo === "venceu") eco = "Que bom te ver de pé, " + nome + ". " + nomeNem() + " subiu para " + n.posto + " às suas custas.";
+    else if (n.ultimo === "derrotado") eco = nomeNem() + " vai voltar, " + nome + ". A Halvard não desperdiça ninguém.";
+    else eco = nomeNem() + " ficou obcecado por você. A rede da Halvard só fala disso.";
+    if (S.noite) eco += " A Rosa está acordada na cabine do piloto.";
+    $("nEco").innerHTML = "<b>ECO:</b> " + esc(eco);
+    $("nPlano").textContent = S.assaltos === 0 ? "Planeje o golpe no cofre da Doca 7." : "A Doca 7 reforçou a segurança. Tentar de novo?";
+    $("nNem").textContent = n.posto + " " + nomeNem() + " · " + (n.encontros ? n.encontros + " encontro(s)" : "ainda não se viram");
+    $("nRosa").innerHTML = S.noite ? '<span class="alerta">♥ A Rosa quer conversar.</span>' : "Rosa · confiança " + S.confianca + "/10" + (S.romance ? " · ♥" : "");
+  }
+
+  // ---------- hierarquia (nêmesis) ----------
+  function renderRanking() {
+    const n = S.nem;
+    const pessoa = (nome) => `<span class="pessoa">${esc(nome)}</span>`;
+    const nemTag = `<span class="pessoa nem">${esc(nomeNem())}</span>`;
+    const linha = (rot, lista) => `<div class="nivel"><span class="rot">${rot}</span>${lista}</div>`;
+    const fr = FRAQUEZAS[n.fraqueza];
+    $("t-ranking").innerHTML = `
+      <h2>Hierarquia da Halvard</h2>
+      <p class="sub">A segurança da Doca 7. Eles sobem de posto, lembram de você e mudam a cada encontro.</p>
+      <div class="hier">
+        ${linha("Diretor", '<span class="pessoa oculta">???</span>')}
+        ${n.posto === "Comandante" ? linha("Comandante", nemTag) : ""}
+        ${linha("Capitães", S.hier.capitaes.map(pessoa).join("") + (n.posto === "Capitão" ? nemTag : ""))}
+        ${linha("Tenentes", S.hier.tenentes.map(pessoa).join("") + (n.posto === "Tenente" ? nemTag : ""))}
+      </div>
+      <div class="ficha">
+        <canvas id="rkNem" class="retrato" width="24" height="32"></canvas>
+        <div>
+          <h3>${esc(n.posto)} ${esc(nomeNem())}</h3>
+          <p>${n.tipo === "robo" ? "Robô de combate" : "Humano com exoarmadura"} · guarda o cofre da Doca 7 · encontros: ${n.encontros}</p>
+          <p><b>Forças:</b> ${n.forcas.map((f) => esc(FORCAS[f].nome) + " (" + esc(FORCAS[f].desc) + ")").join("; ")}</p>
+          <p><b>Fraqueza:</b> ${n.conhecida ? esc(fr.nome) + " (" + esc(fr.desc) + ")" : "desconhecida"}</p>
+          <p class="fala">“${esc(falaNemesis())}”</p>
+          ${n.conhecida ? "" : `<div class="acoes"><button class="btn" id="rkIntel" ${S.creditos < 100 ? "disabled" : ""}>ECO investiga a fraqueza · 100 créditos</button><span class="aviso">Você tem ${S.creditos}.</span></div>`}
+        </div>
+      </div>
+      <h3>Histórico</h3>
+      <ul class="hist">${S.log.length ? S.log.map((l) => "<li>" + esc(l) + "</li>").join("") : "<li>Vocês ainda não se encontraram.</li>"}</ul>
+      <div class="acoes"><button class="btn sec" data-ir="nave">◀ Voltar à nave</button></div>`;
+    retratoNemesis($("rkNem"), n);
+    const intel = $("rkIntel");
+    if (intel) intel.addEventListener("click", () => {
+      if (S.creditos < 100) return;
+      S.creditos -= 100; n.conhecida = true; S.log.push("ECO descobriu a fraqueza de " + nomeNem() + ": " + fr.nome + ".");
+      renderRanking(); salvar();
+    });
+  }
+
+  // ---------- planejamento do assalto ----------
+  const OPCOES_PLANO = {
+    abordagem: [
+      { v: "silenciosa", t: "Silenciosa", d: "ECO desliga as câmeras. Inimigos começam desatentos. Bônus por chegar ao cofre sem alarme." },
+      { v: "barulhenta", t: "Barulhenta", d: "+1 vida e +25% de dano. Todo mundo já sabe que você chegou." }],
+    parceiro: [
+      { v: "rosa", t: "Rosa", d: "Q: fogo de supressão. Inimigos à vista ficam lentos e sem atirar por 3,5 s." },
+      { v: "ferro", t: "Ferro", d: "Q: escudo frontal. Você fica invulnerável por 3 s." }],
+    equip: [
+      { v: "emp", t: "Granada EMP", d: "F: atordoa robôs e o nêmesis próximos." },
+      { v: "kit", t: "Kit médico", d: "F: recupera 2 vidas." }],
+  };
+  function renderPlano() {
+    const n = S.nem, p = S.plano;
+    const grupo = (chave, titulo) => `<div class="grupo"><b>${titulo}</b><div class="escolhas">${OPCOES_PLANO[chave].map((o) =>
+      `<button class="escolha${p[chave] === o.v ? " sel" : ""}" data-plano="${chave}" data-v="${o.v}">
+        ${chave === "parceiro" ? `<canvas class="retrato" width="24" height="32" data-ret="${o.v}"></canvas>` : ""}
+        <span><b>${o.t}</b><small>${o.d}</small></span></button>`).join("")}</div></div>`;
+    $("t-plano").innerHTML = `
+      <h2>Quadro de assalto</h2>
+      <p class="sub">Alvo: núcleo de dados no cofre da Doca 7. Guardado por ${esc(n.posto)} ${esc(nomeNem())}, ${n.conhecida ? "fraqueza: " + esc(FRAQUEZAS[n.fraqueza].nome) : "fraqueza desconhecida (veja a hierarquia)"}.</p>
+      ${grupo("abordagem", "Abordagem")}${grupo("parceiro", "Quem vai com você")}${grupo("equip", "Equipamento")}
+      <div class="acoes"><button class="btn" id="pIr">Começar o assalto ▶</button><button class="btn sec" data-ir="nave">◀ Voltar</button>
+      <span class="aviso">A ECO acompanha pelo rádio em qualquer plano.</span></div>`;
+    document.querySelectorAll("#t-plano canvas[data-ret]").forEach((c) => c.dataset.ret === "rosa" ? retratoRosa(c, "sorriso") : retratoFerro(c));
+    $("pIr").addEventListener("click", () => { iniciarMissao(); irPara("missao"); });
+  }
+  $("t-plano").addEventListener("click", (e) => {
+    const b = e.target.closest ? e.target.closest("[data-plano]") : null;
+    if (!b) return;
+    S.plano[b.dataset.plano] = b.dataset.v;
+    renderPlano();
+  });
+
+  // ---------- bancada de implantes ----------
+  function renderBancada() {
+    $("t-bancada").innerHTML = `
+      <div class="grade2"><div>
+        <h2>Bancada de implantes</h2>
+        <p class="sub">Você tem <span class="valor">${S.creditos}</span> créditos. Implantes valem para todos os próximos assaltos.</p>
+        ${Object.entries(IMPLANTES).map(([k, im]) => `
+          <div class="impl${S.implantes[k] ? " tem" : ""}"><span><b>${im.nome}</b><small>${im.desc}</small></span>
+          ${S.implantes[k] ? '<span class="bom">Instalado</span>' : `<button class="btn" data-comprar="${k}" ${S.creditos < im.custo ? "disabled" : ""}>${im.custo} cr</button>`}</div>`).join("")}
+        <div class="acoes"><button class="btn sec" id="bVisual">Mudar aparência</button><button class="btn sec" data-ir="nave">◀ Voltar à nave</button></div>
+      </div><canvas id="bRet" class="retrato" width="24" height="32" style="width:12em;height:16em"></canvas></div>`;
+    retratoJogador($("bRet"), S.perfil, S.implantes);
+    $("bVisual").addEventListener("click", () => { voltarCriacao = "bancada"; irPara("criacao"); });
+  }
+  $("t-bancada").addEventListener("click", (e) => {
+    const b = e.target.closest ? e.target.closest("[data-comprar]") : null;
+    if (!b) return;
+    const k = b.dataset.comprar, im = IMPLANTES[k];
+    if (S.implantes[k] || S.creditos < im.custo) return;
+    S.creditos -= im.custo; S.implantes[k] = true;
+    if (k === "otica" && !S.nem.conhecida) { S.nem.conhecida = true; S.log.push("A ótica tática revelou a fraqueza de " + nomeNem() + "."); }
+    renderBancada(); salvar();
+  });
+
+  // =====================================================================
+  //  CENA DA ROSA (romance)
+  // =====================================================================
+  let rConf = 0, rTimer = null, rFimDeCena = false;
+  const NOS = {
+    inicio: { rosto: "neutro", texto: () => "Também sem sono, " + S.perfil.nome + "? Depois da Doca 7 eu não consigo desligar a cabeça.",
+      opcoes: [
+        { t: "[Empática] Penso na sua irmã. Estamos mais perto de quitar o contrato dela.", d: 2, n: "r1a" },
+        { t: "[Pragmática] Revisando a rota. A Halvard vai vir atrás da gente.", d: 0, n: "r1b" },
+        { t: "[Provocadora] Esperando você aparecer.", d: 1, n: "r1c" }] },
+    r1a: { rosto: "timida", texto: () => "Você lembra disso? Eu falei uma vez, de passagem. E você guardou.", auto: "meio" },
+    r1b: { rosto: "neutro", texto: () => "Sempre o trabalho. Tudo bem. Mas fica aqui um pouco, a vista ajuda a pensar.", auto: "meio" },
+    r1c: { rosto: "sorriso", texto: () => "Ha! Ousadia. Por acaso eu estava mesmo passando por aqui. Por acaso.", auto: "meio" },
+    meio: { rosto: "neutro", texto: () => "Quando embarquei eu só queria o contrato quitado e distância da Halvard. Não esperava encontrar gente de verdade.",
+      opcoes: [
+        { t: "Você é da família agora. Eu me importo com você.", d: 2, n: "r2a" },
+        { t: "Você é a melhor piloto com quem já voei.", d: 1, n: "r2b" },
+        { t: "A vista daqui é boa. A companhia também.", d: 1, n: "r2c" }] },
+    r2a: { rosto: "timida", texto: () => "Não fala assim. Eu odeio ficar sem graça... e fico pior ainda quando é você olhando.", auto: "tensao" },
+    r2b: { rosto: "sorriso", texto: () => "A melhor? Anota aí, vou cobrar isso na frente do Ferro. Mas só depois que você me olhar assim mais um pouco.", auto: "tensao" },
+    r2c: { rosto: "timida", texto: () => "Você não tem vergonha, né? Ainda bem. Cansei de gente que tem.", auto: "tensao" },
+    tensao: { rosto: "timida", texto: () => "Ela dá um passo, depois outro, até você sentir o calor dela através do casaco. — Sabe quanto tempo eu passei fingindo que não reparava em você? Toda vez que você assume o comando eu perco o fio do que ia dizer.", auto: "perto" },
+    perto: { rosto: "timida", texto: () => "Os dedos dela encontram a gola do seu casaco. A voz sai baixa, quase um sussurro. — Eu tracei uma rota de fuga só pra mim. Nunca imaginei que alguém fosse ficar nela comigo. Me diz o que você quer, " + S.perfil.nome + ".",
+      opcoes: [
+        { t: "Fique. Fique comigo esta noite.", d: 2, n: "final" },
+        { t: "Eu quero você. Agora.", d: 2, n: "final" },
+        { t: "Vamos com calma. Amanhã a gente conversa.", d: 0, n: "calma" }] },
+  };
+
+  function rSetConf() {
+    $("rBarra").style.width = rConf * 10 + "%";
+    $("rValor").textContent = rConf + "/10";
+  }
+  function rDigitar(texto, fim) {
+    clearInterval(rTimer); $("rTexto").textContent = ""; let i = 0;
+    rTimer = setInterval(() => {
+      $("rTexto").textContent = texto.slice(0, ++i);
+      if (i >= texto.length) { clearInterval(rTimer); if (fim) fim(); }
+    }, 16);
+  }
+  function rBotao(rotulo, fn) {
+    const b = document.createElement("button"); b.textContent = rotulo; b.addEventListener("click", fn);
+    $("rOps").appendChild(b); return b;
+  }
+  function iniciarRosa() {
+    rConf = S.confianca; rFimDeCena = false; rSetConf();
+    $("rRotJ").textContent = S.perfil.nome + " (você)";
+    retratoJogador($("rJog"), S.perfil, S.implantes, true);
+    $("rFade").style.opacity = 0; $("rOps").innerHTML = ""; $("rNome").textContent = "Rosa";
+    const nome = S.perfil.nome;
+    if (!S.noite) {                                    // conversa curta
+      retratoRosa($("rRosa"), S.romance ? "timida" : "sorriso");
+      const t = S.assaltos === 0
+        ? "Primeiro o trabalho, " + nome + ". Depois a gente conversa. E se quiser alguém que acerte o alvo de verdade, me leva no assalto."
+        : S.romance ? "Ei, " + nome + ". Ainda tô pensando na outra noite. Toma cuidado lá fora, tá?"
+        : "Bom trabalho na Doca 7. Mas o próximo vai ser mais difícil. A Halvard não esquece.";
+      rDigitar(t, () => rBotao("◀ Voltar à nave", () => irPara("nave")).focus());
+      return;
+    }
+    rMostrar("inicio");
+  }
+  function rMostrar(id) {
+    if (id === "final") return rConf >= 8 ? rRomance() : rAmizade(true);
+    if (id === "calma") return rAmizade(false);
+    const no = NOS[id];
+    $("rOps").innerHTML = ""; $("rNome").textContent = "Rosa";
+    retratoRosa($("rRosa"), no.rosto);
+    rDigitar(no.texto(), () => {
+      if (no.auto) rBotao("Continuar ▶", () => rMostrar(no.auto)).focus();
+      else no.opcoes.forEach((o, k) => rBotao((k + 1) + ". " + o.t, () => { rConf = clamp(rConf + o.d, 0, 10); rSetConf(); rMostrar(o.n); }));
+    });
+  }
+  function rRomance() {
+    const nome = S.perfil.nome;
+    const cenas = [
+      { quem: "", rosto: "timida", t: "A nave, as estrelas, as dívidas: tudo fica pequeno. Ela te puxa pela gola e o beijo começa devagar, quase uma pergunta. A resposta vem das suas mãos na cintura dela. Quando o fôlego falta, a testa dela se apoia na sua." },
+      { quem: "Rosa", rosto: "sorriso", t: "— Cabine. Agora. Antes que a ECO decida narrar a cena. — A risada dela some contra o seu pescoço. — E nem uma palavra sobre isso amanhã, entendeu?" },
+      { quem: "", rosto: "timida", t: "Entre risos baixos e passos que tropeçam nos cabos do corredor, a porta da cabine se fecha atrás de vocês. A luz das estrelas ainda entra pela janela por mais um instante... e depois só há vocês dois." },
+    ];
+    const escurecer = () => {
+      $("rOps").innerHTML = ""; $("rFadeTxt").textContent = ""; $("rNome").textContent = "";
+      $("rFade").style.opacity = 1;                                  // corte de cena (fade to black)
+      setTimeout(() => { $("rFadeTxt").textContent = "Na manhã seguinte..."; }, 2300);
+      setTimeout(() => {
+        $("rFade").style.opacity = 0; $("rNome").textContent = "Rosa"; retratoRosa($("rRosa"), "sorriso");
+        rDigitar("Bom dia, " + nome + ". — Ela sorri, a voz ainda rouca de sono. — A cama da cabine é pequena demais, e eu não reclamei nem uma vez. Não foi coisa de uma noite só, tá? O café hoje é por minha conta. Mas se a ECO fizer algum comentário, a culpa é toda sua.", () =>
+          rEncerrar("Romance com a Rosa ♥", true));
+      }, 5000);
+    };
+    const passo = (i) => {
+      $("rOps").innerHTML = ""; $("rNome").textContent = cenas[i].quem; retratoRosa($("rRosa"), cenas[i].rosto);
+      rDigitar(cenas[i].t, () => rBotao("Continuar ▶", () => (i + 1 < cenas.length ? passo(i + 1) : escurecer())).focus());
+    };
+    passo(0);
+  }
+  function rAmizade(baixa) {
+    $("rOps").innerHTML = ""; $("rNome").textContent = "Rosa"; retratoRosa($("rRosa"), "sorriso");
+    rDigitar(baixa
+      ? "Rosa hesita e dá um passo atrás. — Ainda preciso de um tempo pra confiar de verdade. Mas gostei de estar aqui com você. Boa noite."
+      : "Rosa sorri, aliviada. — Tem razão. Sem pressa. Boa noite. E obrigada por me ouvir.",
+      () => rEncerrar(baixa ? "Confiança insuficiente para o romance (precisa de 8)" : "Você escolheu ir devagar", false));
+  }
+  function rEncerrar(titulo, romance) {
+    if (rFimDeCena) return;
+    rFimDeCena = true;
+    S.confianca = rConf; S.noite = false; if (romance) S.romance = true;
+    salvar();
+    const p = document.createElement("div"); p.className = "fim"; p.textContent = titulo; $("rOps").appendChild(p);
+    rBotao("◀ Voltar à nave", () => irPara("nave")).focus();
+  }
+  addEventListener("keydown", (e) => {
+    if (tela !== "rosa" || e.target.tagName === "INPUT") return;
+    const bs = [...document.querySelectorAll("#rOps button")];
+    if (["1", "2", "3"].includes(e.key) && bs[+e.key - 1]) bs[+e.key - 1].click();
+  });
+
+  // =====================================================================
+  //  MISSÃO EM PRIMEIRA PESSOA (raycasting)
+  // =====================================================================
+  const W = 320, H = 180, PL = 0.88, ESC = W / (2 * PL);
+  const cv = $("tela"), g = cv.getContext("2d");
+  g.imageSmoothingEnabled = false;
+
+  // 1 aço · 2 caixas · 3 parede do cofre · D porta do cofre · . chão
+  const MAPA_BASE = [
+    "111111111111111111111111",
+    "1......1.......1.......1",
+    "1......1...2...1...2...1",
+    "1..2...........1.......1",
+    "1......1...2...........1",
+    "1111.111111.111111.11111",
+    "1......1...............1",
+    "1..2...1...2......2....1",
+    "1..........333D333.....1",
+    "1......1...3.....3.....1",
+    "1111.111...3.....3..2..1",
+    "1......1...3.....3.....1",
+    "1..2...1...3333333.....1",
+    "1......1...............1",
+    "1......1.......2.......1",
+    "111111111111111111111111",
+  ];
+  const MW = MAPA_BASE[0].length, MH = MAPA_BASE.length;
+  const PORTA = { x: 14, y: 8 };
+  const COR = { "1": [74, 96, 140], "2": [196, 143, 74], "3": [138, 102, 52], "D": [190, 60, 50] };
+
+  let M = null;                    // estado da missão
+  const teclas = {}, mouse = { down: false };
+  let travado = false;
+  const zbuf = new Float32Array(W).fill(99);
+
+  const celula = (x, y) => {
+    const cx = Math.floor(x), cy = Math.floor(y);
+    return (cx < 0 || cy < 0 || cx >= MW || cy >= MH) ? "1" : M.mapa[cy][cx];
+  };
+  const livre = (x, y, r) => celula(x - r, y - r) === "." && celula(x + r, y - r) === "." && celula(x - r, y + r) === "." && celula(x + r, y + r) === ".";
+  function mover(o, dx, dy, r) {
+    let bateu = false;
+    if (livre(o.x + dx, o.y, r)) o.x += dx; else if (dx) bateu = true;
+    if (livre(o.x, o.y + dy, r)) o.y += dy; else if (dy) bateu = true;
+    return bateu;
+  }
+  function visao(ax, ay, bx, by) {
+    const d = Math.hypot(bx - ax, by - ay), n = Math.ceil(d / 0.15);
+    for (let i = 1; i < n; i++) if (celula(ax + (bx - ax) * i / n, ay + (by - ay) * i / n) !== ".") return false;
+    return true;
+  }
+
+  // ----- sprites 32x32 gerados em código -----
+  const cacheSpr = {};
+  function sprite(chave, desenhar) {
+    if (cacheSpr[chave]) return cacheSpr[chave];
+    const c = document.createElement("canvas"); c.width = 32; c.height = 32;
+    desenhar(pincel(c.getContext("2d")));
+    return (cacheSpr[chave] = c);
+  }
+  function sprDrone(aviso, atord) {
+    return sprite("d" + aviso + atord, (R) => {
+      R("#2a3045", 3, 7, 10, 2); R("#2a3045", 19, 7, 10, 2); R("#46506a", 15, 6, 2, 4);
+      R(atord ? "#3b4152" : "#5f6b85", 8, 9, 16, 12); R("#46506a", 10, 11, 12, 8);
+      R(atord ? "#222" : aviso ? "#ffe14a" : "#ff4a4a", 13, 13, 6, 4);
+      R("#2a3045", 14, 21, 4, 4);
+    });
+  }
+  function sprRobo(vista, aviso, atord, escudo, nem) {
+    return sprite("r" + vista + aviso + atord + escudo + nem, (R) => {
+      const corpo = nem ? "#7a3b3b" : "#5f6b85", escuro = nem ? "#4a2020" : "#2a3045", meio = nem ? "#5a2a2a" : "#46506a";
+      R(escuro, 8, 26, 6, 6); R(escuro, 18, 26, 6, 6);
+      R(atord ? "#3b4152" : corpo, 4, 6, 24, 20);
+      R(nem ? "#d4a73a" : escuro, 4, 6, 24, 2); R(escuro, 4, 24, 24, 2);
+      R(atord ? "#2f3444" : meio, 8, 10, 16, 12);
+      R(meio, 10, 2, 12, 5);
+      if (vista === "f") {
+        R(atord ? "#222" : aviso ? "#ffe14a" : "#ff4a4a", 12, 3, 8, 3);
+        if (escudo && !atord) {
+          R("rgba(79,209,255,.35)", 5, 8, 22, 16);
+          R("#4fd1ff", 5, 8, 22, 1); R("#4fd1ff", 5, 23, 22, 1); R("#4fd1ff", 5, 8, 1, 16); R("#4fd1ff", 26, 8, 1, 16);
+        }
+      } else {
+        R(meio, 15, 0, 2, 3);
+        R(aviso ? "#ffe14a" : "#ff9a3c", 11, 11, 10, 10); R("#fff3c4", 14, 14, 4, 4);
+      }
+    });
+  }
+  function sprHumano(vista, aviso, atord, escudo) {
+    return sprite("h" + vista + aviso + atord + escudo, (R) => {
+      R("#2a2a33", 11, 24, 4, 8); R("#2a2a33", 17, 24, 4, 8);
+      R(atord ? "#3a2a2a" : "#6b2f2f", 9, 12, 14, 13); R("#d4a73a", 9, 12, 14, 1);
+      R("#4a2020", 5, 12, 5, 5); R("#4a2020", 22, 12, 5, 5);
+      R("#4a2020", 6, 17, 3, 8); R("#4a2020", 23, 17, 3, 8);
+      R("#3a3a44", 11, 3, 10, 9);
+      if (vista === "f") {
+        R("#1f2430", 24, 18, 3, 8);
+        R(atord ? "#222" : aviso ? "#ffe14a" : "#ff4a4a", 12, 6, 8, 2);
+        if (escudo && !atord) {
+          R("rgba(79,209,255,.35)", 5, 9, 22, 15);
+          R("#4fd1ff", 5, 9, 22, 1); R("#4fd1ff", 5, 23, 22, 1); R("#4fd1ff", 5, 9, 1, 15); R("#4fd1ff", 26, 9, 1, 15);
+        }
+      } else {
+        R(aviso ? "#ffe14a" : "#ff9a3c", 12, 14, 8, 8); R("#fff3c4", 14, 16, 4, 4);      // gerador nas costas
+      }
+    });
+  }
+  const sprNucleo = () => sprite("nucleo", (R) => {
+    R("#1f2a3a", 9, 14, 14, 14); R("#4fc3c8", 11, 16, 10, 10); R("#d6fbff", 14, 19, 4, 4); R("#2f6f7a", 9, 14, 14, 2);
+  });
+  const sprSaida = () => sprite("saida", (R) => {
+    R("#46506a", 14, 4, 4, 28); R("#7fe08a", 11, 0, 10, 6); R("#d8ffd8", 14, 1, 4, 3); R("#2a3045", 8, 28, 16, 4);
+  });
+
+  // ----- fundo da missão: teto e chão em degradê -----
+  const fundoMissao = document.createElement("canvas"); fundoMissao.width = W; fundoMissao.height = H;
+  (function () {
+    const c = fundoMissao.getContext("2d");
+    for (let y = 0; y < H / 2; y++) { const t = y / (H / 2); c.fillStyle = `rgb(${10 + t * 20 | 0},${10 + t * 16 | 0},${26 + t * 26 | 0})`; c.fillRect(0, y, W, 1); }
+    for (let y = H / 2; y < H; y++) { const t = (y - H / 2) / (H / 2); c.fillStyle = `rgb(${34 + t * 34 | 0},${28 + t * 28 | 0},${20 + t * 20 | 0})`; c.fillRect(0, y, W, 1); }
+  })();
+
+  // ----- criação da missão -----
+  function criarInim(tipo, x, y) {
+    const e = { tipo, x, y, fac: Math.random() * 6.28, estado: "persegue", t: 1.5 + Math.random() * 1.5, flash: 0, lock: 0,
+                alerta: false, reporta: 0, lento: 0, stun: 0, morto: false, semDano: 0, lado: 1, giroIdle: Math.random() < 0.5 ? 1 : -1, avisou: false };
+    if (tipo === "drone") Object.assign(e, { hp: 5, max: 5, r: 0.3 });
+    if (tipo === "sentinela") Object.assign(e, { hp: 24, max: 24, r: 0.45 });
+    if (tipo === "nemesis") { const m = [1, 1.3, 1.6][POSTOS.indexOf(S.nem.posto)]; Object.assign(e, { hp: 60 * m, max: 60 * m, r: 0.45, ativo: false, fac: -Math.PI / 2 }); }
+    return e;
+  }
+  function iniciarMissao() {
+    const p = S.plano;
+    const maxV = 5 + (S.implantes.derme ? 1 : 0) + (p.abordagem === "barulhenta" ? 1 : 0);
+    M = {
+      mapa: MAPA_BASE.map((r) => r.split("")),
+      jog: { x: 2.5, y: 2.5, ang: 0, hp: maxV, max: maxV, inv: 0, dashT: 0, dashCd: 0, dvx: 0, dvy: 0, cd: 0, recuo: 0 },
+      inim: [], tiros: [], fx: [], fase: "infiltrar", hack: 0, alarme: false, limpo: false,
+      loot: { x: 14.5, y: 10.5, pego: false }, saida: { x: 2.5, y: 13.5 },
+      qCd: 0, escudo: 0, fUsado: false, tempo: 0, tremor: 0, flashDano: 0, marca: { t: 0, tipo: "" },
+      radio: [], radioAtual: null, campo: null, campoT: 0, nemEncontrado: false, estado: "intro", fimT: 0, superMsg: false,
+    };
+    for (const [x, y] of [[12.5, 1.5], [19.5, 3.5], [20.5, 7.5], [9.5, 13.5], [5.5, 6.5]]) M.inim.push(criarInim("drone", x, y));
+    for (const [x, y] of [[20.5, 12.5], [13.5, 6.5]]) M.inim.push(criarInim("sentinela", x, y));
+    M.nemesis = criarInim("nemesis", 13.2, 9.6); M.inim.push(M.nemesis);
+    if (p.abordagem === "barulhenta") { M.alarme = true; for (const e of M.inim) if (e.tipo !== "nemesis") e.alerta = true; }
+    const parc = p.parceiro === "rosa" ? "Rosa" : "Ferro";
+    $("mResumo").textContent = "Plano: abordagem " + p.abordagem + " · " + parc + " no time · " + (p.equip === "emp" ? "granada EMP" : "kit médico") + ".";
+    for (const k in teclas) teclas[k] = false;
+    $("tQ").textContent = p.parceiro === "rosa" ? "Rosa" : "Ferro";
+    $("tF").textContent = p.equip === "emp" ? "EMP" : "Kit";
+    soltarJoy(); olhar = null; mouse.down = false;
+  }
+  function comecarMissao() {
+    if (!M || M.estado !== "intro") return;
+    M.estado = "jogando";
+    $("t-missao").classList.remove("on");
+    if (!toque) pedirMouse();
+    radio("ECO", S.plano.abordagem === "silenciosa"
+      ? "Câmeras desligadas. Eles não sabem que estamos aqui. Se alguém te vir, derruba antes que ele chame reforço."
+      : "Entrada barulhenta, então. Todo mundo já sabe que você chegou. O cofre fica no centro da doca.");
+  }
+  $("mComecar").addEventListener("click", comecarMissao);
+
+  function pedirMouse() {
+    try { const r = cv.requestPointerLock && cv.requestPointerLock(); if (r && r.catch) r.catch(() => {}); } catch (e) { /* o visualizador pode recusar: setas viram a câmera */ }
+  }
+  document.addEventListener("pointerlockchange", () => { travado = document.pointerLockElement === cv; });
+
+  function radio(quem, texto) { M.radio.push({ quem, texto }); }
+  function disparaAlarme(msg) {
+    if (M.alarme) return;
+    M.alarme = true;
+    for (const e of M.inim) if (!e.morto && (e.tipo !== "nemesis" || e.ativo)) e.alerta = true;
+    radio("ECO", msg);
+  }
+  function ferir() {
+    const p = M.jog;
+    if (p.inv > 0 || p.dashT > 0 || M.escudo > 0 || M.estado !== "jogando") return;
+    p.hp--; p.inv = 1.0; M.tremor = 0.25; M.flashDano = 0.45;
+    if (p.hp <= 0) fimMissao("morte");
+  }
+
+  // ----- entrada -----
+  addEventListener("keydown", (e) => {
+    if (e.target.tagName === "INPUT") return;
+    const k = e.key.toLowerCase();
+    if (tela === "missao") {
+      if (k === " " || k.startsWith("arrow")) e.preventDefault();
+      if (M && M.estado === "intro" && k === "enter") comecarMissao();
+      if (M && M.estado === "jogando" && !e.repeat) {
+        if (k === "q") usarParceiro();
+        if (k === "f") usarEquip();
+      }
+    }
+    teclas[k] = true;
+  });
+  addEventListener("keyup", (e) => { teclas[e.key.toLowerCase()] = false; });
+  addEventListener("blur", () => { for (const k in teclas) teclas[k] = false; mouse.down = false; });
+  cv.addEventListener("mousedown", () => {
+    if (tela !== "missao" || !M || M.estado !== "jogando") return;
+    if (!travado) pedirMouse();
+    mouse.down = true;
+  });
+  addEventListener("mouseup", () => { mouse.down = false; });
+  cv.addEventListener("contextmenu", (e) => e.preventDefault());
+  addEventListener("mousemove", (e) => {
+    if (tela !== "missao" || !M || M.estado !== "jogando") return;
+    if (travado) M.jog.ang += e.movementX * 0.0022;
+  });
+
+  // ----- controles de toque (celular) -----
+  let toque = false;
+  const joy = { ativo: false, id: null, ox: 0, oy: 0, x: 0, y: 0 };
+  let olhar = null;
+  function ativarToque() { if (toque) return; toque = true; document.body.classList.add("toque"); }
+  try { if (matchMedia("(pointer: coarse)").matches) ativarToque(); } catch (e) { /* sem matchMedia */ }
+  addEventListener("touchstart", ativarToque, { passive: true });
+
+  const zMov = $("zMov"), zOlhar = $("zOlhar"), stick = $("stick"), pino = $("pino");
+  zMov.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    if (joy.ativo) return;
+    try { zMov.setPointerCapture(e.pointerId); } catch (_) { /* nada */ }
+    const b = $("jogo").getBoundingClientRect();
+    Object.assign(joy, { ativo: true, id: e.pointerId, ox: e.clientX, oy: e.clientY, x: 0, y: 0 });
+    stick.style.left = (e.clientX - b.left) + "px"; stick.style.top = (e.clientY - b.top) + "px";
+    stick.classList.add("on"); pino.style.transform = "";
+  });
+  zMov.addEventListener("pointermove", (e) => {
+    if (!joy.ativo || e.pointerId !== joy.id) return;
+    const R = stick.offsetWidth / 2 || 40, dx = e.clientX - joy.ox, dy = e.clientY - joy.oy, k = Math.max(R, Math.hypot(dx, dy));
+    joy.x = dx / k; joy.y = dy / k;
+    pino.style.transform = "translate(" + joy.x * R + "px," + joy.y * R + "px)";
+  });
+  function soltarJoy(e) { if (e && e.pointerId !== joy.id) return; joy.ativo = false; joy.x = 0; joy.y = 0; stick.classList.remove("on"); }
+  zMov.addEventListener("pointerup", soltarJoy); zMov.addEventListener("pointercancel", soltarJoy);
+
+  zOlhar.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    try { zOlhar.setPointerCapture(e.pointerId); } catch (_) { /* nada */ }
+    olhar = { id: e.pointerId, x: e.clientX };
+  });
+  zOlhar.addEventListener("pointermove", (e) => {
+    if (!olhar || e.pointerId !== olhar.id || !M || M.estado !== "jogando") return;
+    M.jog.ang += (e.clientX - olhar.x) * 0.0075; olhar.x = e.clientX;
+  });
+  const soltarOlhar = (e) => { if (olhar && e.pointerId === olhar.id) olhar = null; };
+  zOlhar.addEventListener("pointerup", soltarOlhar); zOlhar.addEventListener("pointercancel", soltarOlhar);
+
+  function botaoToque(id, apertar, soltar) {
+    const b = $(id);
+    b.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      try { b.setPointerCapture(e.pointerId); } catch (_) { /* nada */ }
+      if (M && M.estado === "jogando") apertar();
+      b.classList.add("ap");
+    });
+    const fim = () => { if (soltar) soltar(); b.classList.remove("ap"); };
+    b.addEventListener("pointerup", fim); b.addEventListener("pointercancel", fim);
+  }
+  botaoToque("tTiro", () => { mouse.down = true; }, () => { mouse.down = false; });
+  botaoToque("tDash", () => { teclas[" "] = true; }, () => { teclas[" "] = false; });
+  botaoToque("tE", () => { teclas["e"] = true; }, () => { teclas["e"] = false; });
+  botaoToque("tQ", () => usarParceiro());
+  botaoToque("tF", () => usarEquip());
+  $("mTelaCheia").addEventListener("click", () => {
+    try { const r = document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); if (r && r.catch) r.catch(() => {}); }
+    catch (_) { /* o visualizador pode recusar tela cheia */ }
+  });
+
+  // Mira assistida (só no toque): enquanto atira, puxa de leve para o inimigo visível mais próximo do centro
+  function miraAssistida(dt) {
+    const p = M.jog; let alvo = null, melhor = 0.3;
+    for (const e of M.inim) {
+      if (e.morto || (e.tipo === "nemesis" && !e.ativo) || Math.hypot(e.x - p.x, e.y - p.y) > 10) continue;
+      const a = Math.atan2(e.y - p.y, e.x - p.x), d = Math.abs(dif(a, p.ang));
+      if (d < melhor && visao(p.x, p.y, e.x, e.y)) { melhor = d; alvo = a; }
+    }
+    if (alvo !== null) p.ang = girar(p.ang, alvo, 2.5 * dt);
+  }
+
+  // ----- habilidades -----
+  function usarParceiro() {
+    if (M.qCd > 0) return;
+    if (S.plano.parceiro === "rosa") {
+      M.qCd = 12; let n = 0;
+      for (const e of M.inim) if (!e.morto && (e.tipo !== "nemesis" || e.ativo) && Math.hypot(e.x - M.jog.x, e.y - M.jog.y) < 9 && visao(M.jog.x, M.jog.y, e.x, e.y)) { e.lento = 3.5; n++; }
+      radio("Rosa", n ? "Fogo de supressão! Abaixa a cabeça deles!" : "Não tô vendo ninguém daqui. Guardei a munição.");
+      if (!n) M.qCd = 1;
+    } else {
+      M.qCd = 14; M.escudo = 3;
+      radio("Ferro", "Escudo frontal ativo. Três segundos. Use bem.");
+    }
+  }
+  function usarEquip() {
+    if (M.fUsado) return;
+    M.fUsado = true;
+    if (S.plano.equip === "kit") {
+      M.jog.hp = Math.min(M.jog.max, M.jog.hp + 2);
+      radio("ECO", "Kit médico aplicado. Sinais vitais estáveis.");
+    } else {
+      for (const e of M.inim) {
+        if (e.morto || (e.tipo === "nemesis" && !e.ativo)) continue;
+        if (Math.hypot(e.x - M.jog.x, e.y - M.jog.y) < 6) {
+          const fraco = e.tipo === "nemesis" && S.nem.fraqueza === "emp";
+          e.stun = fraco ? 6 : 3;
+          if (fraco) radio("ECO", "O EMP derrubou " + S.nem.nome + "! Seis segundos sem escudo!");
+        }
+      }
+      M.fx.push({ x: M.jog.x + Math.cos(M.jog.ang), y: M.jog.y + Math.sin(M.jog.ang), t: 0.5, cor: "#7fe9ff", tam: 2.5 });
+    }
+  }
+
+  // ----- tiro (hitscan) -----
+  function atirar() {
+    const p = M.jog;
+    p.cd = S.implantes.braco ? 0.1 : 0.17; p.recuo = 1;
+    const dx = Math.cos(p.ang), dy = Math.sin(p.ang), parede = zbuf[W >> 1];
+    let alvo = null, melhor = parede;
+    for (const e of M.inim) {
+      if (e.morto) continue;
+      const rx = e.x - p.x, ry = e.y - p.y, ao = rx * dx + ry * dy, lat = Math.abs(rx * dy - ry * dx);
+      if (ao > 0 && ao < melhor && lat < e.r + (toque ? 0.2 : 0.08)) { alvo = e; melhor = ao; }
+    }
+    if (!alvo) return;
+    const e = alvo;
+    let dano = 1 * (S.plano.abordagem === "barulhenta" ? 1.25 : 1) * (S.implantes.otica ? 1.25 : 1);
+    const ap = Math.atan2(p.y - e.y, p.x - e.x), rel = Math.abs(dif(ap, e.fac));
+    const temEscudo = e.tipo === "sentinela" || e.tipo === "nemesis";
+    const atord = e.estado === "atordoa" || e.stun > 0;
+    const bloq = temEscudo && !atord && rel < 1.05;
+    if (bloq) dano *= 0.25;
+    if (e.tipo === "nemesis") {
+      if (S.nem.fraqueza === "costas" && !bloq && rel > 2.0) dano *= 2;
+      if (S.nem.fraqueza === "rosa" && S.plano.parceiro === "rosa") dano *= 1.5;
+    }
+    e.hp -= dano; e.flash = 0.08; e.semDano = 0;
+    M.marca = { t: 0.15, tipo: bloq ? "bloq" : "dano" };
+    if (!e.alerta && e.tipo !== "nemesis") { e.alerta = true; e.reporta = 1.5; if (!M.alarme) radio("ECO", "Ele te viu e está chamando reforço. Derruba antes!"); }
+    if (e.hp <= 0) matar(e);
+  }
+  function matar(e) {
+    e.morto = true;
+    M.fx.push({ x: e.x, y: e.y, t: 0.45, cor: "#ffb347", tam: e.tipo === "drone" ? 0.9 : 1.6 });
+    if (e.reporta > 0 && !M.alarme) radio("ECO", "Silenciado. Ninguém ouviu.");
+    if (e.tipo === "nemesis") {
+      radio(S.nem.nome, S.nem.tipo === "robo" ? "Isso... não... acaba... aqui..." : "Você vai... se arrepender...");
+      M.tremor = 0.4;
+    }
+  }
+
+  // ----- campo de fluxo (para inimigos contornarem paredes) -----
+  function calcCampo() {
+    const d = new Int16Array(MW * MH).fill(-1), q = [];
+    const px = Math.floor(M.jog.x), py = Math.floor(M.jog.y);
+    d[py * MW + px] = 0; q.push(px, py);
+    for (let i = 0; i < q.length; i += 2) {
+      const x = q[i], y = q[i + 1], v = d[y * MW + x];
+      for (const [ax, ay] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const nx = x + ax, ny = y + ay;
+        if (nx < 0 || ny < 0 || nx >= MW || ny >= MH || M.mapa[ny][nx] !== ".") continue;
+        const k = ny * MW + nx; if (d[k] !== -1) continue;
+        d[k] = v + 1; q.push(nx, ny);
+      }
+    }
+    M.campo = d;
+  }
+  function rumoCampo(e) {
+    const x = Math.floor(e.x), y = Math.floor(e.y);
+    let melhor = null, bv = M.campo[y * MW + x]; if (bv < 0) bv = 9999;
+    for (const [ax, ay] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const nx = x + ax, ny = y + ay;
+      if (nx < 0 || ny < 0 || nx >= MW || ny >= MH) continue;
+      const v = M.campo[ny * MW + nx];
+      if (v >= 0 && v < bv) { bv = v; melhor = [nx + 0.5, ny + 0.5]; }
+    }
+    return melhor ? Math.atan2(melhor[1] - e.y, melhor[0] - e.x) : Math.atan2(M.jog.y - e.y, M.jog.x - e.x);
+  }
+
+  // ----- inimigos -----
+  function atualizarInimigo(e, dt0) {
+    if (e.morto || (e.tipo === "nemesis" && !e.ativo)) return;
+    const p = M.jog;
+    e.flash = Math.max(0, e.flash - dt0);
+    if (e.stun > 0) { e.stun -= dt0; return; }
+    const dt = e.lento > 0 ? dt0 * 0.4 : dt0;
+    e.lento = Math.max(0, e.lento - dt0);
+    const d = Math.hypot(p.x - e.x, p.y - e.y), aP = Math.atan2(p.y - e.y, p.x - e.x);
+    const vis = d < 12 && visao(e.x, e.y, p.x, p.y);
+
+    if (!e.alerta) {                                         // vigiando: gira devagar, procura você
+      e.fac += 0.5 * e.giroIdle * dt;
+      if (d < 1.6 || (d < 5.5 && vis && Math.abs(dif(aP, e.fac)) < 0.8)) {
+        e.alerta = true; e.reporta = 1.5;
+        radio("ECO", "Ele te viu! Derruba antes que chame reforço!");
+      }
+      return;
+    }
+    if (e.reporta > 0) { e.reporta -= dt; if (e.reporta <= 0 && !M.alarme) disparaAlarme("Ele chamou reforço. Alarme geral!"); }
+
+    if (e.tipo === "drone") {
+      e.t -= dt;
+      const rumo = vis ? aP : rumoCampo(e);
+      e.fac = girar(e.fac, aP, 3 * dt);
+      let mx = 0, my = 0;
+      if (!vis || d > 4.5) { mx = Math.cos(rumo); my = Math.sin(rumo); }
+      else if (d < 2.5) { mx = -Math.cos(aP); my = -Math.sin(aP); }
+      else { if (e.t < 0.2 && e.estado === "persegue") e.lado *= -1; mx = Math.cos(aP + Math.PI / 2 * e.lado) * 0.6; my = Math.sin(aP + Math.PI / 2 * e.lado) * 0.6; }
+      mover(e, mx * 1.7 * dt, my * 1.7 * dt, 0.25);
+      if (e.estado === "persegue" && e.t <= 0) { if (vis && e.lento <= 0) { e.estado = "mira"; e.t = 0.6; } else e.t = 0.4; }
+      else if (e.estado === "mira" && e.t <= 0) {
+        if (vis) M.tiros.push({ x: e.x + Math.cos(aP) * 0.4, y: e.y + Math.sin(aP) * 0.4, vx: Math.cos(aP) * 5, vy: Math.sin(aP) * 5 });
+        e.estado = "persegue"; e.t = 1.4 + Math.random() * 0.8;
+      }
+      return;
+    }
+
+    // Sentinela e nêmesis: perseguir, rajada e investida
+    const nem = e.tipo === "nemesis", F = nem ? S.nem.forcas : [];
+    const fase2 = e.hp <= e.max / 2;
+    const giro = (fase2 ? 2.0 : 1.3) * (nem ? 1.2 : 1);
+    const vel = (nem ? 1.3 : 1.0) * (fase2 ? 1.4 : 1) * (F.includes("veloz") ? 1.5 : 1);
+    const pausa = (fase2 ? 1.6 : 2.2) * (F.includes("obcecado") ? 0.6 : 1);
+    e.t -= dt;
+    if (nem && F.includes("regenera")) { e.semDano += dt; if (e.semDano > 2) e.hp = Math.min(e.max, e.hp + 2 * dt); }
+
+    if (e.estado === "persegue") {
+      const rumo = vis ? aP : rumoCampo(e);
+      e.fac = girar(e.fac, rumo, giro * dt);
+      if (!vis || d > 1.4) mover(e, Math.cos(vis ? e.fac : rumo) * vel * dt, Math.sin(vis ? e.fac : rumo) * vel * dt, 0.3);
+      if (e.t <= 0) {
+        if (!vis || e.lento > 0) e.t = 0.4;
+        else if (Math.random() < 0.5) { e.estado = "mira"; e.t = 0.8; }
+        else { e.estado = "prepara"; e.t = 0.9; }
+      }
+    } else if (e.estado === "mira") {
+      e.fac = girar(e.fac, aP, giro * dt);
+      if (e.t <= 0) {
+        const n = (nem && F.includes("atirador")) || (!nem && fase2) ? 5 : 3;
+        for (let i = 0; i < n; i++) {
+          const a = e.fac + (i - (n - 1) / 2) * 0.16;
+          M.tiros.push({ x: e.x + Math.cos(a) * 0.5, y: e.y + Math.sin(a) * 0.5, vx: Math.cos(a) * 4.2, vy: Math.sin(a) * 4.2 });
+        }
+        if (nem && S.nem.fraqueza === "superaquece") {
+          e.estado = "atordoa"; e.t = 1.5;
+          if (!M.superMsg) { M.superMsg = true; radio("ECO", S.nem.nome + " superaqueceu depois da rajada! Agora!"); }
+        } else { e.estado = "recupera"; e.t = 0.5; }
+      }
+    } else if (e.estado === "prepara") {
+      if (e.t > 0.25) { e.fac = girar(e.fac, aP, giro * 2 * dt); e.lock = e.fac; }
+      if (e.t <= 0) { e.estado = "investe"; e.t = 0.45; }
+    } else if (e.estado === "investe") {
+      e.fac = e.lock;
+      const v = 6.5 * (F.includes("veloz") ? 1.3 : 1);
+      if (mover(e, Math.cos(e.lock) * v * dt, Math.sin(e.lock) * v * dt, 0.3)) { e.estado = "atordoa"; e.t = 1.6; M.tremor = 0.3; }
+      else if (e.t <= 0) { e.estado = "atordoa"; e.t = 1.0; }
+    } else if (e.estado === "atordoa" || e.estado === "recupera") {
+      if (e.t <= 0) { e.estado = "persegue"; e.t = pausa; }
+    }
+    if (e.estado !== "atordoa" && d < 0.75) ferir();
+  }
+
+  function atualizarMissao(dt) {
+    const p = M.jog;
+    M.tremor = Math.max(0, M.tremor - dt); M.flashDano = Math.max(0, M.flashDano - dt); M.marca.t = Math.max(0, M.marca.t - dt);
+    for (const f of M.fx) f.t -= dt;
+    M.fx = M.fx.filter((f) => f.t > 0);
+    // rádio
+    if (M.radioAtual) { M.radioAtual.t -= dt; if (M.radioAtual.t <= 0) M.radioAtual = null; }
+    if (!M.radioAtual && M.radio.length) { M.radioAtual = M.radio.shift(); M.radioAtual.t = 4.2; }
+    if (M.estado === "fim") { M.fimT -= dt; if (M.fimT <= 0) { M.estado = "resultado"; mostrarResultado(); } return; }
+    if (M.estado !== "jogando") return;
+    M.tempo += dt;
+
+    // jogador
+    p.inv = Math.max(0, p.inv - dt); p.cd = Math.max(0, p.cd - dt); p.dashCd = Math.max(0, p.dashCd - dt); p.recuo = Math.max(0, p.recuo - dt * 6);
+    M.qCd = Math.max(0, M.qCd - dt); M.escudo = Math.max(0, M.escudo - dt);
+    p.ang += ((teclas["arrowright"] ? 1 : 0) - (teclas["arrowleft"] ? 1 : 0)) * 2.4 * dt;
+    const dx = Math.cos(p.ang), dy = Math.sin(p.ang);
+    let fr = (teclas["w"] || teclas["arrowup"] ? 1 : 0) - (teclas["s"] || teclas["arrowdown"] ? 1 : 0);
+    let la = (teclas["d"] ? 1 : 0) - (teclas["a"] ? 1 : 0);
+    if (joy.ativo && Math.hypot(joy.x, joy.y) > 0.15) { fr = -joy.y; la = joy.x; }     // joystick virtual (analógico)
+    const n = Math.max(1, Math.hypot(fr, la)), mx = (fr * dx - la * dy) / n, my = (fr * dy + la * dx) / n;
+    if (teclas[" "] && p.dashCd <= 0 && p.dashT <= 0) {
+      p.dashT = 0.16; p.dashCd = S.implantes.reflexo ? 0.5 : 0.9;
+      if (fr || la) { p.dvx = mx; p.dvy = my; } else { p.dvx = -dx; p.dvy = -dy; }
+    }
+    if (p.dashT > 0) { p.dashT -= dt; mover(p, p.dvx * 9 * dt, p.dvy * 9 * dt, 0.2); }
+    else if (fr || la) mover(p, mx * 3.2 * dt, my * 3.2 * dt, 0.2);
+    if (toque && mouse.down) miraAssistida(dt);
+    if (mouse.down && p.cd <= 0 && p.dashT <= 0) atirar();
+
+    // objetivos
+    const dPorta = Math.hypot(p.x - (PORTA.x + 0.5), p.y - (PORTA.y + 0.5));
+    M.dica = "";
+    if (M.fase === "infiltrar" || M.fase === "hackear") {
+      if (dPorta < 1.9) {
+        M.dica = toque ? "Segure o botão E para hackear o cofre" : "Segure E para hackear o cofre";
+        if (teclas["e"]) {
+          if (M.fase === "infiltrar") {
+            M.fase = "hackear"; M.limpo = !M.alarme;
+            if (M.alarme) radio("ECO", "Quebrando a criptografia. Me dá quatro segundos!");
+            else disparaAlarme("Comecei a quebrar a criptografia e o cofre disparou o alarme! Segura eles por quatro segundos!");
+          }
+          M.hack = Math.min(1, M.hack + dt / 4);
+          if (M.hack >= 1) abrirCofre();
+        }
+      }
+    } else if (M.fase === "cofre") {
+      if (Math.hypot(p.x - M.loot.x, p.y - M.loot.y) < 0.8) {
+        M.loot.pego = true; M.fase = "fuga";
+        radio(S.plano.parceiro === "rosa" ? "Rosa" : "Ferro", S.plano.parceiro === "rosa" ? "Pegou! Agora corre pra escotilha, eu cubro você!" : "Carga confirmada. Siga para a escotilha. Eu seguro a retaguarda.");
+      }
+    } else if (M.fase === "fuga") {
+      if (Math.hypot(p.x - M.saida.x, p.y - M.saida.y) < 1.0) fimMissao("sucesso");
+    }
+
+    // inimigos e projéteis
+    M.campoT -= dt; if (M.campoT <= 0 || !M.campo) { calcCampo(); M.campoT = 0.3; }
+    for (const e of M.inim) atualizarInimigo(e, dt);
+    for (const t of M.tiros) {
+      t.x += t.vx * dt; t.y += t.vy * dt;
+      if (celula(t.x, t.y) !== ".") t.morto = true;
+      else if (Math.hypot(t.x - p.x, t.y - p.y) < 0.3) { ferir(); t.morto = true; }
+    }
+    M.tiros = M.tiros.filter((t) => !t.morto);
+  }
+
+  function abrirCofre() {
+    M.mapa[PORTA.y][PORTA.x] = "."; M.fase = "cofre";
+    const e = M.nemesis; e.ativo = true; e.alerta = true; e.t = 1.2; M.nemEncontrado = true;
+    radio(S.nem.nome, falaNemesis());
+  }
+
+  function fimMissao(res) {
+    if (M.estado !== "jogando") return;
+    M.estado = "fim"; M.fimT = 1.2; M.res = res; mouse.down = false;
+    try { if (document.exitPointerLock) document.exitPointerLock(); } catch (e) { /* nada */ }
+    const n = S.nem, nemMorto = M.nemesis.morto, nn = nomeNem();
+    const R = { res, loot: 0, bonus: [], nemTxt: "", rosaDelta: 0, partilha: res === "sucesso" };
+    if (res === "sucesso") {
+      R.loot = 400;
+      if (M.limpo) R.bonus.push(["Infiltração limpa até o cofre", 100]);
+      if (nemMorto) R.bonus.push([nn + " derrubado", 150]);
+      if (S.plano.parceiro === "rosa") R.rosaDelta++;
+      if (M.limpo) R.rosaDelta++;
+      S.noite = true;
+    }
+    if (res === "morte") {
+      n.ultimo = "venceu";
+      const i = POSTOS.indexOf(n.posto);
+      if (i < POSTOS.length - 1) {
+        n.posto = POSTOS[i + 1];
+        if (n.posto === "Capitão") S.hier.capitaes.pop();
+        R.nemTxt = nn + (M.nemEncontrado ? " derrotou você" : " levou o crédito pela sua queda") + " e foi promovido a " + n.posto + ".";
+      } else R.nemTxt = nn + " derrotou você de novo e está mais confiante do que nunca.";
+    } else if (nemMorto) {
+      n.ultimo = "derrotado"; n.derrotas++;
+      const nova = pick(Object.keys(FORCAS).filter((k) => !n.forcas.includes(k) && k !== "obcecado"));
+      if (nova) n.forcas.push(nova);
+      R.nemTxt = (n.tipo === "robo" ? nn + " foi destruído, mas a Halvard já está remontando as peças." : nn + " caiu, mas sobreviveu com uma cicatriz nova.")
+        + (nova ? " Vai voltar " + FORCAS[nova].nome.toLowerCase() + "." : " Vai voltar com rancor.");
+    } else {
+      n.ultimo = "humilhado";
+      if (!n.forcas.includes("obcecado")) n.forcas.push("obcecado");
+      R.nemTxt = "Você fugiu com o núcleo debaixo do nariz de " + nn + ". Humilhado, ficou obcecado por você.";
+    }
+    if (M.nemEncontrado) n.encontros++;
+    S.log.push("Assalto " + (S.assaltos + 1) + ": " + R.nemTxt);
+    S.assaltos++;
+    M.R = R;
+    salvar();
+  }
+
+  // ----- resultado e partilha -----
+  function mostrarResultado() {
+    const R = M.R, total = R.loot + R.bonus.reduce((s, b) => s + b[1], 0);
+    irPara("resultado");
+    const el = $("t-resultado");
+    el.innerHTML = `
+      <h2>${R.res === "sucesso" ? "Assalto concluído" : "Você caiu na Doca 7"}</h2>
+      <p class="sub">${R.res === "sucesso" ? "O núcleo de dados está a bordo da Vagalume." : (S.plano.parceiro === "rosa" ? "A Rosa" : "O Ferro") + " te arrastou de volta para a nave. Sem saque desta vez."}</p>
+      <div class="linhas">
+        ${R.loot ? `<p>Núcleo de dados: <span class="valor">${R.loot} cr</span></p>` : ""}
+        ${R.bonus.map((b) => `<p>${esc(b[0])}: <span class="valor">+${b[1]} cr</span></p>`).join("")}
+        <h3>Nêmesis</h3>
+        <p class="${R.res === "morte" ? "ruim" : "bom"}">${esc(R.nemTxt)}</p>
+        ${R.rosaDelta ? `<p>A Rosa gostou de como você agiu: <span class="valor">+${R.rosaDelta} de confiança</span></p>` : ""}
+      </div>
+      <div id="resAcoes"></div>`;
+    const acoes = $("resAcoes");
+    if (R.partilha) {
+      acoes.innerHTML = `<h3>Partilha · ${total} créditos</h3>
+        <div class="escolhas">
+          <button class="escolha" data-part="igual"><span><b>Dividir igualmente</b><small>Você fica com ${Math.round(total * 0.6)} cr. Rosa +1 de confiança.</small></span></button>
+          <button class="escolha" data-part="rosa"><span><b>Parte maior para a Rosa</b><small>Ajuda a quitar o contrato da irmã dela. Você fica com ${Math.round(total * 0.4)} cr. Rosa +2.</small></span></button>
+          <button class="escolha" data-part="tudo"><span><b>Ficar com tudo</b><small>Você fica com ${total} cr. Rosa −2.</small></span></button>
+        </div>`;
+      acoes.querySelectorAll("[data-part]").forEach((b) => b.addEventListener("click", () => {
+        const op = b.dataset.part;
+        const fator = { igual: 0.6, rosa: 0.4, tudo: 1 }[op], delta = { igual: 1, rosa: 2, tudo: -2 }[op];
+        S.creditos += Math.round(total * fator);
+        S.confianca = clamp(S.confianca + R.rosaDelta + delta, 0, 10);
+        salvar(); irPara("nave");
+      }));
+    } else {
+      acoes.innerHTML = '<div class="acoes"><button class="btn" data-ir="nave">Voltar à nave</button></div>';
+    }
+  }
+
+  // =====================================================================
+  //  DESENHO
+  // =====================================================================
+  function renderMissao() {
+    const p = M.jog;
+    g.save();
+    if (M.tremor > 0) g.translate(Math.round(Math.random() * 4 - 2), Math.round(Math.random() * 4 - 2));
+    g.drawImage(fundoMissao, 0, 0);
+    const dirX = Math.cos(p.ang), dirY = Math.sin(p.ang), plX = -dirY * PL, plY = dirX * PL;
+
+    for (let x = 0; x < W; x++) {
+      const cam = 2 * x / W - 1, rdx = dirX + plX * cam, rdy = dirY + plY * cam;
+      let mx = Math.floor(p.x), my = Math.floor(p.y);
+      const ddx = rdx === 0 ? 1e30 : Math.abs(1 / rdx), ddy = rdy === 0 ? 1e30 : Math.abs(1 / rdy);
+      let sx, sy, stepX, stepY;
+      if (rdx < 0) { stepX = -1; sx = (p.x - mx) * ddx; } else { stepX = 1; sx = (mx + 1 - p.x) * ddx; }
+      if (rdy < 0) { stepY = -1; sy = (p.y - my) * ddy; } else { stepY = 1; sy = (my + 1 - p.y) * ddy; }
+      let lado = 0, tipo = "1";
+      for (let i = 0; i < 64; i++) {
+        if (sx < sy) { sx += ddx; mx += stepX; lado = 0; } else { sy += ddy; my += stepY; lado = 1; }
+        const c = celula(mx, my);
+        if (c !== ".") { tipo = c; break; }
+      }
+      const dist = Math.max(0.05, lado === 0 ? sx - ddx : sy - ddy);
+      zbuf[x] = dist;
+      const alt = Math.min(H * 3, ESC / dist);
+      let wx = lado === 0 ? p.y + dist * rdy : p.x + dist * rdx; wx -= Math.floor(wx);
+      let sh = (lado ? 0.7 : 1) * Math.max(0.2, 1 - dist / 13);
+      let b = COR[tipo];
+      if (tipo === "D") b = (wx * 6) % 1 < 0.5 ? [220, 180, 50] : [60, 40, 40];
+      else if ((wx * 4) % 1 < 0.05) sh *= 0.7;
+      g.fillStyle = `rgb(${b[0] * sh | 0},${b[1] * sh | 0},${b[2] * sh | 0})`;
+      const topo = Math.floor(H / 2 - alt / 2);
+      g.fillRect(x, topo, 1, Math.ceil(alt));
+      g.fillStyle = `rgba(255,255,255,${0.1 * sh})`; g.fillRect(x, topo + alt * 0.12, 1, Math.max(1, alt * 0.04));
+    }
+
+    // sprites
+    const inv = 1 / (plX * dirY - dirX * plY);
+    const proj = (wx, wy) => { const sx = wx - p.x, sy = wy - p.y; return { tx: inv * (dirY * sx - dirX * sy), ty: inv * (-plY * sx + plX * sy) }; };
+    const lista = [];
+    for (const e of M.inim) if (!e.morto) lista.push({ k: "e", e, ...proj(e.x, e.y) });
+    for (const t of M.tiros) lista.push({ k: "t", ...proj(t.x, t.y) });
+    for (const f of M.fx) lista.push({ k: "f", f, ...proj(f.x, f.y) });
+    if (!M.loot.pego) lista.push({ k: "s", spr: sprNucleo(), alt: 0.5, elev: 0, ...proj(M.loot.x, M.loot.y) });
+    lista.push({ k: "s", spr: sprSaida(), alt: 0.9, elev: 0, ...proj(M.saida.x, M.saida.y) });
+    lista.sort((a, b) => b.ty - a.ty);
+
+    const colunas = (spr, it, alt, elev) => {
+      const esc0 = ESC / it.ty, cx = W / 2 * (1 + it.tx / it.ty), chao = H / 2 + esc0 / 2 - esc0 * elev;
+      const tam = esc0 * alt, topo = chao - tam, x0 = cx - tam / 2;
+      for (let x = Math.max(0, Math.floor(x0)); x < Math.min(W, Math.floor(x0 + tam)); x++) {
+        if (it.ty >= zbuf[x]) continue;
+        g.drawImage(spr, Math.floor((x - x0) / tam * 32), 0, 1, 32, x, topo, 1, tam);
+      }
+    };
+    for (const it of lista) {
+      if (it.ty < 0.15) continue;
+      if (it.k === "e") {
+        const e = it.e, atord = e.estado === "atordoa" || e.stun > 0;
+        const aviso = (e.estado === "mira" || e.estado === "prepara") && Math.floor(M.tempo * 14) % 2 === 0;
+        const frente = Math.abs(dif(Math.atan2(p.y - e.y, p.x - e.x), e.fac)) < 1.05 ? "f" : "c";
+        let spr, alt = 0.85, elev = 0;
+        if (e.tipo === "drone") { spr = sprDrone(aviso, atord); alt = 0.45; elev = 0.35; }
+        else if (e.tipo === "sentinela") spr = sprRobo(frente, aviso, atord, true, false);
+        else { spr = S.nem.tipo === "robo" ? sprRobo(frente, aviso, atord, true, true) : sprHumano(frente, aviso, atord, true); alt = 0.95; }
+        if (e.flash > 0) g.filter = "brightness(2.6)";
+        if (e.lento > 0) g.filter = "hue-rotate(160deg)";
+        colunas(spr, it, alt, elev);
+        g.filter = "none";
+      } else if (it.k === "s") colunas(it.spr, it, it.alt, it.elev);
+      else {
+        const esc0 = ESC / it.ty, x = Math.round(W / 2 * (1 + it.tx / it.ty));
+        if (x < 0 || x >= W || it.ty >= zbuf[x]) continue;
+        if (it.k === "t") {
+          const s = Math.max(2, esc0 * 0.14), y = H / 2 + esc0 * 0.05;
+          g.fillStyle = "#ff9a3c"; g.fillRect(x - s / 2, y - s / 2, s, s);
+          g.fillStyle = "#fff3c4"; g.fillRect(x - s / 4, y - s / 4, s / 2, s / 2);
+        } else {
+          const s = esc0 * 0.5 * it.f.tam * (it.f.t / 0.5), y = H / 2;
+          g.globalAlpha = 0.85; g.fillStyle = it.f.cor; g.fillRect(x - s / 2, y - s / 2, s, s); g.globalAlpha = 1;
+        }
+      }
+    }
+    g.restore();
+
+    if (M.flashDano > 0) { g.fillStyle = `rgba(255,40,70,${M.flashDano})`; g.fillRect(0, 0, W, H); }
+    if (M.escudo > 0) { g.strokeStyle = "rgba(79,209,255,.8)"; g.lineWidth = 3; g.strokeRect(2, 2, W - 4, H - 4); }
+
+    // arma (cores do personagem; braço metálico se tiver o implante)
+    const andando = teclas["w"] || teclas["a"] || teclas["s"] || teclas["d"] || joy.ativo;
+    const bob = andando ? Math.sin(M.tempo * 10) * 1.5 : 0, ax = W / 2 + 34, ay = H - 38 + p.recuo * 5 + bob;
+    g.fillStyle = S.perfil.casaco; g.fillRect(ax - 6, ay + 22, 22, 18);
+    g.fillStyle = "#39404f"; g.fillRect(ax, ay, 10, 30); g.fillStyle = "#59647c"; g.fillRect(ax + 1, ay, 3, 30);
+    g.fillStyle = "#1f2430"; g.fillRect(ax + 3, ay - 2, 4, 3);
+    g.fillStyle = S.implantes.braco ? "#9aa6bf" : S.perfil.pele; g.fillRect(ax - 2, ay + 20, 14, 7);
+    if (p.recuo > 0.6) { g.fillStyle = "#ffe14a"; g.fillRect(ax + 1, ay - 7, 8, 6); g.fillStyle = "#fff"; g.fillRect(ax + 3, ay - 5, 4, 3); }
+
+    // mira
+    g.fillStyle = M.marca.t > 0 ? (M.marca.tipo === "bloq" ? "#4fd1ff" : "#ffe14a") : "rgba(255,255,255,.85)";
+    const gap = M.marca.t > 0 ? 5 : 3;
+    g.fillRect(W / 2 - gap - 4, H / 2, 4, 1); g.fillRect(W / 2 + gap, H / 2, 4, 1);
+    g.fillRect(W / 2, H / 2 - gap - 4, 1, 4); g.fillRect(W / 2, H / 2 + gap, 1, 4);
+
+    // minimapa
+    const m0x = W - MW * 3 - 4, m0y = toque ? 4 : H - MH * 3 - 4;          // no celular, o minimapa sobe para não ficar sob os botões
+    g.fillStyle = "rgba(0,0,0,.55)"; g.fillRect(m0x - 1, m0y - 1, MW * 3 + 2, MH * 3 + 2);
+    for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) {
+      const c = M.mapa[y][x]; if (c === ".") continue;
+      g.fillStyle = c === "2" ? "#c48f4a" : c === "3" ? "#8a6634" : c === "D" ? "#dcb432" : "#4a608c";
+      g.fillRect(m0x + x * 3, m0y + y * 3, 3, 3);
+    }
+    for (const e of M.inim) if (!e.morto && (e.tipo !== "nemesis" || e.ativo) && Math.hypot(e.x - p.x, e.y - p.y) < 7) {
+      g.fillStyle = e.tipo === "nemesis" ? "#ff8f86" : "#ff4a4a"; g.fillRect(m0x + e.x * 3 - 1, m0y + e.y * 3 - 1, 2, 2);
+    }
+    if (!M.loot.pego && M.fase !== "infiltrar") { g.fillStyle = "#4fc3c8"; g.fillRect(m0x + M.loot.x * 3 - 1, m0y + M.loot.y * 3 - 1, 2, 2); }
+    g.fillStyle = M.fase === "fuga" && Math.floor(M.tempo * 4) % 2 ? "#ffffff" : "#7fe08a"; g.fillRect(m0x + M.saida.x * 3 - 1, m0y + M.saida.y * 3 - 1, 3, 3);
+    g.fillStyle = "#7fe9ff"; g.fillRect(m0x + p.x * 3 - 1, m0y + p.y * 3 - 1, 3, 3);
+    g.fillStyle = "#fff"; g.fillRect(m0x + (p.x + dirX * 1.3) * 3, m0y + (p.y + dirY * 1.3) * 3, 1, 1);
+  }
+
+  let cacheHud = {};
+  function setHud(id, prop, val) { const k = id + prop; if (cacheHud[k] === val) return; cacheHud[k] = val; $(id)[prop] = val; }
+  function hudMissao() {
+    const p = M.jog;
+    let h = ""; for (let i = 0; i < p.max; i++) h += i < p.hp ? "♥" : "<i>♥</i>";
+    setHud("hVidas", "innerHTML", h);
+    const objetivo = { infiltrar: "Chegue ao cofre no centro da doca", hackear: "Segure E na porta do cofre", cofre: "Pegue o núcleo de dados dentro do cofre", fuga: "Fuja pela escotilha (canto inferior esquerdo)" }[M.fase];
+    setHud("hObj", "textContent", (M.alarme ? "⚠ ALARME · " : "") + objetivo);
+    const parc = S.plano.parceiro === "rosa" ? "Rosa: supressão" : "Ferro: escudo";
+    setHud("hQ", "textContent", "Q · " + parc + (M.qCd > 0 ? " (" + Math.ceil(M.qCd) + "s)" : ""));
+    setHud("hQ", "className", M.qCd > 0 ? "off" : "");
+    setHud("hF", "textContent", "F · " + (S.plano.equip === "emp" ? "EMP" : "Kit médico") + (M.fUsado ? " (usado)" : ""));
+    setHud("hF", "className", M.fUsado ? "off" : "");
+    setHud("hD", "textContent", "Espaço · esquiva" + (p.dashCd > 0 ? " …" : ""));
+    setHud("hD", "className", p.dashCd > 0 ? "off" : "");
+    const e = M.nemesis, mostraChefe = e.ativo && !e.morto && M.estado === "jogando";
+    setHud("hChefe", "hidden", !mostraChefe);
+    if (mostraChefe) {
+      setHud("hChefeNome", "textContent", S.nem.posto + " " + nomeNem());
+      $("hChefeBarra").style.width = clamp(e.hp / e.max * 100, 0, 100) + "%";
+    }
+    const hackVis = (M.fase === "infiltrar" || M.fase === "hackear") && M.hack > 0;
+    setHud("hHack", "hidden", !hackVis);
+    if (hackVis) $("hHackBarra").style.width = M.hack * 100 + "%";
+    setHud("hDica", "textContent", M.estado === "jogando" ? (M.dica || (!travado && !toque ? "Clique na tela para capturar o mouse · ou use ← → para virar" : "")) : "");
+    setHud("toque", "hidden", !(toque && M.estado === "jogando"));
+    $("tE").classList.toggle("perto", !!M.dica);
+    const r = M.radioAtual;
+    setHud("hRadio", "hidden", !r);
+    if (r) {
+      setHud("hRadioQuem", "textContent", r.quem + ":");
+      setHud("hRadioTxt", "textContent", r.texto);
+      setHud("hRadio", "className", r.quem === "Rosa" ? "rosa" : r.quem === S.nem.nome ? "nem" : "");
+    }
+  }
+
+  // ----- fundo da nave (janela com estrelas e um planeta ocre) -----
+  const estrelas = Array.from({ length: 80 }, () => ({ x: Math.random() * 320, y: Math.random() * 120, v: 2 + Math.random() * 6, b: Math.random() }));
+  function desenharCenarioNave(dt) {
+    g.fillStyle = "#0d0a14"; g.fillRect(0, 0, W, H);
+    g.fillStyle = "#14122e"; g.fillRect(16, 10, 288, 120);
+    for (const e of estrelas) {
+      e.x -= e.v * dt; if (e.x < 16) e.x = 304;
+      g.fillStyle = e.b > 0.8 ? "#fff" : "#8f9bd6"; g.fillRect(Math.floor(e.x), Math.floor(e.y) + 10, 1, 1);
+    }
+    g.fillStyle = "#e8b873"; g.fillRect(228, 34, 44, 44); g.fillStyle = "#c98f4a"; g.fillRect(236, 48, 30, 8); g.fillRect(232, 62, 22, 5);
+    g.fillStyle = "#2a2140"; g.fillRect(0, 0, 16, 130); g.fillRect(304, 0, 16, 130); g.fillRect(0, 0, W, 10);
+    g.fillStyle = "#3a2f4f"; g.fillRect(0, 130, W, 50);
+    g.fillStyle = "#c98f4a"; for (let x = 0; x < W; x += 16) g.fillRect(x, 130, 8, 2);
+    g.fillStyle = Math.floor(performance.now() / 600) % 2 ? "#4fc3c8" : "#2f7f8f"; g.fillRect(40, 140, 4, 2); g.fillRect(260, 146, 4, 2);
+  }
+
+  // =====================================================================
+  //  LOOP E INÍCIO
+  // =====================================================================
+  let ultimo = performance.now();
+  function loop(agora) {
+    const dt = Math.min((agora - ultimo) / 1000, 0.05); ultimo = agora;
+    if (tela === "missao" && M) { atualizarMissao(dt); renderMissao(); hudMissao(); }
+    else if (tela === "resultado" && M) renderMissao();
+    else desenharCenarioNave(dt);
+    requestAnimationFrame(loop);
+  }
+
+  function iniciar(dados) {
+    let salvo = null;
+    try { salvo = JSON.parse(localStorage.getItem(CHAVE) || "null"); } catch (e) { /* sem armazenamento */ }
+    const base = (dados && dados.S) || salvo;
+    S = Object.assign(estadoInicial(), base || {});
+    if (!base) { try { Object.assign(S.perfil, JSON.parse(localStorage.getItem("deriva_perfil") || "{}")); } catch (e) { /* nada */ } }
+    if (!S.nem || !S.hier) gerarHalvard();
+    if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(() => ({ S }));
+    irPara(S.criado ? "nave" : "criacao");
+    requestAnimationFrame(loop);
+  }
+  const hot = window.claude && window.claude.hot;
+  if (hot && hot.ready) hot.ready(iniciar); else iniciar((hot && hot.data) || {});
+})();
+</script>
+</body>
+</html>

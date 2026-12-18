@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Deriva — Experimento FPS</title>
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center;
+           background: #0b0b14; color: #eee; font-family: "Courier New", monospace; }
+    #jogo { width: 960px; height: 540px; background: #000; border: 2px solid #3a3a5a; }
+    canvas { width: 100%; height: 100%; image-rendering: pixelated; display: block; cursor: crosshair; }
+  </style>
+</head>
+<body>
+  <div id="jogo"><canvas id="tela" width="320" height="180"></canvas></div>
+
+  <script>
+    // =====================================================================
+    //  EXPERIMENTO: mesmo combate da Sentinela, mas em primeira pessoa
+    //  Técnica: raycasting (paredes em pseudo-3D) + sprites 2D, JS puro.
+    // =====================================================================
+    const W = 320, H = 180;
+    const PL = 0.88;                    // tamanho do "plano" da câmera (campo de visão ~82°)
+    const ESC = W / (2 * PL);           // escala de projeção
+    const cv = document.getElementById("tela");
+    const g = cv.getContext("2d");
+    g.imageSmoothingEnabled = false;
+
+    // Visual do personagem criado em index.html (mãos e manga na arma)
+    const perfil = { nome: "Kai", pele: "#d9a27a", casaco: "#2f7f8f" };
+    try { Object.assign(perfil, JSON.parse(localStorage.getItem("deriva_perfil") || "{}")); } catch (e) {}
+
+    // ---------- Mapa: 1 = parede de aço azul, 2 = caixas ocre, . = chão ----------
+    const MAPA = [
+      "1111111111111111",
+      "1..............1",
+      "1..............1",
+      "1...22....22...1",
+      "1...2......2...1",
+      "1..............1",
+      "1..............1",
+      "1...2......2...1",
+      "1...22....22...1",
+      "1..............1",
+      "1..............1",
+      "1111111111111111",
+    ];
+    const MW = MAPA[0].length, MH = MAPA.length;
+    const COR = { "1": [74, 96, 140], "2": [196, 143, 74] };
+    const celula = (x, y) => {
+      const cx = Math.floor(x), cy = Math.floor(y);
+      return (cx < 0 || cy < 0 || cx >= MW || cy >= MH) ? "1" : MAPA[cy][cx];
+    };
+    const livre = (x, y, r) => celula(x - r, y - r) === "." && celula(x + r, y - r) === "." &&
+                               celula(x - r, y + r) === "." && celula(x + r, y + r) === ".";
+    // Move com deslizamento nas paredes; devolve true se bateu
+    function mover(o, dx, dy, r) {
+      let bateu = false;
+      if (livre(o.x + dx, o.y, r)) o.x += dx; else if (dx) bateu = true;
+      if (livre(o.x, o.y + dy, r)) o.y += dy; else if (dy) bateu = true;
+      return bateu;
+    }
+
+    // ---------- utilidades ----------
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+    const dif = (a, b) => ((a - b + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+    const girar = (atual, alvo, passo) => atual + clamp(dif(alvo, atual), -passo, passo);
+
+    // ---------- teto e chão pré-renderizados (degradê) ----------
+    const fundo = document.createElement("canvas"); fundo.width = W; fundo.height = H;
+    (function () {
+      const c = fundo.getContext("2d");
+      for (let y = 0; y < H / 2; y++) {
+        const t = y / (H / 2);
+        c.fillStyle = `rgb(${10 + t * 20 | 0},${10 + t * 16 | 0},${26 + t * 26 | 0})`; c.fillRect(0, y, W, 1);
+      }
+      for (let y = H / 2; y < H; y++) {
+        const t = (y - H / 2) / (H / 2);
+        c.fillStyle = `rgb(${34 + t * 34 | 0},${28 + t * 28 | 0},${20 + t * 20 | 0})`; c.fillRect(0, y, W, 1);
+      }
+    })();
+
+    // ---------- sprites da Sentinela (vista frontal com escudo / vista traseira com núcleo) ----------
+    const cacheSprites = {};
+    function sprite(vista, aviso, atord) {
+      const chave = vista + aviso + atord;
+      if (cacheSprites[chave]) return cacheSprites[chave];
+      const c = document.createElement("canvas"); c.width = 32; c.height = 32;
+      const s = c.getContext("2d");
+      const R = (cor, x, y, w, h) => { s.fillStyle = cor; s.fillRect(x, y, w, h); };
+      R("#2a3045", 8, 26, 6, 6); R("#2a3045", 18, 26, 6, 6);                  // pernas
+      R(atord ? "#3b4152" : "#5f6b85", 4, 6, 24, 20);                         // corpo
+      R("#2a3045", 4, 6, 24, 2); R("#2a3045", 4, 24, 24, 2);
+      R(atord ? "#2f3444" : "#46506a", 8, 10, 16, 12);
+      R("#46506a", 10, 2, 12, 5);                                             // cabeça
+      if (vista === "frente") {
+        R(atord ? "#222" : aviso ? "#ffe14a" : "#ff4a4a", 12, 3, 8, 3);       // visor
+        if (!atord) {                                                         // escudo azul
+          R("rgba(79,209,255,.35)", 5, 8, 22, 16);
+          R("#4fd1ff", 5, 8, 22, 1); R("#4fd1ff", 5, 23, 22, 1); R("#4fd1ff", 5, 8, 1, 16); R("#4fd1ff", 26, 8, 1, 16);
+        }
+      } else {
+        R("#46506a", 15, 0, 2, 3);                                            // antena
+        R(aviso ? "#ffe14a" : "#ff9a3c", 11, 11, 10, 10); R("#fff3c4", 14, 14, 4, 4);   // núcleo exposto
+      }
+      return (cacheSprites[chave] = c);
+    }
+
+    // =====================================================================
+    //  ESTADO
+    // =====================================================================
+    let estado = "intro";
+    let jog, inim, tiros, tempo, tremor, flashDano, marca, travado = false;
+    const VIDAS = 5;
+    const teclas = {}; const mouse = { down: false };
+
+    function novoCombate() {
+      jog = { x: 2.5, y: 5.5, ang: 0, hp: VIDAS, inv: 0, dashT: 0, dashCd: 0, dvx: 0, dvy: 0, cd: 0, recuo: 0 };
+      inim = { x: 12.5, y: 5.5, hp: 50, max: 50, fac: Math.PI, estado: "persegue", t: 2.2, flash: 0, lock: 0 };
+      tiros = []; tempo = 0; tremor = 0; flashDano = 0; marca = { t: 0, tipo: "" };
+    }
+
+    function ferir() {
+      if (jog.inv > 0 || jog.dashT > 0 || estado !== "jogando") return;
+      jog.hp--; jog.inv = 1.0; tremor = 0.25; flashDano = 0.4;
+      if (jog.hp <= 0) estado = "derrota";
+    }
+
+    // =====================================================================
+    //  ENTRADA
+    // =====================================================================
+    addEventListener("keydown", (e) => {
+      const k = e.key.toLowerCase(); teclas[k] = true;
+      if (k === " " || k.startsWith("arrow")) e.preventDefault();
+      if (estado === "intro" && k === "enter") estado = "jogando";
+      if ((estado === "vitoria" || estado === "derrota") && (k === "r" || k === "enter")) { novoCombate(); estado = "jogando"; }
+    });
+    addEventListener("keyup", (e) => { teclas[e.key.toLowerCase()] = false; });
+    addEventListener("blur", () => { for (const k in teclas) teclas[k] = false; mouse.down = false; });
+    document.addEventListener("pointerlockchange", () => { travado = document.pointerLockElement === cv; });
+    cv.addEventListener("mousedown", () => {
+      if (!travado && cv.requestPointerLock) cv.requestPointerLock();
+      mouse.down = true;
+      if (estado === "intro") estado = "jogando";
+      else if (estado === "vitoria" || estado === "derrota") { novoCombate(); estado = "jogando"; }
+    });
+    addEventListener("mouseup", () => { mouse.down = false; });
+    cv.addEventListener("contextmenu", (e) => e.preventDefault());
+    addEventListener("mousemove", (e) => { if (travado && estado === "jogando") jog.ang += e.movementX * 0.0022; });
+
+    // =====================================================================
+    //  ATUALIZAÇÃO
+    // =====================================================================
+    function atualizarJogador(dt) {
+      const p = jog;
+      p.inv = Math.max(0, p.inv - dt); p.cd = Math.max(0, p.cd - dt);
+      p.dashCd = Math.max(0, p.dashCd - dt); p.recuo = Math.max(0, p.recuo - dt * 6);
+
+      // virar com o teclado (setas / Q E) — útil se o mouse não estiver capturado
+      p.ang += ((teclas["arrowright"] || teclas["e"] ? 1 : 0) - (teclas["arrowleft"] || teclas["q"] ? 1 : 0)) * 2.2 * dt;
+
+      const dx = Math.cos(p.ang), dy = Math.sin(p.ang);
+      const fr = (teclas["w"] || teclas["arrowup"] ? 1 : 0) - (teclas["s"] || teclas["arrowdown"] ? 1 : 0);
+      const la = (teclas["d"] ? 1 : 0) - (teclas["a"] ? 1 : 0);
+      const n = Math.hypot(fr, la) || 1;
+      const mx = (fr * dx + la * -dy) / n, my = (fr * dy + la * dx) / n;     // direção no mundo
+
+      if (teclas[" "] && p.dashCd <= 0 && p.dashT <= 0) {                    // dash: invulnerável
+        p.dashT = 0.16; p.dashCd = 0.9;
+        if (fr || la) { p.dvx = mx; p.dvy = my; } else { p.dvx = -dx; p.dvy = -dy; }   // sem direção: recua
+      }
+      if (p.dashT > 0) { p.dashT -= dt; mover(p, p.dvx * 9 * dt, p.dvy * 9 * dt, 0.2); }
+      else mover(p, mx * 3.2 * dt * (fr || la ? 1 : 0), my * 3.2 * dt * (fr || la ? 1 : 0), 0.2);
+
+      if (mouse.down && p.cd <= 0 && p.dashT <= 0) atirar();
+    }
+
+    function atirar() {
+      const p = jog, e = inim;
+      p.cd = 0.17; p.recuo = 1;
+      const dx = Math.cos(p.ang), dy = Math.sin(p.ang);
+      const rx = e.x - p.x, ry = e.y - p.y;
+      const ao_longo = rx * dx + ry * dy, lateral = Math.abs(rx * dy - ry * dx);
+      if (ao_longo > 0 && lateral < 0.45 && ao_longo < zbuf[W >> 1]) {         // hitscan: acertou, sem parede no caminho
+        // Escudo na frente (±60° em volta do rosto da Sentinela). Costas ou atordoada: dano total.
+        const ap = Math.atan2(p.y - e.y, p.x - e.x);
+        const bloq = e.estado !== "atordoa" && Math.abs(dif(ap, e.fac)) < 1.05;
+        e.hp -= bloq ? 0.25 : 1; e.flash = 0.08;
+        marca = { t: 0.15, tipo: bloq ? "bloq" : "dano" };
+      }
+    }
+
+    function atualizarTiros(dt) {
+      for (const t of tiros) {
+        t.x += t.vx * dt; t.y += t.vy * dt;
+        if (celula(t.x, t.y) !== ".") t.morto = true;
+        else if (Math.hypot(t.x - jog.x, t.y - jog.y) < 0.3) { ferir(); t.morto = true; }
+      }
+      tiros = tiros.filter((t) => !t.morto);
+    }
+
+    function atualizarInimigo(dt) {
+      const e = inim, p = jog;
+      e.t -= dt; e.flash = Math.max(0, e.flash - dt);
+      const d = Math.hypot(p.x - e.x, p.y - e.y);
+      const aP = Math.atan2(p.y - e.y, p.x - e.x);
+      const fase2 = e.hp <= e.max / 2;
+      const giro = fase2 ? 2.0 : 1.3, vel = fase2 ? 1.5 : 1.0;
+
+      if (e.estado === "persegue") {
+        e.fac = girar(e.fac, aP, giro * dt);
+        if (d > 1.4) mover(e, Math.cos(e.fac) * vel * dt, Math.sin(e.fac) * vel * dt, 0.35);
+        if (e.t <= 0) { if (Math.random() < 0.5) { e.estado = "mira"; e.t = 0.8; } else { e.estado = "prepara"; e.t = 0.9; } }
+
+      } else if (e.estado === "mira") {                          // rajada: visor/núcleo piscam amarelo
+        e.fac = girar(e.fac, aP, giro * dt);
+        if (e.t <= 0) {
+          const n = fase2 ? 5 : 3;
+          for (let i = 0; i < n; i++) {
+            const a = e.fac + (i - (n - 1) / 2) * 0.16;
+            tiros.push({ x: e.x + Math.cos(a) * 0.5, y: e.y + Math.sin(a) * 0.5, vx: Math.cos(a) * 4, vy: Math.sin(a) * 4 });
+          }
+          e.estado = "recupera"; e.t = 0.5;
+        }
+
+      } else if (e.estado === "prepara") {                       // investida: pisca e trava a direção no fim
+        if (e.t > 0.25) { e.fac = girar(e.fac, aP, giro * 2 * dt); e.lock = e.fac; }
+        if (e.t <= 0) { e.estado = "investe"; e.t = 0.45; }
+
+      } else if (e.estado === "investe") {
+        e.fac = e.lock;
+        const bateu = mover(e, Math.cos(e.lock) * 6.5 * dt, Math.sin(e.lock) * 6.5 * dt, 0.35);
+        if (bateu) { e.estado = "atordoa"; e.t = 1.6; tremor = 0.3; }
+        else if (e.t <= 0) { e.estado = "atordoa"; e.t = 1.0; }
+
+      } else if (e.estado === "atordoa" || e.estado === "recupera") {
+        if (e.t <= 0) { e.estado = "persegue"; e.t = fase2 ? 1.6 : 2.2; }
+      }
+
+      if (e.estado !== "atordoa" && d < 0.75) ferir();            // contato dói
+      if (e.hp <= 0) { e.hp = 0; estado = "vitoria"; }
+    }
+
+    function atualizar(dt) {
+      tremor = Math.max(0, tremor - dt); flashDano = Math.max(0, flashDano - dt); marca.t = Math.max(0, marca.t - dt);
+      if (estado !== "jogando") return;
+      tempo += dt;
+      atualizarJogador(dt); atualizarTiros(dt); atualizarInimigo(dt);
+    }
+
+    // =====================================================================
+    //  RENDERIZAÇÃO (raycasting)
+    // =====================================================================
+    const zbuf = new Float32Array(W).fill(99);
+
+    function renderizar() {
+      const p = jog;
+      g.drawImage(fundo, 0, 0);
+      const dirX = Math.cos(p.ang), dirY = Math.sin(p.ang), plX = -dirY * PL, plY = dirX * PL;
+
+      // ----- paredes -----
+      for (let x = 0; x < W; x++) {
+        const cam = 2 * x / W - 1, rdx = dirX + plX * cam, rdy = dirY + plY * cam;
+        let mx = Math.floor(p.x), my = Math.floor(p.y);
+        const ddx = rdx === 0 ? 1e30 : Math.abs(1 / rdx), ddy = rdy === 0 ? 1e30 : Math.abs(1 / rdy);
+        let sx, sy, stepX, stepY;
+        if (rdx < 0) { stepX = -1; sx = (p.x - mx) * ddx; } else { stepX = 1; sx = (mx + 1 - p.x) * ddx; }
+        if (rdy < 0) { stepY = -1; sy = (p.y - my) * ddy; } else { stepY = 1; sy = (my + 1 - p.y) * ddy; }
+        let lado = 0, tipo = "1";
+        for (let i = 0; i < 40; i++) {
+          if (sx < sy) { sx += ddx; mx += stepX; lado = 0; } else { sy += ddy; my += stepY; lado = 1; }
+          const c = celula(mx, my);
+          if (c !== ".") { tipo = c; break; }
+        }
+        const dist = Math.max(0.05, lado === 0 ? sx - ddx : sy - ddy);
+        zbuf[x] = dist;
+        const alt = Math.min(H * 3, ESC / dist);
+        let wx = lado === 0 ? p.y + dist * rdy : p.x + dist * rdx; wx -= Math.floor(wx);
+        let sh = (lado ? 0.7 : 1) * Math.max(0.2, 1 - dist / 13);
+        if ((wx * 4) % 1 < 0.05) sh *= 0.7;                                       // juntas dos painéis
+        const b = COR[tipo];
+        g.fillStyle = `rgb(${b[0] * sh | 0},${b[1] * sh | 0},${b[2] * sh | 0})`;
+        const topo = Math.floor(H / 2 - alt / 2);
+        g.fillRect(x, topo, 1, Math.ceil(alt));
+        g.fillStyle = `rgba(255,255,255,${0.1 * sh})`; g.fillRect(x, topo + alt * 0.12, 1, Math.max(1, alt * 0.04));
+      }
+
+      // ----- sprites (Sentinela + projéteis), do mais longe ao mais perto -----
+      const inv = 1 / (plX * dirY - dirX * plY);
+      const proj = (wx, wy) => {
+        const sx = wx - p.x, sy = wy - p.y;
+        return { tx: inv * (dirY * sx - dirX * sy), ty: inv * (-plY * sx + plX * sy) };
+      };
+      const lista = [{ tipo: "e", ...proj(inim.x, inim.y) }];
+      for (const t of tiros) lista.push({ tipo: "t", ...proj(t.x, t.y) });
+      lista.sort((a, b) => b.ty - a.ty);
+
+      for (const it of lista) {
+        if (it.ty < 0.15) continue;
+        const esc = ESC / it.ty, cx = W / 2 * (1 + it.tx / it.ty), chao = H / 2 + esc / 2;
+        if (it.tipo === "e") {
+          const e = inim, atord = e.estado === "atordoa";
+          const aviso = (e.estado === "mira" || e.estado === "prepara") && Math.floor(tempo * 14) % 2 === 0;
+          const ap = Math.atan2(p.y - e.y, p.x - e.x);
+          const frente = Math.abs(dif(ap, e.fac)) < 1.05;
+          const spr = sprite(frente ? "f" : "c", aviso, atord);
+          const tam = esc * 0.85, topo = chao - tam, x0 = cx - tam / 2;
+          if (e.flash > 0) g.filter = "brightness(2.6)";
+          for (let x = Math.max(0, Math.floor(x0)); x < Math.min(W, Math.floor(x0 + tam)); x++) {
+            if (it.ty >= zbuf[x]) continue;
+            g.drawImage(spr, Math.floor((x - x0) / tam * 32), 0, 1, 32, x, topo, 1, tam);
+          }
+          g.filter = "none";
+        } else {
+          const s = Math.max(2, esc * 0.14), x = Math.round(cx), y = H / 2 + esc * 0.05;
+          if (x >= 0 && x < W && it.ty < zbuf[x]) {
+            g.fillStyle = "#ff9a3c"; g.fillRect(x - s / 2, y - s / 2, s, s);
+            g.fillStyle = "#fff3c4"; g.fillRect(x - s / 4, y - s / 4, s / 2, s / 2);
+          }
+        }
+      }
+    }
+
+    // =====================================================================
+    //  HUD
+    // =====================================================================
+    function texto(t, x, y, tam, cor, alinha) {
+      g.font = (tam > 10 ? "bold " : "") + tam + "px monospace"; g.fillStyle = cor;
+      g.textAlign = alinha || "center"; g.fillText(t, x, y);
+    }
+
+    function desenharArma() {
+      const p = jog, movendo = teclas["w"] || teclas["a"] || teclas["s"] || teclas["d"];
+      const bob = movendo ? Math.sin(tempo * 10) * 1.5 : 0, rec = p.recuo * 5;
+      const x = W / 2 + 34, y = H - 38 + rec + bob;
+      g.fillStyle = perfil.casaco; g.fillRect(x - 6, y + 22, 22, 18);          // manga
+      g.fillStyle = "#39404f"; g.fillRect(x, y, 10, 30);                          // cano
+      g.fillStyle = "#59647c"; g.fillRect(x + 1, y, 3, 30);
+      g.fillStyle = "#1f2430"; g.fillRect(x + 3, y - 2, 4, 3);
+      g.fillStyle = perfil.pele; g.fillRect(x - 2, y + 20, 14, 7);                // mão
+      if (p.recuo > 0.6) { g.fillStyle = "#ffe14a"; g.fillRect(x + 1, y - 7, 8, 6); g.fillStyle = "#fff"; g.fillRect(x + 3, y - 5, 4, 3); }
+    }
+
+    function desenharHUD() {
+      desenharArma();
+      // mira (muda de cor ao acertar: amarela = dano, azul = bloqueado)
+      const cor = marca.t > 0 ? (marca.tipo === "bloq" ? "#4fd1ff" : "#ffe14a") : "rgba(255,255,255,.85)";
+      g.fillStyle = cor; const gap = marca.t > 0 ? 5 : 3;
+      g.fillRect(W / 2 - gap - 4, H / 2, 4, 1); g.fillRect(W / 2 + gap, H / 2, 4, 1);
+      g.fillRect(W / 2, H / 2 - gap - 4, 1, 4); g.fillRect(W / 2, H / 2 + gap, 1, 4);
+      // vida e barra da Sentinela
+      g.fillStyle = "rgba(0,0,0,.45)"; g.fillRect(0, 0, W, 22);
+      for (let i = 0; i < VIDAS; i++) texto("♥", 14 + i * 11, 15, 11, i < jog.hp ? "#ff5470" : "#4a2a33");
+      texto("SENTINELA", 160, 9, 7, "#cfd6e6");
+      g.fillStyle = "#2a1a1a"; g.fillRect(90, 11, 140, 6);
+      g.fillStyle = "#e04b4b"; g.fillRect(90, 11, 140 * inim.hp / inim.max, 6);
+      // recarga do dash
+      if (jog.dashCd > 0) { g.fillStyle = "#4fc3c8"; g.fillRect(W / 2 - 15, H - 4, 30 * (1 - jog.dashCd / 0.9), 2); }
+      // minimapa
+      const mx0 = W - MW * 3 - 4, my0 = 24;
+      g.fillStyle = "rgba(0,0,0,.5)"; g.fillRect(mx0 - 1, my0 - 1, MW * 3 + 2, MH * 3 + 2);
+      for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++)
+        if (MAPA[y][x] !== ".") { g.fillStyle = MAPA[y][x] === "2" ? "#c48f4a" : "#4a608c"; g.fillRect(mx0 + x * 3, my0 + y * 3, 3, 3); }
+      g.fillStyle = "#ff4a4a"; g.fillRect(mx0 + inim.x * 3 - 1, my0 + inim.y * 3 - 1, 3, 3);
+      g.fillStyle = "#7fe9ff"; g.fillRect(mx0 + jog.x * 3 - 1, my0 + jog.y * 3 - 1, 3, 3);
+      g.fillStyle = "#fff"; g.fillRect(mx0 + (jog.x + Math.cos(jog.ang) * 1.2) * 3, my0 + (jog.y + Math.sin(jog.ang) * 1.2) * 3, 1, 1);
+      if (!travado && estado === "jogando") texto("Clique para capturar o mouse (Esc solta) · ou use ← → para virar", 160, 172, 7, "#f2a65a");
+    }
+
+    function painel(titulo, corTitulo, linhas) {
+      g.fillStyle = "rgba(10,8,5,.8)"; g.fillRect(0, 0, W, H);
+      texto(titulo, 160, 62, 18, corTitulo);
+      linhas.forEach((l, i) => texto(l, 160, 86 + i * 12, 8, i === linhas.length - 1 ? "#f2a65a" : "#e8e0d0"));
+    }
+
+    function desenhar() {
+      g.save();
+      if (tremor > 0) g.translate(Math.round(Math.random() * 4 - 2), Math.round(Math.random() * 4 - 2));
+      renderizar();
+      g.restore();
+      if (flashDano > 0) { g.fillStyle = `rgba(255,40,70,${flashDano})`; g.fillRect(0, 0, W, H); }
+      desenharHUD();
+
+      if (estado === "intro")
+        painel("EXPERIMENTO · PRIMEIRA PESSOA", "#ff6b6b", [
+          "WASD mover · Mouse olhar · Clique atirar · Espaço esquivar",
+          "O escudo azul bloqueia a frente: dê a volta e acerte o núcleo laranja nas costas,",
+          "ou aproveite quando ela ficar atordoada depois da investida.",
+          "", "Clique para começar"]);
+      if (estado === "vitoria")
+        painel("SENTINELA DESATIVADA", "#7fe08a", [
+          "Bom trabalho, " + perfil.nome + "!", "Tempo: " + tempo.toFixed(1) + "s · Vidas restantes: " + jog.hp,
+          "R ou clique = lutar de novo"]);
+      if (estado === "derrota")
+        painel("VOCÊ CAIU", "#ff6b6b", [
+          "A Sentinela ainda tem " + Math.ceil(inim.hp) + " de 50 de integridade.",
+          "Dica: strafe (A/D) contra a rajada e esquive da investida.", "R ou clique = tentar de novo"]);
+    }
+
+    // =====================================================================
+    //  LOOP
+    // =====================================================================
+    novoCombate();
+    let ultimo = performance.now();
+    function loop(agora) {
+      const dt = Math.min((agora - ultimo) / 1000, 0.05); ultimo = agora;
+      atualizar(dt); desenhar();
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>

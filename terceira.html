@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Deriva — Experimento 3ª pessoa</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center;
+           background: #0b0b14; color: #eee; font-family: "Courier New", monospace; }
+    #jogo { position: relative; width: 960px; height: 540px; background: #000; border: 2px solid #3a3a5a; overflow: hidden; }
+    #jogo > canvas { width: 100%; height: 100%; image-rendering: pixelated; display: block; cursor: crosshair; }
+    #hud { position: absolute; top: 0; left: 0; right: 0; padding: 10px 16px; display: flex;
+           justify-content: space-between; align-items: flex-start; pointer-events: none; }
+    #vidas { font-size: 26px; color: #ff5470; letter-spacing: 3px; text-shadow: 0 2px 0 #000; }
+    #vidas .vazio { color: #4a2a33; }
+    #chefe { width: 300px; text-align: center; font-size: 13px; color: #cfd6e6; text-shadow: 0 1px 0 #000; }
+    #barra { height: 12px; background: #2a1a1a; border: 2px solid #000; margin-top: 3px; }
+    #barraIn { height: 100%; width: 100%; background: #e04b4b; }
+    #nome { width: 140px; text-align: right; color: #a99; font-size: 13px; }
+    #mira { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px;
+            color: rgba(255,255,255,.85); pointer-events: none;
+            background: linear-gradient(currentColor,currentColor) center/2px 100% no-repeat,
+                        linear-gradient(currentColor,currentColor) center/100% 2px no-repeat; }
+    #mira::after { content: ""; position: absolute; inset: 8px; background: #000; }
+    #mira.dano { color: #ffe14a; } #mira.bloq { color: #4fd1ff; }
+    #dano { position: absolute; inset: 0; background: rgba(255, 40, 70, .5); opacity: 0; pointer-events: none; }
+    #dash { position: absolute; left: 50%; bottom: 14px; width: 90px; height: 5px; margin-left: -45px;
+            background: rgba(0,0,0,.5); pointer-events: none; }
+    #dash div { height: 100%; width: 100%; background: #4fc3c8; }
+    #dica { position: absolute; bottom: 28px; width: 100%; text-align: center; color: #f2a65a; font-size: 14px;
+            pointer-events: none; text-shadow: 0 1px 0 #000; }
+    #painel { position: absolute; inset: 0; background: rgba(10, 8, 5, .82); display: none;
+              flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 10px; padding: 0 60px; }
+    #painel h1 { margin: 0 0 10px; font-size: 44px; }
+    #painel p { margin: 0; font-size: 17px; color: #e8e0d0; }
+    #painel p.acao { color: #f2a65a; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <div id="jogo">
+    <div id="hud">
+      <div id="vidas"></div>
+      <div id="chefe">SENTINELA<div id="barra"><div id="barraIn"></div></div></div>
+      <div id="nome"></div>
+    </div>
+    <div id="mira"></div>
+    <div id="dano"></div>
+    <div id="dash"><div></div></div>
+    <div id="dica"></div>
+    <div id="painel"></div>
+  </div>
+
+  <script src="lib/three.min.js"></script>
+  <script>
+    // =====================================================================
+    //  EXPERIMENTO: a mesma luta da Sentinela, em 3D com câmera por cima do ombro
+    //  (Three.js, renderizado em baixa resolução para manter o clima retrô/pixelado)
+    // =====================================================================
+    const perfil = { nome: "Kai", pele: "#d9a27a", cabelo: "#1b1b24", estilo: "curto", casaco: "#2f7f8f" };
+    try { Object.assign(perfil, JSON.parse(localStorage.getItem("deriva_perfil") || "{}")); } catch (e) {}
+
+    const $ = (id) => document.getElementById(id);
+    $("nome").textContent = perfil.nome.toUpperCase();
+
+    // ---------- renderizador (480x270 ampliado com pixels nítidos) ----------
+    const RW = 480, RH = 270;
+    const renderer = new THREE.WebGLRenderer({ antialias: false });
+    renderer.setSize(RW, RH, false);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
+    $("jogo").prepend(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0a0b1a);
+    scene.fog = new THREE.Fog(0x0a0b1a, 16, 40);
+    const camera = new THREE.PerspectiveCamera(65, RW / RH, 0.1, 90);
+
+    scene.add(new THREE.AmbientLight(0x8890b8, 0.75));
+    const sol = new THREE.DirectionalLight(0xffd9a8, 0.95);
+    sol.position.set(6, 12, 4); sol.castShadow = true; sol.shadow.mapSize.set(1024, 1024);
+    Object.assign(sol.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: 1, far: 40 });
+    scene.add(sol);
+
+    // =====================================================================
+    //  CENÁRIO: doca da estação, a céu aberto, com cores de areia/ocre
+    // =====================================================================
+    const SALA = 10;                                        // metade do lado da sala (20 x 20 m)
+    const solidos = [];                                     // paredes e caixas (câmera e tiros colidem com isso)
+    const obstaculos = [];                                  // caixas em 2D para colisão de personagens
+
+    (function montarCenario() {
+      const c = document.createElement("canvas"); c.width = 16; c.height = 16;
+      const k = c.getContext("2d");
+      k.fillStyle = "#4a4034"; k.fillRect(0, 0, 16, 16);
+      k.fillStyle = "#52473a"; k.fillRect(0, 0, 8, 8); k.fillRect(8, 8, 8, 8);
+      const tex = new THREE.CanvasTexture(c);
+      tex.magFilter = THREE.NearestFilter; tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(10, 10);
+      const chao = new THREE.Mesh(new THREE.PlaneGeometry(SALA * 2, SALA * 2), new THREE.MeshLambertMaterial({ map: tex }));
+      chao.rotation.x = -Math.PI / 2; chao.receiveShadow = true; scene.add(chao);
+
+      const matParede = new THREE.MeshLambertMaterial({ color: 0x4a608c });
+      const matFaixa = new THREE.MeshLambertMaterial({ color: 0xc98f4a });
+      const parede = (x, z, w, d) => {
+        const m = new THREE.Mesh(new THREE.BoxGeometry(w, 4, d), matParede);
+        m.position.set(x, 2, z); m.castShadow = m.receiveShadow = true; scene.add(m); solidos.push(m);
+        const f = new THREE.Mesh(new THREE.BoxGeometry(w + 0.02, 0.3, d + 0.02), matFaixa);
+        f.position.set(x, 0.6, z); scene.add(f);
+      };
+      parede(0, -SALA - 0.5, SALA * 2 + 2, 1); parede(0, SALA + 0.5, SALA * 2 + 2, 1);
+      parede(-SALA - 0.5, 0, 1, SALA * 2); parede(SALA + 0.5, 0, 1, SALA * 2);
+
+      const matCaixa = new THREE.MeshLambertMaterial({ color: 0xc48f4a });
+      for (const [x, z] of [[-5, -2.5], [5, -2.5], [-5, 2.5], [5, 2.5]]) {
+        const m = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.8, 2.4), matCaixa);
+        m.position.set(x, 0.9, z); m.castShadow = m.receiveShadow = true; scene.add(m); solidos.push(m);
+        obstaculos.push({ x, z, hw: 1.2, hd: 1.2 });
+      }
+
+      // céu: estrelas e um planeta ocre
+      const pts = []; for (let i = 0; i < 500; i++) {
+        const a = Math.random() * Math.PI * 2, h = 0.15 + Math.random() * 0.85, r = 70;
+        pts.push(Math.cos(a) * r * Math.sqrt(1 - h * h), h * r, Math.sin(a) * r * Math.sqrt(1 - h * h));
+      }
+      const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
+      scene.add(new THREE.Points(geo, new THREE.PointsMaterial({ color: 0xffffff, size: 2, sizeAttenuation: false, fog: false })));
+      const planeta = new THREE.Mesh(new THREE.SphereGeometry(14, 16, 12), new THREE.MeshBasicMaterial({ color: 0xe8b873, fog: false }));
+      planeta.position.set(-34, 26, -50); scene.add(planeta);
+    })();
+
+    // =====================================================================
+    //  MODELOS (feitos de caixas, para combinar com o pixel art)
+    // =====================================================================
+    function caixa(grupo, w, h, d, mat, x, y, z) {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+      m.position.set(x, y, z); m.castShadow = true; grupo.add(m); return m;
+    }
+    const lambert = (c) => new THREE.MeshLambertMaterial({ color: c });
+
+    function criarModeloJogador() {
+      const g = new THREE.Group();
+      const pernaE = caixa(g, 0.22, 0.8, 0.26, lambert(0x2a3045), -0.15, 0.4, 0);
+      const pernaD = caixa(g, 0.22, 0.8, 0.26, lambert(0x2a3045), 0.15, 0.4, 0);
+      caixa(g, 0.64, 0.76, 0.4, lambert(perfil.casaco), 0, 1.18, 0);
+      caixa(g, 0.5, 0.12, 0.44, lambert(0xc0392b), 0, 1.6, 0);                       // lenço
+      caixa(g, 0.17, 0.62, 0.22, lambert(perfil.casaco), -0.4, 1.15, 0);
+      caixa(g, 0.17, 0.62, 0.22, lambert(perfil.casaco), 0.4, 1.15, 0.12);
+      caixa(g, 0.37, 0.37, 0.37, lambert(perfil.pele), 0, 1.82, 0);                  // cabeça
+      const hc = lambert(perfil.cabelo);
+      if (perfil.estilo === "raspado") caixa(g, 0.38, 0.04, 0.38, hc, 0, 2.01, 0);
+      else {
+        caixa(g, 0.41, 0.14, 0.41, hc, 0, 2.0, 0); caixa(g, 0.41, 0.3, 0.1, hc, 0, 1.84, -0.18);
+        if (perfil.estilo === "longo") caixa(g, 0.41, 0.62, 0.1, hc, 0, 1.64, -0.2);
+      }
+      caixa(g, 0.06, 0.06, 0.02, lambert(0x111111), -0.09, 1.84, 0.19);
+      caixa(g, 0.06, 0.06, 0.02, lambert(0x111111), 0.09, 1.84, 0.19);
+      caixa(g, 0.09, 0.09, 0.55, lambert(0x39404f), 0.38, 1.3, 0.42);                // arma
+      g.userData.pernas = [pernaE, pernaD];
+      scene.add(g); return g;
+    }
+
+    function criarModeloInimigo() {
+      const g = new THREE.Group(), mats = [];
+      const L = (c) => { const m = new THREE.MeshLambertMaterial({ color: c, emissive: 0x000000 }); mats.push(m); return m; };
+      const corpoMat = L(0x5f6b85);
+      caixa(g, 1.5, 1.3, 1.1, corpoMat, 0, 1.45, 0);
+      caixa(g, 1.52, 0.14, 1.12, L(0x2a3045), 0, 0.82, 0); caixa(g, 1.52, 0.14, 1.12, L(0x2a3045), 0, 2.08, 0);
+      caixa(g, 0.8, 0.5, 0.7, L(0x46506a), 0, 2.4, 0);
+      caixa(g, 0.4, 0.8, 0.5, L(0x2a3045), -0.4, 0.4, 0); caixa(g, 0.4, 0.8, 0.5, L(0x2a3045), 0.4, 0.4, 0);
+      caixa(g, 0.06, 0.45, 0.06, L(0x46506a), 0.2, 2.8, -0.1);
+      const visor = caixa(g, 0.55, 0.14, 0.05, new THREE.MeshBasicMaterial({ color: 0xff4a4a }), 0, 2.42, 0.36);
+      const nucleo = caixa(g, 0.55, 0.55, 0.1, new THREE.MeshBasicMaterial({ color: 0xff9a3c }), 0, 1.5, -0.58);
+      // escudo: arco de ±60° na frente (+Z), igual à regra de dano
+      const escudo = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.35, 1.35, 1.6, 20, 1, true, -Math.PI / 3, 2 * Math.PI / 3),
+        new THREE.MeshBasicMaterial({ color: 0x4fd1ff, transparent: true, opacity: 0.38, side: THREE.DoubleSide }));
+      escudo.position.y = 1.5; g.add(escudo);
+      scene.add(g);
+      return { g, mats, visor, nucleo, escudo };
+    }
+
+    const modeloJog = criarModeloJogador();
+    const mi = criarModeloInimigo();
+
+    // linha vermelha que avisa a investida
+    const geoLinha = new THREE.PlaneGeometry(0.5, 14); geoLinha.rotateX(-Math.PI / 2); geoLinha.translate(0, 0, 7);
+    const matLinha = new THREE.MeshBasicMaterial({ color: 0xff4a4a, transparent: true, opacity: 0.55 });
+    const linhaCarga = new THREE.Mesh(geoLinha, matLinha); linhaCarga.position.y = 0.03; linhaCarga.visible = false; scene.add(linhaCarga);
+
+    // rastro do tiro do jogador
+    const geoRastro = new THREE.BufferGeometry();
+    geoRastro.setAttribute("position", new THREE.BufferAttribute(new Float32Array(6), 3));
+    const rastro = new THREE.Line(geoRastro, new THREE.LineBasicMaterial({ color: 0x7fe9ff })); rastro.visible = false; rastro.frustumCulled = false;
+    scene.add(rastro);
+
+    // =====================================================================
+    //  ESTADO E UTILIDADES
+    // =====================================================================
+    let estado = "intro", travado = false;
+    let jog, inim, tiros = [], tempo = 0, tremor = 0, flashDano = 0, marca = { t: 0, tipo: "" }, rastroT = 0;
+    const VIDAS = 5;
+    const teclas = {}, mouse = { down: false };
+    const dirFull = new THREE.Vector3();
+
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+    const dif = (a, b) => ((a - b + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+    const girar = (atual, alvo, passo) => atual + clamp(dif(alvo, atual), -passo, passo);
+
+    // Empurra o círculo (x,z,r) para fora das caixas e da sala; devolve true se bateu em algo
+    function resolver(o, r) {
+      let bateu = false;
+      for (const b of obstaculos) {
+        const px = clamp(o.x, b.x - b.hw, b.x + b.hw), pz = clamp(o.z, b.z - b.hd, b.z + b.hd);
+        let dx = o.x - px, dz = o.z - pz, d = Math.hypot(dx, dz);
+        if (d < r) {
+          if (d < 1e-6) { dx = 1; dz = 0; d = 1; }                              // centro dentro da caixa
+          o.x = px + dx / d * r; o.z = pz + dz / d * r; bateu = true;
+        }
+      }
+      const lim = SALA - r;
+      if (Math.abs(o.x) > lim) { o.x = clamp(o.x, -lim, lim); bateu = true; }
+      if (Math.abs(o.z) > lim) { o.z = clamp(o.z, -lim, lim); bateu = true; }
+      return bateu;
+    }
+    function mover(o, dx, dz, r) { o.x += dx; o.z += dz; return resolver(o, r); }
+    const noObstaculo = (x, z) => obstaculos.some((b) => Math.abs(x - b.x) < b.hw && Math.abs(z - b.z) < b.hd);
+
+    function novoCombate() {
+      for (const t of tiros) scene.remove(t.mesh);
+      tiros = [];
+      jog = { x: 0, z: 7, a: -Math.PI / 2, pitch: 0.28, hp: VIDAS, inv: 0, dashT: 0, dashCd: 0, dx: 0, dz: 0, cd: 0, recuo: 0, andando: false };
+      inim = { x: 0, z: -5, hp: 50, max: 50, fac: Math.PI / 2, estado: "persegue", t: 2.2, flash: 0, lock: 0 };
+      tempo = 0; tremor = 0; flashDano = 0; marca = { t: 0, tipo: "" };
+    }
+
+    function ferir() {
+      if (jog.inv > 0 || jog.dashT > 0 || estado !== "jogando") return;
+      jog.hp--; jog.inv = 1.0; tremor = 0.3; flashDano = 0.5;
+      if (jog.hp <= 0) { estado = "derrota"; mostrarPainel(); }
+    }
+
+    // =====================================================================
+    //  ENTRADA
+    // =====================================================================
+    addEventListener("keydown", (e) => {
+      const k = e.key.toLowerCase(); teclas[k] = true;
+      if (k === " " || k.startsWith("arrow")) e.preventDefault();
+      if (estado === "intro" && k === "enter") { estado = "jogando"; mostrarPainel(); }
+      if ((estado === "vitoria" || estado === "derrota") && (k === "r" || k === "enter")) reiniciar();
+    });
+    addEventListener("keyup", (e) => { teclas[e.key.toLowerCase()] = false; });
+    addEventListener("blur", () => { for (const k in teclas) teclas[k] = false; mouse.down = false; });
+    document.addEventListener("pointerlockchange", () => { travado = document.pointerLockElement === renderer.domElement; });
+    function reiniciar() { novoCombate(); estado = "jogando"; mostrarPainel(); }
+    renderer.domElement.addEventListener("mousedown", () => {
+      if (!travado && renderer.domElement.requestPointerLock) renderer.domElement.requestPointerLock();
+      mouse.down = true;
+      if (estado === "intro") { estado = "jogando"; mostrarPainel(); }
+      else if (estado === "vitoria" || estado === "derrota") reiniciar();
+    });
+    $("painel").addEventListener("mousedown", () => {                           // clicar no painel também avança
+      if (!travado && renderer.domElement.requestPointerLock) renderer.domElement.requestPointerLock();
+      if (estado === "intro") { estado = "jogando"; mostrarPainel(); }
+      else if (estado === "vitoria" || estado === "derrota") reiniciar();
+    });
+    addEventListener("mouseup", () => { mouse.down = false; });
+    renderer.domElement.addEventListener("contextmenu", (e) => e.preventDefault());
+    addEventListener("mousemove", (e) => {
+      if (!travado || estado !== "jogando") return;
+      jog.a += e.movementX * 0.0025; jog.pitch = clamp(jog.pitch + e.movementY * 0.0025, -0.3, 0.9);
+    });
+
+    // =====================================================================
+    //  JOGADOR, TIROS E INIMIGO
+    // =====================================================================
+    function atualizarJogador(dt) {
+      const p = jog;
+      p.inv = Math.max(0, p.inv - dt); p.cd = Math.max(0, p.cd - dt);
+      p.dashCd = Math.max(0, p.dashCd - dt); p.recuo = Math.max(0, p.recuo - dt * 6);
+      p.a += ((teclas["arrowright"] || teclas["e"] ? 1 : 0) - (teclas["arrowleft"] || teclas["q"] ? 1 : 0)) * 2.2 * dt;
+      if (teclas["arrowup"]) p.pitch = clamp(p.pitch - dt, -0.3, 0.9);
+      if (teclas["arrowdown"]) p.pitch = clamp(p.pitch + dt, -0.3, 0.9);
+
+      const fx = Math.cos(p.a), fz = Math.sin(p.a), rx = -Math.sin(p.a), rz = Math.cos(p.a);
+      const fr = (teclas["w"] ? 1 : 0) - (teclas["s"] ? 1 : 0), la = (teclas["d"] ? 1 : 0) - (teclas["a"] ? 1 : 0);
+      const n = Math.hypot(fr, la) || 1;
+      const mx = (fr * fx + la * rx) / n, mz = (fr * fz + la * rz) / n;
+      p.andando = !!(fr || la);
+
+      if (teclas[" "] && p.dashCd <= 0 && p.dashT <= 0) {                       // esquiva: invulnerável
+        p.dashT = 0.16; p.dashCd = 0.9;
+        if (p.andando) { p.dx = mx; p.dz = mz; } else { p.dx = -fx; p.dz = -fz; }
+      }
+      if (p.dashT > 0) { p.dashT -= dt; mover(p, p.dx * 15 * dt, p.dz * 15 * dt, 0.4); }
+      else if (p.andando) mover(p, mx * 5 * dt, mz * 5 * dt, 0.4);
+
+      if (mouse.down && p.cd <= 0 && p.dashT <= 0) atirar();
+    }
+
+    function atirar() {
+      const p = jog, e = inim;
+      p.cd = 0.17; p.recuo = 1;
+      const o = camera.position.clone(), d = dirFull.clone();
+      const rc = new THREE.Raycaster(o, d, 0, 80);
+      const hp = rc.intersectObjects(solidos, false)[0];
+      let dist = hp ? hp.distance : 80;
+      const c = new THREE.Vector3(e.x, 1.3, e.z), oc = c.clone().sub(o), t = oc.dot(d);
+      if (t > 0) {                                                              // raio contra a esfera do inimigo
+        const perp2 = oc.lengthSq() - t * t, R = 1.0;
+        if (perp2 < R * R) {
+          const th = t - Math.sqrt(R * R - perp2);
+          if (th > 0 && th < dist) {
+            dist = th;
+            // Escudo na frente (±60°). Costas ou atordoada: dano total.
+            const ap = Math.atan2(p.z - e.z, p.x - e.x);
+            const bloq = e.estado !== "atordoa" && Math.abs(dif(ap, e.fac)) < 1.05;
+            e.hp -= bloq ? 0.25 : 1; e.flash = 0.08; marca = { t: 0.15, tipo: bloq ? "bloq" : "dano" };
+          }
+        }
+      }
+      const ponto = o.addScaledVector(d, dist);
+      const pos = geoRastro.attributes.position;
+      pos.setXYZ(0, p.x + Math.cos(p.a) * 0.6 - Math.sin(p.a) * 0.38, 1.3, p.z + Math.sin(p.a) * 0.6 + Math.cos(p.a) * 0.38);
+      pos.setXYZ(1, ponto.x, ponto.y, ponto.z); pos.needsUpdate = true;
+      rastro.visible = true; rastroT = 0.05;
+    }
+
+    function atualizarTiros(dt) {
+      for (const t of tiros) {
+        t.x += t.vx * dt; t.z += t.vz * dt;
+        if (Math.abs(t.x) > SALA || Math.abs(t.z) > SALA || noObstaculo(t.x, t.z)) t.morto = true;
+        else if (Math.hypot(t.x - jog.x, t.z - jog.z) < 0.55) { ferir(); t.morto = true; }
+        if (t.morto) scene.remove(t.mesh);
+      }
+      tiros = tiros.filter((t) => !t.morto);
+    }
+
+    function disparar(a) {
+      const mesh = new THREE.Mesh(new THREE.SphereGeometry(0.2, 8, 6), new THREE.MeshBasicMaterial({ color: 0xff9a3c }));
+      const x = inim.x + Math.cos(a) * 1.1, z = inim.z + Math.sin(a) * 1.1;
+      mesh.position.set(x, 1.3, z); scene.add(mesh);
+      tiros.push({ x, z, vx: Math.cos(a) * 9, vz: Math.sin(a) * 9, mesh });
+    }
+
+    function atualizarInimigo(dt) {
+      const e = inim, p = jog;
+      e.t -= dt; e.flash = Math.max(0, e.flash - dt);
+      const d = Math.hypot(p.x - e.x, p.z - e.z), aP = Math.atan2(p.z - e.z, p.x - e.x);
+      const fase2 = e.hp <= e.max / 2, giro = fase2 ? 2.0 : 1.3, vel = fase2 ? 3.0 : 2.1;
+
+      if (e.estado === "persegue") {
+        e.fac = girar(e.fac, aP, giro * dt);
+        if (d > 3) mover(e, Math.cos(e.fac) * vel * dt, Math.sin(e.fac) * vel * dt, 0.9);
+        if (e.t <= 0) { if (Math.random() < 0.5) { e.estado = "mira"; e.t = 0.8; } else { e.estado = "prepara"; e.t = 0.9; } }
+
+      } else if (e.estado === "mira") {                                          // rajada: visor/núcleo piscam amarelo
+        e.fac = girar(e.fac, aP, giro * dt);
+        if (e.t <= 0) {
+          const n = fase2 ? 5 : 3;
+          for (let i = 0; i < n; i++) disparar(e.fac + (i - (n - 1) / 2) * 0.16);
+          e.estado = "recupera"; e.t = 0.5;
+        }
+
+      } else if (e.estado === "prepara") {                                       // investida: linha vermelha no chão
+        if (e.t > 0.25) { e.fac = girar(e.fac, aP, giro * 2 * dt); e.lock = e.fac; }
+        if (e.t <= 0) { e.estado = "investe"; e.t = 0.45; }
+
+      } else if (e.estado === "investe") {
+        e.fac = e.lock;
+        const bateu = mover(e, Math.cos(e.lock) * 12 * dt, Math.sin(e.lock) * 12 * dt, 0.9);
+        if (bateu) { e.estado = "atordoa"; e.t = 1.6; tremor = 0.3; }
+        else if (e.t <= 0) { e.estado = "atordoa"; e.t = 1.0; }
+
+      } else if (e.estado === "atordoa" || e.estado === "recupera") {
+        if (e.t <= 0) { e.estado = "persegue"; e.t = fase2 ? 1.6 : 2.2; }
+      }
+
+      if (d < 1.5) {                                                            // corpo a corpo: empurra e machuca
+        if (e.estado !== "atordoa") ferir();
+        p.x = e.x + (p.x - e.x) / (d || 1) * 1.5; p.z = e.z + (p.z - e.z) / (d || 1) * 1.5; resolver(p, 0.4);
+      }
+      if (e.hp <= 0) { e.hp = 0; estado = "vitoria"; mostrarPainel(); }
+    }
+
+    function atualizar(dt) {
+      tremor = Math.max(0, tremor - dt); flashDano = Math.max(0, flashDano - dt); marca.t = Math.max(0, marca.t - dt);
+      rastroT -= dt; if (rastroT <= 0) rastro.visible = false;
+      if (estado !== "jogando") return;
+      tempo += dt;
+      atualizarJogador(dt); atualizarTiros(dt); atualizarInimigo(dt);
+    }
+
+    // =====================================================================
+    //  CÂMERA, MODELOS E HUD
+    // =====================================================================
+    function atualizarCena() {
+      const p = jog, e = inim;
+      // câmera por cima do ombro direito, com colisão contra paredes e caixas
+      const cp = Math.cos(p.pitch), sp = Math.sin(p.pitch);
+      dirFull.set(Math.cos(p.a) * cp, -sp, Math.sin(p.a) * cp);
+      const pivo = new THREE.Vector3(p.x - Math.sin(p.a) * 0.7, 1.6, p.z + Math.cos(p.a) * 0.7);
+      let dist = 4.2;
+      const rc = new THREE.Raycaster(pivo, dirFull.clone().negate(), 0, dist);
+      const hit = rc.intersectObjects(solidos, false)[0];
+      if (hit) dist = Math.max(0.6, hit.distance - 0.3);
+      camera.position.copy(pivo).addScaledVector(dirFull, -dist);
+      if (tremor > 0) camera.position.add(new THREE.Vector3((Math.random() - .5) * tremor * .6, (Math.random() - .5) * tremor * .6, 0));
+      camera.lookAt(camera.position.clone().add(dirFull));
+
+      // jogador (olha para onde a câmera olha; pisca ao levar dano)
+      modeloJog.position.set(p.x, 0, p.z); modeloJog.rotation.y = Math.PI / 2 - p.a;
+      modeloJog.visible = !(p.inv > 0 && Math.floor(p.inv * 14) % 2 === 0) && estado !== "derrota";
+      const bal = p.andando ? Math.sin(tempo * 11) * 0.7 : 0;
+      modeloJog.userData.pernas[0].rotation.x = bal; modeloJog.userData.pernas[1].rotation.x = -bal;
+
+      // inimigo
+      const atord = e.estado === "atordoa";
+      const aviso = (e.estado === "mira" || e.estado === "prepara") && Math.floor(tempo * 14) % 2 === 0;
+      mi.g.position.set(e.x, 0, e.z); mi.g.rotation.y = Math.PI / 2 - e.fac;
+      if (atord) mi.g.position.x += (Math.random() - .5) * 0.06;
+      mi.escudo.visible = !atord;
+      mi.visor.material.color.setHex(atord ? 0x222222 : aviso ? 0xffe14a : 0xff4a4a);
+      mi.nucleo.material.color.setHex(aviso ? 0xffe14a : atord ? 0xffc47a : 0xff9a3c);
+      const brilho = e.flash > 0 ? 0xffffff : atord ? 0x000000 : 0x000000;
+      for (const m of mi.mats) m.emissive.setHex(brilho);
+      linhaCarga.visible = e.estado === "prepara";
+      if (linhaCarga.visible) {
+        linhaCarga.position.x = e.x; linhaCarga.position.z = e.z; linhaCarga.rotation.y = Math.PI / 2 - e.fac;
+        matLinha.opacity = Math.floor(tempo * 16) % 2 ? 0.7 : 0.25;
+      }
+    }
+
+    const elVidas = $("vidas"), elBarra = $("barraIn"), elMira = $("mira"), elDano = $("dano"), elDash = $("dash").firstElementChild, elDica = $("dica");
+    function atualizarHUD() {
+      let h = ""; for (let i = 0; i < VIDAS; i++) h += i < jog.hp ? "♥" : '<span class="vazio">♥</span>';
+      if (elVidas.dataset.v !== h) { elVidas.innerHTML = h; elVidas.dataset.v = h; }
+      elBarra.style.width = (inim.hp / inim.max * 100) + "%";
+      elMira.className = marca.t > 0 ? marca.tipo : "";
+      elDano.style.opacity = flashDano > 0 ? flashDano : 0;
+      elDash.style.width = (jog.dashCd > 0 ? (1 - jog.dashCd / 0.9) * 100 : 100) + "%";
+      elDica.textContent = (!travado && estado === "jogando") ? "Clique para capturar o mouse (Esc solta) · ou use ← → para virar" : "";
+    }
+
+    function mostrarPainel() {
+      const p = $("painel");
+      if (estado === "jogando") { p.style.display = "none"; return; }
+      p.style.display = "flex";
+      if (estado === "intro") p.innerHTML =
+        '<h1 style="color:#ff6b6b">EXPERIMENTO · 3ª PESSOA</h1>' +
+        "<p>WASD mover · Mouse olhar · Clique atirar · Espaço esquivar</p>" +
+        "<p>O escudo azul bloqueia a frente: dê a volta e acerte o núcleo laranja nas costas,</p>" +
+        "<p>ou aproveite quando ela ficar atordoada depois da investida.</p>" +
+        '<p class="acao">Clique para começar</p>';
+      if (estado === "vitoria") p.innerHTML =
+        '<h1 style="color:#7fe08a">SENTINELA DESATIVADA</h1>' +
+        "<p>Bom trabalho, " + perfil.nome + "!</p>" +
+        "<p>Tempo: " + tempo.toFixed(1) + "s · Vidas restantes: " + jog.hp + "</p>" +
+        '<p class="acao">R ou clique = lutar de novo</p>';
+      if (estado === "derrota") p.innerHTML =
+        '<h1 style="color:#ff6b6b">VOCÊ CAIU</h1>' +
+        "<p>A Sentinela ainda tem " + Math.ceil(inim.hp) + " de 50 de integridade.</p>" +
+        "<p>Dica: ande de lado (A/D) contra a rajada e esquive da investida.</p>" +
+        '<p class="acao">R ou clique = tentar de novo</p>';
+    }
+
+    // =====================================================================
+    //  LOOP
+    // =====================================================================
+    novoCombate(); mostrarPainel();
+    let ultimo = performance.now();
+    function loop(agora) {
+      const dt = Math.min((agora - ultimo) / 1000, 0.05); ultimo = agora;
+      atualizar(dt); atualizarCena(); atualizarHUD();
+      renderer.render(scene, camera);
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>

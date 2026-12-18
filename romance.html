@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Deriva — Cena de romance (demo)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center;
+           background: #0b0b14; color: #eee; font-family: "Courier New", monospace; }
+    #jogo { position: relative; width: 960px; max-width: 100vw; aspect-ratio: 16 / 9;
+            background: #05050c; border: 2px solid #3a3a5a; overflow: hidden; }
+    canvas { image-rendering: pixelated; }
+    #fundo { position: absolute; inset: 0; width: 100%; height: 100%; }
+    #retrato, #jogador { position: absolute; bottom: 47%; width: 168px; height: 224px;
+               border: 3px solid #f2a65a; background: #2a1f3a; }
+    #retrato { left: 9%; }
+    #jogador { right: 9%; border-color: #4fc3c8; opacity: .85; }
+    .rotulo { position: absolute; bottom: 43%; font-size: 13px; color: #f2a65a; }
+    #rotR { left: 9%; } #rotJ { right: 9%; color: #4fc3c8; }
+    #hud { position: absolute; top: 14px; right: 18px; text-align: right; font-size: 14px; }
+    #barra { width: 180px; height: 12px; border: 2px solid #f2a65a; margin-top: 4px; background: #1a1325; }
+    #barra div { height: 100%; width: 50%; background: #ff6b9a; transition: width .5s; }
+    #caixa { position: absolute; left: 3%; right: 3%; bottom: 3%; height: 38%;
+             background: rgba(20, 14, 32, .94); border: 3px solid #f2a65a; padding: 14px 18px; }
+    #nome { color: #f2a65a; font-weight: bold; margin-bottom: 6px; }
+    #texto { font-size: 17px; line-height: 1.45; min-height: 3.2em; }
+    #opcoes { margin-top: 8px; display: flex; flex-direction: column; gap: 5px; }
+    button { text-align: left; background: #2a1f3a; color: #eee; border: 2px solid #5a4a7a;
+             padding: 5px 10px; font: inherit; font-size: 15px; cursor: pointer; }
+    button:hover, button:focus { border-color: #f2a65a; outline: none; background: #3a2a52; }
+    #fade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none;
+            transition: opacity 2.2s; display: grid; place-items: center; }
+    #fade span { color: #ccc; font-size: 22px; opacity: 0; transition: opacity 1s; }
+    #aviso { position: absolute; left: 14px; top: 14px; font-size: 12px; color: #8a8aaa; }
+  </style>
+</head>
+<body>
+  <div id="jogo">
+    <canvas id="fundo" width="320" height="180"></canvas>
+    <canvas id="retrato" width="24" height="32"></canvas>
+    <canvas id="jogador" width="24" height="32"></canvas>
+    <div class="rotulo" id="rotR">Rosa</div>
+    <div class="rotulo" id="rotJ">Você (capitã)</div>
+    <div id="aviso">Deriva · demo de cena de romance</div>
+    <div id="hud">Confiança de Rosa<div id="barra"><div></div></div><span id="valor">5/10</span></div>
+    <div id="caixa">
+      <div id="nome"></div>
+      <div id="texto"></div>
+      <div id="opcoes"></div>
+    </div>
+    <div id="fade"><span id="fadeTexto"></span></div>
+  </div>
+
+  <script>
+    // ---------- Fundo: janela da nave com estrelas ----------
+    const fundo = document.getElementById("fundo").getContext("2d");
+    const estrelas = Array.from({ length: 70 }, () => ({
+      x: Math.random() * 320, y: Math.random() * 110, v: 2 + Math.random() * 6, b: Math.random(),
+    }));
+    function desenharFundo(dt) {
+      fundo.fillStyle = "#0a0a1c"; fundo.fillRect(0, 0, 320, 180);
+      fundo.fillStyle = "#14122e"; fundo.fillRect(20, 14, 280, 104);        // vidro da janela
+      for (const e of estrelas) {
+        e.x -= e.v * dt; if (e.x < 20) e.x = 300;
+        fundo.fillStyle = e.b > 0.8 ? "#fff" : "#8f9bd6";
+        fundo.fillRect(Math.floor(e.x), Math.floor(e.y) + 14, 1, 1);
+      }
+      fundo.fillStyle = "#e8b873"; fundo.fillRect(250, 40, 18, 18);          // planeta
+      fundo.fillStyle = "#c98f4a"; fundo.fillRect(254, 46, 10, 6);
+      fundo.fillStyle = "#3a2f4f"; fundo.fillRect(0, 118, 320, 62);          // chão
+      fundo.fillStyle = "#2a2140"; fundo.fillRect(0, 10, 20, 108); fundo.fillRect(300, 10, 20, 108);
+      fundo.fillRect(0, 0, 320, 14);
+    }
+
+    // ---------- Retrato da Rosa (pixel art em código) ----------
+    const ret = document.getElementById("retrato").getContext("2d");
+    function r(c, x, y, w, h) { ret.fillStyle = c; ret.fillRect(x, y, w, h); }
+    function desenharRosa(rosto) {
+      ret.clearRect(0, 0, 24, 32);
+      r("#2a1f3a", 0, 0, 24, 32);
+      r("#e0752b", 4, 20, 16, 12);            // jaqueta
+      r("#f4e3c1", 9, 20, 6, 3);              // gola
+      r("#3b2418", 4, 2, 16, 8);              // cabelo (topo)
+      r("#3b2418", 3, 6, 4, 14); r("#3b2418", 17, 6, 4, 14);
+      r("#f0b88f", 7, 6, 10, 13);             // rosto
+      r("#3b2418", 7, 6, 10, 2);              // franja
+      if (rosto === "timida") {               // olhos baixos + rubor
+        r("#2b1a14", 9, 11, 2, 1); r("#2b1a14", 14, 11, 2, 1);
+        r("#f08aa0", 7, 13, 2, 1); r("#f08aa0", 15, 13, 2, 1);
+      } else {
+        r("#fff", 9, 10, 2, 2); r("#fff", 14, 10, 2, 2);
+        r("#2b1a14", 10, 10, 1, 2); r("#2b1a14", 15, 10, 1, 2);
+      }
+      if (rosto === "sorriso" || rosto === "timida") {
+        r("#b0454f", 9, 15, 1, 1); r("#b0454f", 10, 16, 5, 1); r("#b0454f", 15, 15, 1, 1);
+      } else {
+        r("#b0454f", 10, 16, 5, 1);
+      }
+    }
+
+    // ---------- Retrato do jogador (capitã/capitão, olhando para a Rosa) ----------
+    const jog = document.getElementById("jogador").getContext("2d");
+    function j(c, x, y, w, h) { jog.fillStyle = c; jog.fillRect(x, y, w, h); }
+    // Perfil criado em index.html (nome e visual); se não houver, usa o padrão
+    const perfil = { nome: "Kai", pele: "#d9a27a", cabelo: "#1b1b24", estilo: "curto", casaco: "#2f7f8f" };
+    try { Object.assign(perfil, JSON.parse(localStorage.getItem("deriva_perfil") || "{}")); } catch (e) {}
+    function desenharJogador() {
+      j("#2a1f3a", 0, 0, 24, 32);
+      j(perfil.casaco, 4, 20, 16, 12);
+      j("#c0392b", 8, 19, 8, 3);              // lenço vermelho
+      if (perfil.estilo === "longo") { j(perfil.cabelo, 4, 6, 3, 18); j(perfil.cabelo, 17, 6, 3, 18); }
+      j(perfil.pele, 7, 6, 10, 13);           // rosto
+      if (perfil.estilo === "raspado") j(perfil.cabelo, 7, 5, 10, 1);
+      else { j(perfil.cabelo, 5, 3, 14, 5); j(perfil.cabelo, 5, 6, 2, 6); j(perfil.cabelo, 17, 6, 2, 6); j(perfil.cabelo, 7, 6, 10, 2); }
+      j("#fff", 9, 10, 2, 2); j("#fff", 14, 10, 2, 2);
+      j("#2b1a14", 9, 10, 1, 2); j("#2b1a14", 14, 10, 1, 2);   // olhando para a esquerda
+      j("#8a4a3a", 10, 16, 5, 1);             // boca
+      j("#4fc3c8", 18, 10, 1, 2);             // comunicador no ouvido
+    }
+    desenharJogador();
+    document.getElementById("rotJ").textContent = perfil.nome + " (você)";
+
+    // ---------- Cena ----------
+    let confianca = 5;
+    function setConfianca(d) {
+      confianca = Math.max(0, Math.min(10, confianca + d));
+      document.querySelector("#barra div").style.width = confianca * 10 + "%";
+      document.getElementById("valor").textContent = confianca + "/10";
+    }
+
+    // Opções: t = texto, d = variação de confiança, n = próximo nó
+    const NOS = {
+      inicio: { quem: "Rosa", rosto: "neutro",
+        texto: "Também sem sono, capitã? Daqui a Vagalume parece outra nave. Silenciosa.",
+        opcoes: [
+          { t: "[Empática] Penso na sua irmã. Estamos perto de quitar o contrato.", d: 2, n: "r1a" },
+          { t: "[Pragmática] Revisando a rota. Amanhã é dia de trabalho.", d: 0, n: "r1b" },
+          { t: "[Provocadora] Esperando você aparecer.", d: 1, n: "r1c" },
+        ] },
+      r1a: { quem: "Rosa", rosto: "timida",
+        texto: "Você lembra disso? Eu falei uma vez, de passagem... E você guardou. Ninguém nunca guardou nada meu.",
+        auto: "meio" },
+      r1b: { quem: "Rosa", rosto: "neutro",
+        texto: "Sempre a capitã. Tudo bem, rota primeiro. Mas fica aqui um pouco, a vista ajuda a pensar.",
+        auto: "meio" },
+      r1c: { quem: "Rosa", rosto: "sorriso",
+        texto: "Ha! Ousada. Por acaso eu estava mesmo passando por aqui. Por acaso.",
+        auto: "meio" },
+      meio: { quem: "Rosa", rosto: "neutro",
+        texto: "Quando embarquei eu só queria o contrato quitado e distância da Halvard. Não esperava encontrar... gente. Gente de verdade.",
+        opcoes: [
+          { t: "Você é da família agora. Eu me importo com você.", d: 2, n: "r2a" },
+          { t: "Você é a melhor piloto com quem já voei.", d: 1, n: "r2b" },
+          { t: "A vista daqui é boa. A companhia também.", d: 1, n: "r2c" },
+        ] },
+      r2a: { quem: "Rosa", rosto: "timida", texto: "Não fala assim, vou ficar sem graça.", auto: "perto" },
+      r2b: { quem: "Rosa", rosto: "sorriso", texto: "A melhor? Anota aí: a capitã admitiu. Vou cobrar isso.", auto: "perto" },
+      r2c: { quem: "Rosa", rosto: "timida", texto: "Você não tem vergonha, né?", auto: "perto" },
+      perto: { quem: "Rosa", rosto: "timida",
+        texto: "Ela se aproxima. O reflexo das estrelas brilha nos olhos dela. — Eu tracei uma rota de fuga só pra mim, sabe. Nunca imaginei que alguém fosse ficar nela comigo.",
+        opcoes: [
+          { t: "Fique. Fique comigo esta noite.", d: 2, n: "final" },
+          { t: "Venha aqui.", d: 2, n: "final" },
+          { t: "Vamos com calma. Amanhã a gente conversa.", d: 0, n: "amiga" },
+        ] },
+    };
+
+    // ---------- Motor de diálogo ----------
+    const elNome = document.getElementById("nome");
+    const elTexto = document.getElementById("texto");
+    const elOpcoes = document.getElementById("opcoes");
+    const fade = document.getElementById("fade");
+    const fadeTexto = document.getElementById("fadeTexto");
+    let timer = null;
+
+    function digitar(texto, fim) {
+      clearInterval(timer); elTexto.textContent = ""; let i = 0;
+      timer = setInterval(() => {
+        elTexto.textContent = texto.slice(0, ++i);
+        if (i >= texto.length) { clearInterval(timer); fim && fim(); }
+      }, 18);
+    }
+    function botao(rotulo, aoClicar) {
+      const b = document.createElement("button"); b.textContent = rotulo;
+      b.onclick = aoClicar; elOpcoes.appendChild(b); return b;
+    }
+    function mostrar(id) {
+      if (id === "final") return final();
+      if (id === "amiga") return amiga();
+      const no = NOS[id];
+      elNome.textContent = no.quem; elOpcoes.innerHTML = "";
+      desenharRosa(no.rosto);
+      digitar(no.texto, () => {
+        if (no.auto) botao("Continuar ▶", () => mostrar(no.auto)).focus();
+        else no.opcoes.forEach((o, k) => botao((k + 1) + ". " + o.t, () => { setConfianca(o.d); mostrar(o.n); }));
+      });
+    }
+
+    // ---------- Finais ----------
+    function final() {
+      if (confianca >= 8) return romance();
+      amiga(true);
+    }
+    function romance() {
+      elOpcoes.innerHTML = ""; elNome.textContent = "";
+      desenharRosa("timida");
+      digitar("Ela encosta a testa na sua. O silêncio da nave, as estrelas, as dívidas — tudo fica pequeno. Então, devagar, ela te beija.", () => {
+        botao("Continuar ▶", () => {
+          elOpcoes.innerHTML = "";
+          fadeTexto.textContent = "";
+          fade.style.opacity = 1;                       // fade to black
+          setTimeout(() => { fadeTexto.textContent = "Na manhã seguinte..."; fadeTexto.style.opacity = 1; }, 2400);
+          setTimeout(manha, 5200);
+        }).focus();
+      });
+    }
+    function manha() {
+      fadeTexto.style.opacity = 0; fade.style.opacity = 0;
+      elNome.textContent = "Rosa"; desenharRosa("sorriso");
+      digitar("Bom dia, capitã. Antes que pergunte: não, não foi coisa de uma noite só. E sim, eu aviso à ECO que o café da cabine é por minha conta hoje.", () => {
+        fimDeCena("Romance iniciado com Rosa ♥", "Confiança " + confianca + "/10 · Rosa agora é Leal");
+      });
+    }
+    function amiga(baixa) {
+      elOpcoes.innerHTML = ""; elNome.textContent = "Rosa"; desenharRosa("sorriso");
+      const t = baixa
+        ? "Rosa hesita e dá um passo atrás. — Eu... ainda preciso de um tempo pra confiar de verdade. Mas gostei de estar aqui com você, capitã. Boa noite."
+        : "Rosa sorri, aliviada. — Calma, tem razão. Sem pressa. Boa noite, capitã. E obrigada por me ouvir.";
+      digitar(t, () => fimDeCena("Amizade fortalecida", baixa
+        ? "Confiança baixa demais para o romance — tente respostas mais abertas."
+        : "Você escolheu ir devagar. A porta continua aberta."));
+    }
+    function fimDeCena(titulo, sub) {
+      elOpcoes.innerHTML = "";
+      const p = document.createElement("div");
+      p.style.cssText = "color:#ff6b9a;margin:4px 0;font-weight:bold";
+      p.textContent = titulo + " — " + sub;
+      elOpcoes.appendChild(p);
+      botao("Jogar de novo ↺", () => location.reload());
+    }
+
+    // Atalhos de teclado: 1, 2, 3 escolhem; Enter/Espaço continuam
+    addEventListener("keydown", (e) => {
+      const bs = [...elOpcoes.querySelectorAll("button")];
+      if (!bs.length) return;
+      if (["1", "2", "3"].includes(e.key) && bs[e.key - 1]) bs[e.key - 1].click();
+      else if ((e.key === "Enter" || e.key === " ") && bs.length === 1) { e.preventDefault(); bs[0].click(); }
+    });
+
+    // ---------- Loop ----------
+    let ultimo = performance.now();
+    (function loop(agora) {
+      desenharFundo(Math.min((agora - ultimo) / 1000, 0.1)); ultimo = agora;
+      requestAnimationFrame(loop);
+    })(ultimo);
+    setConfianca(0);
+    mostrar("inicio");
+  </script>
+</body>
+</html>
