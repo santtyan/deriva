@@ -8,6 +8,7 @@ Referências escolhidas (só mecânica e tema, nunca nomes ou arte): **Detroit: 
 
 1. [x] **Humanoides viram androides + primeira discussão.** Feito: Sentinela, Ferro e nêmesis são androides; drones seguem robôs. Fala da ECO e cena "Ferro quer conversar" (guarda `S.postura`).
 1b. [x] **Androides com cara e tamanho de gente + interface clara** (2026-12-18, depois do primeiro teste do usuário): sprites 16×40 iguais a humanos, faíscas só quando atingidos; jogo ocupa a janela; nave com botão de próximo passo; quadro de assalto em 3 linhas; marcador de objetivo no mundo; HUD limpo; dicas na hora certa. **Falta teste humano** (sensação de controle, celular de verdade).
+1c. [x] **O espelho, 1º quick win: implantes com custo orgânico** (GDD seção 1.1). Bancada com % orgânico; ECO, Ferro e Rosa reagem. Próximos do espelho: hackear androide que pede para parar (escolha moral), Rosa e romance reagindo ao nível, árvore de habilidades com custo orgânico, Diretor como ponto extremo, final que depende de onde o jogador parou. Precisa de teste humano: o texto está bom? o custo faz diferença na hora de comprar?
 2. [x] **Equipe dividida e troca de personagem (estilo GTA V).** Feito: **Q** (ou Tab, 1/2/3) troca; **R** é a habilidade; **F** o equipamento. Kai, Rosa e Ferro jogáveis em pontos diferentes; quem fica parado segura a posição e atira. Falta: ECO jogável (câmeras), reviver colega caído, Kai sem habilidade própria (dar uma?), teste humano do equilíbrio entre os três.
 3. [ ] **Estamina, aparar e golpe pelas costas (estilo Dark Souls).**
 4. [ ] **Hackear androides:** desligar, virar aliado por 10 s ou sobrecarga; carga limitada; efeito no nêmesis; ECO aprova e Ferro desaprova.
@@ -22,6 +23,30 @@ Referências escolhidas (só mecânica e tema, nunca nomes ou arte): **Detroit: 
 13. [ ] **Cidade ou ruas** para andar entre missões (Cyberpunk 2077).
 14. [ ] **Caçadas de recompensa e trabalhos curtos** entre os assaltos (Cowboy Bebop).
 15. [ ] **Som e trilha sonora:** tiros, hack, alarme; jazz e blues com sintetizadores lentos.
+
+## Esquecemos de algo? Revisão do fim da sessão (2026-12-18)
+
+**Ordem sugerida para a próxima sessão** (um quick win por vez):
+1. **Playtest humano da versão atual** (PC e celular). Nada abaixo vale mais do que isso: o equilíbrio entre Kai, Rosa e Ferro, a legibilidade dos androides e o texto do espelho só se confirmam jogando.
+2. **Pausa** (Esc, perda de foco, botão) e **sair da missão**: hoje a missão continua rodando se o mouse é solto.
+3. **Kai sem habilidade própria**: dar uma (ideia: marcar alvo, ou ordem de cobertura que dobra a cadência dos colegas por 4 s).
+4. **Reviver colega caído** (ficar perto por 3 s) e falas dos colegas quando caem.
+5. **Estamina, aparar e golpe pelas costas** (item 3 abaixo), depois pontos seguros e o chefão épico.
+6. **Espelho, próximo quick win:** hackear androide que pede para parar (escolha moral) ou a Rosa reagir ao nível de implantes no romance.
+
+**Buracos que achei olhando o jogo:**
+- `S.postura` (a resposta ao Ferro sobre androides) é guardada mas só muda uma fala do Ferro. Falta usá-la na ECO, na Rosa e nos finais.
+- O Ferro e a ECO não têm confiança nem missão de lealdade; só a Rosa tem.
+- Os colegas não comentam o que acontece no assalto além de poucas falas de rádio.
+- Sem som nenhum; sem pausa; sem "novo jogo/apagar progresso"; sem ajuste de sensibilidade do mouse.
+- O equilíbrio dos três personagens (vida, cadência, dano) foi escolhido no olho; só a simulação sem navegador rodou.
+- A nave é um menu, não um lugar para andar.
+- O artefato do claude.ai (público) precisa ser **atualizado a cada versão**; ele não acompanha o repositório sozinho.
+- Sem licença no repositório; GitHub Pages não ativado (ver "Distribuição").
+- `demo.html` passou de 1.800 linhas: separar por sistema (missão, telas, diálogos, dados) ou migrar para engine antes de crescer mais.
+- O README não era atualizado desde a primeira demo (corrigido hoje).
+
+**Pedidos do usuário ainda abertos** (lista numerada acima, itens 3 a 15). Em resumo: estamina e aparar, hack, pontos seguros, chefão épico, escudo pessoal (Duna), mapa de escolhas e escolhas com tempo, negociação e androides que despertam, lealdade da Rosa, outros tripulantes, missão final, árvore de habilidades, cidade/ruas, caçadas e trabalhos curtos, som e trilha. **Chrono Trigger:** só referência; **Skyrim:** em aberto.
 
 ## Esquecido ou pendente (achados na revisão)
 

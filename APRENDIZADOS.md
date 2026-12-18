@@ -42,3 +42,21 @@ Sessão de 2026-12-18: do "Hello, World" à demo jogável.
 - **Sprite quadrado (32×32) desenhado na altura da parede deixa o inimigo gigante.** Pessoa tem proporção ~0,4 e ~0,62 da altura da parede: o sprite agora é 16×40 e `colunas()` respeita a proporção.
 - **Androide igual a humano** reforça a pergunta do jogo (é alguém?): só as faíscas ao ser atingido o revelam.
 - **Interface:** um botão grande com o próximo passo na nave, plano pré-preenchido em 3 linhas, objetivo com marcador e distância no mundo, dicas só na primeira vez que importam. Esconder o HUD e o minimapa sobre o cartão de entrada.
+
+## Resultados da sessão (2026-12-18, parte 2)
+
+- **Feito e verificado por simulação + fotos:** androides com proporção de gente; interface refeita (nave, quadro de assalto, HUD, marcador de objetivo, dicas); **troca de personagem no Q** com Kai, Rosa e Ferro e equipe dividida; **espelho**, primeiro quick win (implantes com custo orgânico, falas da ECO, do Ferro e da Rosa).
+- **Publicado:** artefato do claude.ai atualizado (versão anterior ao espelho) e repositório no GitHub (commit `2fb0e32`, depois o do espelho e da documentação).
+- **Ainda sem teste humano:** equilíbrio entre os personagens, sensação da troca, celular de verdade, texto do espelho.
+
+## Aprendizados da troca de personagem e do espelho
+
+- **Estado por personagem:** tudo que era do jogador (`vida`, `cd`, `dashT`, `escudo`, `qCd`) foi para cada membro de `M.time`; `M.jog` aponta para o ativo e quase todo o código antigo continuou valendo. Cuidado com o que "fica pendurado" ao trocar: um `dashT` não zerado deixava o colega invulnerável para sempre (agora zera em quem não é o ativo).
+- **Furtividade com colegas:** inimigos desatentos só notam quem você controla; os colegas parados só atiram em inimigo já alertado. Sem isso, o colega estragava a abordagem silenciosa.
+- **Alvo dos inimigos:** alertado, vai no membro vivo mais próximo; o campo de fluxo (BFS) passou a partir de todos os membros ao mesmo tempo.
+- **Conflito de teclas:** o usuário pediu a troca no Q, que era a habilidade do parceiro. Decidi sozinho (Q troca, R habilidade, F equipamento, Tab e 1/2/3 como atalhos) e avisei na entrega.
+- **Fotos:** a digitação animada das falas aparece vazia na captura (usar o texto inteiro nas cenas `?cena=`); `?toque=1` força o layout de celular; as fotos de celular saem com `EXTRA=toque=1 LARGURA=844 ALTURA=390`.
+- **Mensagens do usuário no meio do trabalho** (ex.: "faça no Q") mudam o plano na hora: ler o pedido novo antes de continuar a edição em andamento.
+- **Artefato público:** ao atualizar, `publish_files` exige `shared_live: "public"` e `artifact_title`, e `list_files` antes.
+- **O espelho como mecânica:** custo orgânico por implante (−10 a −14%) e reações por nível do corpo (por quantidade de implantes), sem punição: a tripulação reage, não pontua.
+

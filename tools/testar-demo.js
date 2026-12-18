@@ -68,8 +68,19 @@ for (const o of [0, 1]) {
   if (T.S.postura !== r.p || !T.S.ferroFalou) throw new Error("cena do Ferro não registrou a resposta");
   T.irPara("ferro"); passo();
 }
+// espelho: implantes mudam o corpo, a ECO comenta cada nível e o Ferro ganha uma segunda conversa
+for (const n of [0, 1, 2, 4]) {
+  T.S.implantes = {}; Object.keys({ derme: 1, reflexo: 1, otica: 1, braco: 1 }).slice(0, n).forEach((k) => (T.S.implantes[k] = true));
+  T.S.espelhoEco = 0; T.irPara("bancada"); passo(); T.irPara("nave"); passo();
+}
+for (const o of T.NOS_F.espelho.opcoes) {
+  T.S.ferroEspelho = false; T.S.ferroFalou = true; T.irPara("ferro");
+  T.fMostrar(o.n);
+  if (!T.S.ferroEspelho) throw new Error("conversa do espelho não foi marcada");
+}
+T.S.implantes = {}; T.S.espelhoEco = 0;
 T.irPara("nave"); passo();
-console.log("telas, romance e cena do Ferro OK");
+console.log("telas, romance, cena do Ferro e espelho OK");
 
 // ---- missões simuladas ----
 const planos = [];

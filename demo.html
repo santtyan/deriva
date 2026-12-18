@@ -115,6 +115,10 @@
           border: 2px solid #4a3a2e; border-radius: 6px; padding: .55em .9em; margin: .45em 0; }
   .impl.tem { border-color: var(--ciano); }
   .impl small { display: block; color: #c9b8a6; }
+  .org { color: #8fd3d6; white-space: nowrap; }
+  .corpo { margin: .2em 0 .7em; }
+  .corpo .b { height: .7em; max-width: 22em; background: #1a1325; border: 2px solid var(--ciano); margin-top: .25em; }
+  .corpo .b div { height: 100%; background: var(--ciano); transition: width .4s; }
 
   /* resultado */
   .linhas p { margin: .3em 0; }
@@ -237,7 +241,7 @@
       <button class="principal" id="nPrincipal"><b id="nPrincipalT"></b><span id="nPrincipalD"></span></button>
       <div class="secundarios">
         <button class="cartao" data-ir="ranking"><b>Hierarquia</b><span id="nNem"></span></button>
-        <button class="cartao" data-ir="bancada"><b>Implantes</b><span>Corpo e aparência</span></button>
+        <button class="cartao" data-ir="bancada"><b>Implantes</b><span id="nImpl"></span></button>
         <button class="cartao" data-ir="rosa"><b>Rosa</b><span id="nRosa"></span></button>
         <button class="cartao" data-ir="ferro"><b>Ferro</b><span id="nFerro"></span></button>
       </div>
@@ -341,11 +345,24 @@
   const NOMES = ["Dorna", "Kessler", "Mabe", "Oruk", "Silas", "Teodora", "Varga", "Ilse", "Brann", "Odile", "Rook", "Sabine"];
   const APELIDOS = ["Ferrolho", "Lâmina-Fria", "Paciente", "Sirene", "Prensa", "Contadora", "Remendo", "Sem-Sono"];
   const IMPLANTES = {
-    derme: { nome: "Derme de grafeno", desc: "+1 vida máxima.", custo: 200 },
-    reflexo: { nome: "Reflexo sináptico", desc: "A esquiva recarrega quase duas vezes mais rápido.", custo: 150 },
-    otica: { nome: "Ótica tática", desc: "+25% de dano e revela a fraqueza do nêmesis.", custo: 250 },
-    braco: { nome: "Braço estabilizado", desc: "Atira 40% mais rápido.", custo: 200 },
+    derme: { nome: "Derme de grafeno", desc: "+1 vida máxima.", custo: 200, org: 12 },
+    reflexo: { nome: "Reflexo sináptico", desc: "A esquiva recarrega quase duas vezes mais rápido.", custo: 150, org: 10 },
+    otica: { nome: "Ótica tática", desc: "+25% de dano e revela a fraqueza do nêmesis.", custo: 250, org: 14 },
+    braco: { nome: "Braço estabilizado", desc: "Atira 40% mais rápido.", custo: 200, org: 12 },
   };
+  // O espelho: cada implante troca um pedaço orgânico seu por desempenho. A tripulação reage ao nível do corpo.
+  const instalados = () => Object.keys(IMPLANTES).filter((k) => S.implantes[k]);
+  const organico = () => 100 - instalados().reduce((t, k) => t + IMPLANTES[k].org, 0);
+  const nivelCorpo = () => Math.min(3, instalados().length);
+  const NOME_CORPO = ["Corpo orgânico", "Corpo com remendos", "Corpo híbrido", "Mais de um terço máquina"];
+  const ECO_CORPO = [null,
+    (n) => "Notei o implante, " + n + ". Você trocou um pedaço seu por desempenho. Eu, sem corpo nenhum, só observo e anoto.",
+    (n) => "Dois implantes, " + n + ". Dá para ouvir os servos quando você se vira. Você vira máquina por escolha, e o Ferro luta para ser alguém.",
+    (n) => "Mais de um terço de você já é peça, " + n + ". Se a Halvard escaneasse a nave, a ECO, o Ferro e você ficariam parecidos demais para a ficha."];
+  const ROSA_CORPO = ["",
+    "Gostei do implante novo. Só... me avisa antes de trocar mais pedaços, tá?",
+    "Duas vezes eu vi você parado, olhando para o nada, como se rodasse uma conta. Eu prefiro quando me responde rápido.",
+    "Ainda tem alguém aí dentro, né? Você pode fingir que é piada. Eu finjo que acredito."];
 
   // Os três personagens jogáveis do assalto (a troca é no Q). Habilidade no R, equipamento no F (do time, uso único).
   const PERSONAGENS = {
@@ -365,7 +382,7 @@
   const estadoInicial = () => ({
     perfil: { nome: "Kai", pele: "#d9a27a", cabelo: "#1b1b24", estilo: "curto", casaco: "#2f7f8f" },
     criado: false, creditos: 150, implantes: {}, confianca: 4, romance: false, noite: false,
-    assaltos: 0, nem: null, hier: null, log: [], postura: 0, ferroFalou: false, dicas: {},
+    assaltos: 0, nem: null, hier: null, log: [], postura: 0, ferroFalou: false, ferroEspelho: false, espelhoEco: 0, dicas: {},
     plano: { abordagem: "silenciosa", equip: "emp" },
   });
   let S = estadoInicial();
@@ -523,6 +540,7 @@
     else if (n.ultimo === "venceu") eco = nomeNem() + " subiu para " + n.posto + " às suas custas. Cuidado, " + nome + ".";
     else if (n.ultimo === "derrotado") eco = nomeNem() + " vai voltar, " + nome + ". A Halvard não desperdiça ninguém.";
     else eco = nomeNem() + " ficou obcecado por você, " + nome + ".";
+    if (nivelCorpo() > S.espelhoEco) { eco = ECO_CORPO[nivelCorpo()](nome); S.espelhoEco = nivelCorpo(); salvar(); }   // a ECO comenta cada nível novo do seu corpo
     $("nEco").innerHTML = "<b>ECO:</b> " + esc(eco);
     // o botão grande sempre mostra o próximo passo
     let alvo = "plano", titulo = S.assaltos === 0 ? "▶ Planejar o assalto" : "▶ Tentar a Doca 7 de novo", desc = S.assaltos === 0 ? "Núcleo de dados no cofre da Doca 7." : "A segurança da Doca 7 foi reforçada.";
@@ -531,7 +549,8 @@
     $("nPrincipalT").textContent = titulo; $("nPrincipalD").textContent = desc;
     $("nPrincipal").dataset.ir = alvo; $("nPrincipal").classList.toggle("rosa", alvo === "rosa");
     $("nNem").textContent = n.posto + " " + nomeNem();
-    $("nFerro").innerHTML = S.assaltos > 0 && !S.ferroFalou ? '<span class="alerta">quer conversar</span>' : "androide desertor";
+    $("nFerro").innerHTML = (S.assaltos > 0 && !S.ferroFalou) || ferroEspelhoPendente() ? '<span class="alerta">quer conversar</span>' : "androide desertor";
+    $("nImpl").textContent = organico() + "% orgânico";
     $("nRosa").innerHTML = S.noite ? '<span class="alerta">♥ quer conversar</span>' : "confiança " + S.confianca + "/10" + (S.romance ? " · ♥" : "");
   }
 
@@ -615,9 +634,10 @@
     $("t-bancada").innerHTML = `
       <div class="grade2"><div>
         <h2>Bancada de implantes</h2>
-        <p class="sub">Você tem <span class="valor">${S.creditos}</span> créditos. Implantes valem para todos os próximos assaltos.</p>
+        <p class="sub">Você tem <span class="valor">${S.creditos}</span> créditos. Cada implante troca um pedaço seu por desempenho, e a tripulação percebe.</p>
+        <div class="corpo"><span>Corpo: <b>${organico()}% orgânico</b> · ${NOME_CORPO[nivelCorpo()]}</span><div class="b"><div style="width:${organico()}%"></div></div></div>
         ${Object.entries(IMPLANTES).map(([k, im]) => `
-          <div class="impl${S.implantes[k] ? " tem" : ""}"><span><b>${im.nome}</b><small>${im.desc}</small></span>
+          <div class="impl${S.implantes[k] ? " tem" : ""}"><span><b>${im.nome}</b><small>${im.desc} <span class="org">−${im.org}% orgânico</span></small></span>
           ${S.implantes[k] ? '<span class="bom">Instalado</span>' : `<button class="btn" data-comprar="${k}" ${S.creditos < im.custo ? "disabled" : ""}>${im.custo} cr</button>`}</div>`).join("")}
         <div class="acoes"><button class="btn sec" id="bVisual">Mudar aparência</button><button class="btn sec" data-ir="nave">◀ Voltar à nave</button></div>
       </div><canvas id="bRet" class="retrato" width="24" height="32" style="width:12em;height:16em"></canvas></div>`;
@@ -668,7 +688,9 @@
     $("rValor").textContent = rConf + "/10";
   }
   function rDigitar(texto, fim) {
-    clearInterval(rTimer); $("rTexto").textContent = ""; let i = 0;
+    clearInterval(rTimer);
+    if (semSalvar) { $("rTexto").textContent = texto; if (fim) fim(); return; }          // cenas de foto (?cena=…): texto inteiro de uma vez
+    $("rTexto").textContent = ""; let i = 0;
     rTimer = setInterval(() => {
       $("rTexto").textContent = texto.slice(0, ++i);
       if (i >= texto.length) { clearInterval(rTimer); if (fim) fim(); }
@@ -691,7 +713,7 @@
         ? "Primeiro o trabalho, " + nome + ". Depois a gente conversa. E se quiser alguém que acerte o alvo de verdade, me leva no assalto."
         : S.romance ? "Ei, " + nome + ". Ainda tô pensando na outra noite. Toma cuidado lá fora, tá?"
         : "Bom trabalho na Doca 7. Mas o próximo vai ser mais difícil. A Halvard não esquece.";
-      rDigitar(t, () => rBotao("◀ Voltar à nave", () => irPara("nave")).focus());
+      rDigitar(t + (S.assaltos > 0 && nivelCorpo() > 0 ? " " + ROSA_CORPO[nivelCorpo()] : ""), () => rBotao("◀ Voltar à nave", () => irPara("nave")).focus());
       return;
     }
     rMostrar("inicio");
@@ -759,9 +781,18 @@
       opcoes: [
         { t: "Era alguém, Ferro. Assim como você.", p: 1, n: "fa" },
         { t: "Era um programa muito bom. Nada mais.", p: -1, n: "fb" }] },
+    espelho: { texto: () => "Vi o implante novo, " + S.perfil.nome + ". Você abriu mão de um pedaço seu de bom grado. Eu fui feito de peças e passo as noites querendo ser outra coisa. Se você pode virar máquina, por que eu não posso virar gente?",
+      opcoes: [
+        { t: "Pode, Ferro. O que somos vem do que escolhemos, não do que somos feitos.", p: 1, n: "ea" },
+        { t: "Não é a mesma coisa. Eu posso voltar atrás. Você não.", p: -1, n: "eb" },
+        { t: "Talvez nenhum de nós saiba mais onde termina um e começa o outro.", p: 0, n: "ec" }] },
+    ea: { espelho: true, texto: () => "Escolhemos, então. Vou lembrar disso na próxima vez que eu hesitar com o dedo no gatilho. Obrigado, " + S.perfil.nome + "." },
+    eb: { espelho: true, texto: () => "Voltar atrás. Tem razão, eu não tenho esse luxo. Mas repare: você ainda não voltou. Boa noite, " + S.perfil.nome + "." },
+    ec: { espelho: true, texto: () => "É a resposta mais honesta que já ouvi. Fico mais tranquilo, e mais inquieto. Obrigado, " + S.perfil.nome + "." },
     fa: { texto: () => "Então eu também sou. Ninguém nunca me disse isso sem querer algo em troca. Vou guardar a frase, e desconfiar dela um pouco, como se faz com as coisas que a gente quer muito que sejam verdade." },
     fb: { texto: () => "Pode ser. Talvez seja só isso. Mas um programa não ficaria acordado depois do expediente fazendo essa pergunta. Obrigado pela franqueza, " + S.perfil.nome + "." },
   };
+  const ferroEspelhoPendente = () => S.ferroFalou && !S.ferroEspelho && nivelCorpo() > 0;
   function iniciarFerro() {
     $("rConf").style.display = "none"; $("rRotR").textContent = "Ferro"; $("rNome").textContent = "Ferro";
     $("rRotJ").textContent = S.perfil.nome + " (você)";
@@ -770,6 +801,7 @@
     const nome = S.perfil.nome;
     const volta = () => rBotao("◀ Voltar à nave", () => irPara("nave")).focus();
     if (S.assaltos === 0) rDigitar("Estou calibrando o escudo, " + nome + ". Quando voltar do primeiro assalto, quero te perguntar uma coisa.", volta);
+    else if (ferroEspelhoPendente()) fMostrar("espelho");
     else if (S.ferroFalou) rDigitar(S.postura > 0 ? "Ainda penso na nossa conversa, " + nome + ". Você me chamou de alguém. Estou tentando merecer isso."
       : S.postura < 0 ? "Ainda penso na nossa conversa, " + nome + ". Você disse o que eu esperava ouvir. Mesmo assim, continuo perguntando." : "Obrigado por me ouvir, " + nome + ".", volta);
     else fMostrar("inicio");
@@ -779,7 +811,7 @@
     $("rOps").innerHTML = "";
     rDigitar(no.texto(), () => {
       if (no.opcoes) no.opcoes.forEach((o, k) => rBotao((k + 1) + ". " + o.t, () => { S.postura += o.p; fMostrar(o.n); }));
-      else { S.ferroFalou = true; salvar(); rBotao("◀ Voltar à nave", () => irPara("nave")).focus(); }
+      else { S.ferroFalou = true; if (no.espelho) S.ferroEspelho = true; salvar(); rBotao("◀ Voltar à nave", () => irPara("nave")).focus(); }
     });
   }
 
@@ -1725,7 +1757,11 @@
     if (!S.nem || !S.hier) gerarHalvard();
     if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(() => ({ S }));
     irPara(S.criado ? "nave" : "criacao");
-    try { const c = new URLSearchParams(location.search).get("cena"); if (c) cenaDepuracao(c); } catch (e) { /* sem location */ }
+    try {
+      const q = new URLSearchParams(location.search);
+      if (q.get("toque")) ativarToque();                                                   // ?toque=1 força o layout de celular (para fotos)
+      if (q.get("cena")) cenaDepuracao(q.get("cena"));
+    } catch (e) { /* sem location */ }
     requestAnimationFrame(loop);
   }
 
@@ -1734,6 +1770,9 @@
     semSalvar = true; S.criado = true;
     if (c === "criacao") { S.criado = false; irPara("criacao"); return; }
     if (c === "nave") { S.assaltos = 1; irPara("nave"); return; }
+    if (c === "naveEspelho") { S.assaltos = 1; S.ferroFalou = true; S.implantes = { derme: true, otica: true }; S.espelhoEco = 0; irPara("nave"); return; }
+    if (c === "bancada") { S.assaltos = 1; S.implantes = { derme: true, otica: true }; irPara("bancada"); return; }
+    if (c === "ferroEspelho") { S.assaltos = 1; S.ferroFalou = true; S.implantes = { derme: true }; irPara("ferro"); return; }
     if (c === "plano") { irPara("plano"); return; }
     if (c === "intro") { irPara("plano"); iniciarMissao(); irPara("missao"); return; }
     if (!c.startsWith("missao")) return;

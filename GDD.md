@@ -10,6 +10,7 @@
 **Em uma frase:** um RPG de ação em **primeira pessoa**, com visual retrô de pixels, em que você comanda uma pequena nave, recruta uma tripulação de humanos, androides e IAs, planeja assaltos contra corporações e enfrenta uma hierarquia de vilões que se lembram de você.
 
 **Pilares**
+0. **O espelho** — o dilema central (seção 1.1): androides caminham para a humanidade e humanos caminham para a máquina.
 1. **Relacionamentos** — a tripulação é o coração do jogo; escolhas mudam confiança, romance e quem sobrevive no fim.
 2. **Assaltos** — planejar é tão divertido quanto executar; quem você leva muda o resultado.
 3. **Nêmesis** — vilões com nome, memória e ranking; cada derrota ou vitória vira história.
@@ -22,6 +23,15 @@
 - **Posição do jogador:** as respostas somam uma postura ("são pessoas" ↔ "são programas") que muda falas, quem confia em você e partes do final. Nenhuma postura é a certa.
 
 **Androide x robô:** o que imita gente é **androide** (Sentinelas, Ferro, nêmesis não humano). **Robô** é só máquina que não imita gente (drones).
+
+### 1.1 O espelho (dilema central)
+
+Referências (só tema e mecânica): *Detroit: Become Human* (androides que se perguntam se têm consciência) e *Cyberpunk 2077* (humanos que viram máquina com próteses). Os dois movimentos se encontram no meio: o androide mais "humano" e o humano mais "máquina" ficam quase indistinguíveis. **A pergunta: o que faz alguém ser pessoa: a carne, a memória ou a escolha?** O jogo não responde; "Deriva" é o jogador à deriva nessa fronteira.
+
+- **Lado androide:** androides atingidos, poupados ou hackeados duvidam de si. Alguns pedem para não ser desligados, outros desertam. O Ferro e a ECO são a voz desse lado. (Já na demo: faíscas ao serem atingidos, fala da ECO ao derrubar o primeiro, conversa do Ferro.)
+- **Lado humano:** cada implante dá poder e custa "orgânico". O corpo tem uma porcentagem orgânica (100% sem implantes). Quanto menos orgânico, mais a tripulação reage: a ECO se vê em você, o Ferro pergunta "se você pode virar máquina, por que eu não posso virar gente?", a Rosa estranha. Nenhuma reação é punição: é espelho.
+- **Sem lado certo:** nenhuma postura (`S.postura`) nem nível de implante é a "boa". As escolhas mudam falas, confiança e partes do final, não um placar moral.
+- **Ainda por vir:** hackear um androide que pede para parar vira escolha moral; a Rosa e o romance reagem ao nível de implantes; árvore de habilidades com custo orgânico; o Diretor da Halvard ("???") como ponto mais extremo do espelho; final que depende de onde o jogador parou.
 
 ---
 
@@ -176,15 +186,16 @@ Cada marco é **jogável** e cabe em poucas sessões de código.
 | # | Marco | Pronto quando… |
 |---|---|---|
 | 1 | **Combate vs. 1 robô** ✅ | feito em primeira pessoa (`fps.html`): anda, olha com o mouse, atira, esquiva, derrota a Sentinela; telas de vitória/derrota |
-| 2 | Ondas e variedade | 3 tipos de inimigo, ondas crescentes, coletáveis |
-| 3 | Mapa e texturas | corredores e salas de estação com texturas de parede, portas e iluminação por distância |
-| 4 | A nave como hub | andar pela Vagalume, portas, ir para missão e voltar |
-| 5 | 1 tripulante + diálogo | conversa com retrato, 3 opções, confiança muda e é salva |
-| 6 | Tripulante em combate | Rosa acompanha e usa habilidade com Q |
-| 7 | Primeiro nêmesis | 1 tenente com nome, fraqueza, memória do último encontro |
-| 8 | Ranking nêmesis | hierarquia com promoções |
-| 9 | Primeiro assalto | preparação → plano → execução → partilha |
+| 2 | Ondas e variedade (parcial) | feito: drone, Sentinela (androide) e nêmesis; faltam ondas crescentes e coletáveis |
+| 3 | Mapa e texturas (parcial) | feito: um mapa com salas e cofre; faltam texturas, portas e iluminação por distância: corredores e salas de estação com texturas de parede, portas e iluminação por distância |
+| 4 | A nave como hub ✅ (menu) | hoje é uma tela de menu com a ECO; andar pela nave ainda não |
+| 5 | 1 tripulante + diálogo ✅ | Rosa (romance, confiança) e Ferro (consciência dos androides, implantes) |
+| 6 | Tripulante em combate ✅ | Kai, Rosa e Ferro jogáveis com troca no Q; habilidade no R |
+| 7 | Primeiro nêmesis ✅ | 1 tenente com nome, fraqueza, memória do último encontro |
+| 8 | Ranking nêmesis (parcial) | só 1 vilão sobe de posto; falta a hierarquia de 10 |
+| 9 | Primeiro assalto ✅ | plano → execução → partilha (sem a preparação) |
 | 10 | Missão de lealdade | primeiro tripulante Leal |
+| 11 | **O espelho** (começou) | implantes com custo orgânico ✅; faltam hack moral, árvore de habilidades, Diretor e finais |
 | … | Missão final | papéis, sobrevivência, finais |
 
 ---
@@ -205,6 +216,8 @@ Cada marco é **jogável** e cabe em poucas sessões de código.
 ## 12. Estado da demo (`demo.html`) e diferenças em relação ao GDD
 
 Androides e humanos usam o mesmo corpo na missão (sprite 16×40); o androide só se revela ao soltar faíscas quando atingido. A interface foi refeita: o jogo ocupa a janela, a nave tem um botão do próximo passo e a missão tem marcador de objetivo e dicas contextuais.
+
+**O espelho (primeiro quick win):** cada um dos 4 implantes custa "orgânico" (Derme −12%, Reflexo −10%, Ótica −14%, Braço −12%); a bancada mostra o corpo e o nível (orgânico, com remendos, híbrido, mais de um terço máquina). A ECO comenta cada nível novo na nave, o Ferro ganha uma segunda conversa depois do primeiro implante e a Rosa fala do seu corpo no bate-papo.
 
 **Troca de personagem (Q):** no assalto você controla Kai, Rosa ou Ferro, cada um com vida, velocidade, tiro e habilidade próprios. A equipe começa dividida (Kai no noroeste, Rosa vigiando o nordeste, Ferro na escotilha de fuga). Quem fica parado segura a posição e só atira em inimigo já alertado; os inimigos alertados vão no membro mais próximo; quem cai fica fora, e se os três caem o assalto falha.
 

@@ -5,29 +5,38 @@ RPG de ação espacial em primeira pessoa, retrô, em HTML + Canvas + JavaScript
 ## Leia primeiro
 - `GDD.md` — design (mundo, tripulação, assaltos, nêmesis, roteiro).
 - `PROXIMOS_PASSOS.md` — pendências ordenadas. `APRENDIZADOS.md` — o que já deu certo ou errado.
-- Demo principal: `demo.html` (um arquivo, ~1.500 linhas, script dentro de uma IIFE). Os outros `.html` são experimentos de perspectiva.
+- Demo principal: `demo.html` (um arquivo, ~1.800 linhas, script dentro de uma IIFE). Os outros `.html` são experimentos de perspectiva.
+
+## Como o jogo é (para não reaprender)
+- **Controles na missão:** `WASD` anda, mouse olha, clique atira, `Espaço` esquiva, **`Q` troca de personagem** (também `Tab` e `1/2/3`; no celular o botão ⇄), **`R` habilidade** de quem você controla, `F` equipamento do time (uso único), segurar `E` hackeia o cofre. O usuário pediu a troca no Q; foi ele quem decidiu.
+- **Equipe:** `PERSONAGENS` (kai, rosa, ferro) com vida, velocidade, cadência, dano e habilidade. Na missão, `M.time` tem os três; `M.jog` é o ativo. Quem não é o ativo segura a posição e só atira em inimigo alertado (`atualizarAliado`). Estado por personagem (vida, recargas, `dashT`, escudo) fica no membro; ao trocar, zerar o que não pode ficar pendurado.
+- **Androide x robô:** Sentinela, Ferro e nêmesis são androides (mesmo corpo de gente, `sprPessoa`); drones são robôs.
+- **Espelho (dilema central):** `IMPLANTES` têm custo `org` (% orgânico); `organico()` e `nivelCorpo()` alimentam a bancada, a ECO (`ECO_CORPO`), a Rosa (`ROSA_CORPO`) e a segunda conversa do Ferro (`NOS_F.espelho`). `S.postura` guarda as respostas sobre androides.
+- **Estado salvo (`S`):** perfil, créditos, implantes, confiança, `postura`, `ferroFalou`, `ferroEspelho`, `espelhoEco`, `dicas`, `nem`, `hier`, `log`, `plano` (abordagem e equipamento; `parceiro` só existe em saves antigos).
 
 ## Método
 - **Quick win a quick win:** é o jeito de desenvolver (passos pequenos que já rodam no navegador). **Não** é mecânica do jogo: não inventar recompensas, notas ou ritmo para "parecer quick win".
 - Fazer uma coisa pequena, verificar, mostrar. Abrir no navegador quando o usuário pedir ("abra").
 
 ## Verificar antes de dizer que funciona
-1. Extrair o script e checar sintaxe: `sed -n '/^<script>$/,/^<\/script>$/p' demo.html | sed '1d;$d' > /tmp/x.js && node --check /tmp/x.js`
-2. Rodar `node tools/testar-demo.js demo.html` (e `TOQUE=1 node tools/testar-demo.js demo.html` para o modo celular). Deve terminar com "TESTE CONCLUÍDO SEM EXCEÇÕES".
-3. Dizer com franqueza que a verificação foi **sem navegador**; nenhum humano jogou a demo inteira ainda.
+1. Extrair o script e checar sintaxe (arquivo temporário no scratchpad da sessão): `sed -n '/^<script>$/,/^<\/script>$/p' demo.html | sed '1d;$d' > <scratchpad>/x.js && node --check <scratchpad>/x.js`
+2. Rodar `node tools/testar-demo.js demo.html` (e `TOQUE=1 node tools/testar-demo.js demo.html` para o modo celular). Deve terminar com "TESTE CONCLUÍDO SEM EXCEÇÕES". Estender o teste quando surgir tela, botão ou estado novo.
+3. **Olhar o jogo: `tools/fotos.sh <scratchpad> <sufixo> [cenas...]`** tira fotos com o Firefox sem janela (cenas `demo.html?cena=…`, que não mexem no save). Abrir os PNG com Read e conferir proporção, legibilidade e sobreposição. Celular: `EXTRA=toque=1 LARGURA=844 ALTURA=390 tools/fotos.sh …`. O Firefox é snap: só enxerga a pasta pessoal (o script já usa `~/snap/firefox/common`). **Teste em Node não pega problema visual**: o usuário já reclamou de inimigos gigantes e interface confusa que a simulação não viu.
+4. Dizer com franqueza o que foi verificado (simulação, fotos) e o que falta (teste humano, celular de verdade).
 - Não executar `lib/three.min.js` em scripts de teste no Node (código baixado). Só `node --check` no código próprio.
 
 ## Regras de conteúdo
 - **Sem cenas sexuais explícitas.** Romance vai até o corte de cena (fade to black) e a manhã seguinte; pode ser intenso e sensual, não explícito. O usuário pode escrever a parte explícita por conta própria, em módulo separado.
-- Usar só **mecânicas e atmosfera** das referências (Detroit: Become Human, Mass Effect 2, GTA V, Dark Souls, Shadow of Mordor, Cowboy Bebop, Duna, Cyberpunk 2077). Nunca nomes, personagens, história, termos ou arte delas.
+- Usar só **mecânicas e atmosfera** das referências (Detroit: Become Human, Mass Effect 2, GTA V, Dark Souls, Shadow of Mordor, Cowboy Bebop, Duna, Cyberpunk 2077). Nunca nomes, personagens, história, termos ou arte delas (ex.: nada de "ciberpsicose"). Chrono Trigger: só referência; Skyrim: em aberto.
 - **Detroit: Become Human é referência principal** (tema: androides têm consciência ou são só IA num corpo?). O jogo não responde a pergunta. Não copiar: luz na têmpora, sangue azul, braçadeira, códigos de modelo, a palavra "divergente".
+- **O espelho é o dilema central** (androides questionam a consciência, humanos viram máquina): o jogo não responde nem premia um lado; as reações da tripulação são espelho, não punição.
 - **Androide x robô:** tudo que é feito para parecer gente é **androide** (Sentinelas, Ferro, nêmesis não humano). **Robô** só para máquinas que não imitam gente (drones). No código, `tipo: "robo"` do nêmesis continua por compatibilidade com saves; o texto visível diz "androide".
 - Nada sexual com menores, em nenhum contexto.
 
 ## Git e publicação
 - Repositório público: https://github.com/santtyan/deriva. **Nunca expor e-mail ou nome pessoal em commits.** Este repositório já tem `user.email` local de noreply do GitHub; conferir com `git log --format='%an <%ae>'` antes de enviar.
-- Commits terminam com o `Co-Authored-By` indicado na sessão. **Push só quando o usuário pedir.**
-- Artefato do claude.ai (cópia da demo): slug `178352e8-07a2-48e3-b17d-46f6b26a3339`. Para atualizar: `get_artifact` (pega a versão) e `publish_files` com `demo.html` como `index.html`. O artefato nasce privado; só o dono compartilha.
+- Commits terminam com o `Co-Authored-By` indicado na sessão. **Push só quando o usuário pedir** (ele pediu nas duas vezes até agora).
+- Artefato do claude.ai (cópia da demo, hoje **público**): slug `178352e8-07a2-48e3-b17d-46f6b26a3339`, link https://claude.ai/artifact/3uQKUCVoia1DrCnnuMQADe. Atualizar: `get_artifact` (versão), `list_files`, depois `publish_files` com `demo.html` como `index.html`, `base_version`, **`shared_live: "public"`** e `artifact_title: "Deriva — demo"`. Ele não acompanha o repositório: atualizar a cada versão que o usuário quiser mostrar, e avisar que está público.
 - Não incluir arquivos pessoais da pasta pai ("Nova pasta" tem PDFs pessoais). O repositório é só esta pasta.
 
 ## Armadilhas já vistas
@@ -35,3 +44,6 @@ RPG de ação espacial em primeira pessoa, retrô, em HTML + Canvas + JavaScript
 - Em CSS, `.tela.on` (2 classes) vence `.painelMissao` (1); `cqw` não vale no próprio container.
 - Pointer lock só a partir de clique e pode ser recusado: sempre `try/catch` e manter setas para virar.
 - `localStorage` pode falhar ou não ser compartilhado entre arquivos `file://`.
+- Estado por personagem que fica pendurado ao trocar (ex.: `dashT`) vira invulnerabilidade ou bug; zerar em quem não é o ativo.
+- Colegas parados só atiram em inimigo alertado, senão estragam a abordagem silenciosa.
+- Cenas `?cena=…` usam `semSalvar` e texto de diálogo instantâneo; não confundir com o fluxo normal.

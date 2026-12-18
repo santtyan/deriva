@@ -1,6 +1,6 @@
 # Deriva
 
-RPG de ação espacial em primeira pessoa, com visual retrô de pixels. Você comanda uma nave endividada, planeja assaltos contra uma corporação, enfrenta vilões-nêmesis que lembram de você e cria laços com a tripulação. Só humanos, robôs e IAs.
+RPG de ação espacial em primeira pessoa, com visual retrô de pixels. Você comanda uma nave endividada, planeja assaltos contra uma corporação, enfrenta vilões-nêmesis que lembram de você e cria laços com a tripulação. Só humanos, androides, robôs e IAs. O dilema central é o **espelho**: androides se perguntam se têm consciência enquanto humanos viram máquina com implantes.
 
 > Projeto em desenvolvimento, feito em passos pequenos e jogáveis ("quick win a quick win").
 
@@ -8,7 +8,7 @@ RPG de ação espacial em primeira pessoa, com visual retrô de pixels. Você co
 
 Abra [`demo.html`](demo.html) no navegador. É um arquivo só (HTML + JavaScript puro), sem instalação nem servidor.
 
-A demo cobre o fluxo completo: **criação de personagem → nave → quadro de assalto → missão em primeira pessoa → nêmesis → implantes → cena de romance**.
+A demo cobre o fluxo completo: **criação de personagem → nave → quadro de assalto → missão em primeira pessoa (com troca entre Kai, Rosa e Ferro) → nêmesis → implantes (cada um custa "orgânico") → conversas com a Rosa e o Ferro**.
 
 | | PC | Celular (deitado) |
 |---|---|---|
@@ -17,7 +17,8 @@ A demo cobre o fluxo completo: **criação de personagem → nave → quadro de 
 | Atirar | clique | botão ● (com mira assistida) |
 | Esquivar | `Espaço` | botão ⤴ |
 | Hackear | segurar `E` | botão E |
-| Parceiro / equipamento | `Q` / `F` | botões Q / F |
+| Trocar de personagem | `Q` (ou `Tab`, `1` `2` `3`) | botão ⇄ |
+| Habilidade / equipamento | `R` / `F` | botões R / F |
 
 O progresso fica salvo no `localStorage` do navegador.
 
@@ -32,6 +33,8 @@ O progresso fica salvo no `localStorage` do navegador.
 | [`terceira.html`](terceira.html) | Experimento: terceira pessoa em 3D ([Three.js](https://threejs.org/), cópia local em `lib/`) |
 | [`romance.html`](romance.html) | Protótipo da cena de romance (já integrada à demo) |
 | [`tools/testar-demo.js`](tools/testar-demo.js) | Teste automático sem navegador |
+| [`tools/fotos.sh`](tools/fotos.sh) | Capturas de tela das cenas com o Firefox sem janela |
+| [`PROXIMOS_PASSOS.md`](PROXIMOS_PASSOS.md) · [`APRENDIZADOS.md`](APRENDIZADOS.md) | O que falta e o que já aprendemos |
 | [`CLAUDE.md`](CLAUDE.md) · [`.claude/skills/`](.claude/skills/deriva-dev/SKILL.md) | Guia e fluxo de trabalho para o Claude Code |
 
 A perspectiva escolhida foi a primeira pessoa; os outros experimentos ficam como referência.
@@ -52,6 +55,15 @@ TOQUE=1 node tools/testar-demo.js demo.html  # modo celular
 ```
 
 Simula todas as telas e dezenas de missões com um DOM falso e aponta erros de execução. Não substitui jogar.
+
+## Fotos das telas
+
+```bash
+tools/fotos.sh <pasta de saída> <sufixo> [cenas...]            # PC
+EXTRA=toque=1 LARGURA=844 ALTURA=390 tools/fotos.sh <pasta> toque missao   # celular
+```
+
+Abre `demo.html?cena=…` (`criacao`, `nave`, `plano`, `intro`, `missao`, `missaoTime`, `missaoCostas`, `missaoNemesis`, `bancada`, `naveEspelho`, `ferroEspelho`) no Firefox sem janela e salva PNGs. As cenas de foto não mexem no seu progresso.
 
 ## Notas
 

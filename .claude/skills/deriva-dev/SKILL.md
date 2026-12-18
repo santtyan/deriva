@@ -1,6 +1,6 @@
 ---
 name: deriva-dev
-description: Fluxo de trabalho no jogo Deriva (demo.html, GDD): editar, verificar sem navegador, atualizar o artefato, commitar com segurança e respeitar os limites de conteúdo. Use ao mexer no jogo, no GDD ou ao publicar a demo.
+description: Fluxo de trabalho no jogo Deriva (demo.html, GDD): editar, verificar com simulação e fotos de tela, atualizar o artefato, commitar com segurança e respeitar os limites de conteúdo e das referências. Use ao mexer no jogo, no GDD ou ao publicar a demo.
 ---
 
 # Deriva — fluxo de desenvolvimento
@@ -8,33 +8,36 @@ description: Fluxo de trabalho no jogo Deriva (demo.html, GDD): editar, verifica
 Leia `CLAUDE.md`, `PROXIMOS_PASSOS.md` e a seção relevante do `GDD.md` antes de mexer.
 
 ## 1. Escolha um quick win
-Um passo pequeno, jogável, que já roda no navegador. Prefira o primeiro item aberto de `PROXIMOS_PASSOS.md`, a não ser que o usuário peça outra coisa. Se uma decisão de design depender do usuário (elementos de Skyrim/Cyberpunk, tamanho do jogo), pergunte em vez de assumir.
+Um passo pequeno, jogável, que já roda no navegador. Prefira o primeiro item aberto de `PROXIMOS_PASSOS.md`, a não ser que o usuário peça outra coisa. A ordem sugerida está no topo de `PROXIMOS_PASSOS.md` ("Esquecemos de algo?"). Se uma decisão de design depender do usuário (Skyrim, tamanho do jogo, ECO jogável), pergunte em vez de assumir; se ele corrigir o plano no meio do trabalho, leia o pedido novo antes de continuar.
 
 ## 2. Edite
-- Mudanças em `demo.html`: edições pontuais. O script é uma IIFE com seções comentadas: utilidades, dados do mundo, estado, retratos, telas, cena da Rosa, missão (raycasting), desenho, loop.
+- Mudanças em `demo.html`: edições pontuais. O script é uma IIFE com seções comentadas: utilidades, dados do mundo (`IMPLANTES`, `PERSONAGENS`), estado, retratos, telas, cena da Rosa, cena do Ferro, missão (raycasting, `M.time`), desenho, HUD, loop e cenas de foto (`cenaDepuracao`).
 - Texto do jogo em português do Brasil. Romance: sensual e intenso até o corte de cena, nunca explícito.
 - Mecânicas novas entram como dados (ex.: `FORCAS`, `FRAQUEZAS`, `IMPLANTES`, `OPCOES_PLANO`) quando possível.
 
-## 3. Verifique (sem navegador)
+## 3. Verifique (simulação e fotos)
 ```bash
-sed -n '/^<script>$/,/^<\/script>$/p' demo.html | sed '1d;$d' > /tmp/demo.js && node --check /tmp/demo.js
+sed -n '/^<script>$/,/^<\/script>$/p' demo.html | sed '1d;$d' > <scratchpad>/demo.js && node --check <scratchpad>/demo.js
 node tools/testar-demo.js demo.html
 TOQUE=1 node tools/testar-demo.js demo.html
+tools/fotos.sh <scratchpad> <sufixo> [cenas...]     # e depois abrir os PNG com Read
+EXTRA=toque=1 LARGURA=844 ALTURA=390 tools/fotos.sh <scratchpad> toque missao   # celular
 ```
-Se mudou algo que o teste não alcança (nova tela, novo botão), estenda `tools/testar-demo.js`. Nunca execute `lib/three.min.js` no Node. Diga ao usuário que a verificação foi sem navegador e que falta playtest humano.
+Se mudou algo que o teste não alcança (nova tela, novo botão, novo estado), estenda `tools/testar-demo.js` e, para o que é visual, adicione uma cena em `cenaDepuracao` e em `tools/fotos.sh`. **Olhe as fotos antes de dizer que ficou bom**: a simulação não vê proporção nem legibilidade. Nunca execute `lib/three.min.js` no Node. Diga ao usuário o que foi verificado e que falta playtest humano.
 
 ## 4. Mostre
-Se o usuário pedir ("abra"): `xdg-open demo.html`. Se quiser o link do artefato: `get_artifact` com o slug de `CLAUDE.md`, depois `publish_files` com `demo.html` como `index.html` e `base_version`. Diga "atualizei o artefato" (nunca "publiquei"); só o dono compartilha.
+Se o usuário pedir ("abra"): `xdg-open demo.html`. Se quiser o link do artefato: `get_artifact` com o slug de `CLAUDE.md`, `list_files`, depois `publish_files` com `demo.html` como `index.html`, `base_version`, `shared_live` e `artifact_title` (o artefato hoje é público). O artefato não acompanha o repositório: atualize quando o usuário pedir o link. Diga "atualizei o artefato".
 
 ## 5. Registre
-- Atualize `PROXIMOS_PASSOS.md` (marque o que fez, anote o que descobriu faltando) e `APRENDIZADOS.md` (resultado, armadilha nova).
+- Atualize `PROXIMOS_PASSOS.md` (marque o que fez, anote o que descobriu faltando), `APRENDIZADOS.md` (resultado, armadilha nova), `README.md` se mudaram controles ou arquivos, e a memória do projeto (`project_game-status`, `project_game-vision`).
 - Se mudou design, atualize o `GDD.md`.
 
 ## 6. Commit
 - Confira o autor: `git log --format='%an <%ae>'` deve mostrar noreply do GitHub. Nunca e-mail ou nome pessoal.
 - Mensagem em português, curta, no estilo do histórico, terminando com o `Co-Authored-By` indicado na sessão.
-- **Não faça push sem pedido do usuário.** O repositório é público.
+- **Não faça push sem pedido do usuário.** O repositório é público. Antes do push: `git status`, autor noreply, nenhum arquivo pessoal, e só os arquivos desta pasta.
 
 ## Limites
-- Sem sexo explícito. Sem nomes, personagens, história ou arte de outras obras. Sem sexualização de menores.
+- Sem sexo explícito. Sem nomes, personagens, história, termos ou arte de outras obras (Detroit é referência principal só de tema e mecânica). Sem sexualização de menores.
+- O espelho (androides x humanos-máquina) não tem lado certo: as reações são espelho, não punição.
 - Não adicionar arquivos pessoais ao repositório.
