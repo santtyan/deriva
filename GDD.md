@@ -188,7 +188,7 @@ Cada marco é **jogável** e cabe em poucas sessões de código.
 | 1 | **Combate vs. 1 robô** ✅ | feito em primeira pessoa (`fps.html`): anda, olha com o mouse, atira, esquiva, derrota a Sentinela; telas de vitória/derrota |
 | 2 | Ondas e variedade (parcial) | feito: drone, Sentinela (androide) e nêmesis; faltam ondas crescentes e coletáveis |
 | 3 | Mapa e texturas (parcial) | feito: um mapa com salas e cofre; faltam texturas, portas e iluminação por distância: corredores e salas de estação com texturas de parede, portas e iluminação por distância |
-| 4 | A nave como hub ✅ (menu) | hoje é uma tela de menu com a ECO; andar pela nave ainda não |
+| 4 | A nave como hub ✅ | você anda pela Vagalume em primeira pessoa (6 salas); Rosa, Ferro e um drone andam por ela; `M` abre o menu antigo; faltam sons, texturas e mais gente |
 | 5 | 1 tripulante + diálogo ✅ | Rosa (romance, confiança) e Ferro (consciência dos androides, implantes) |
 | 6 | Tripulante em combate ✅ | Kai, Rosa e Ferro jogáveis com troca no Q; habilidade no R |
 | 7 | Primeiro nêmesis ✅ | 1 tenente com nome, fraqueza, memória do último encontro |

@@ -23,13 +23,15 @@ TOQUE=1 node tools/testar-demo.js demo.html
 tools/fotos.sh <scratchpad> <sufixo> [cenas...]     # e depois abrir os PNG com Read
 EXTRA=toque=1 LARGURA=844 ALTURA=390 tools/fotos.sh <scratchpad> toque missao   # celular
 ```
-Se mudou algo que o teste não alcança (nova tela, novo botão, novo estado), estenda `tools/testar-demo.js` e, para o que é visual, adicione uma cena em `cenaDepuracao` e em `tools/fotos.sh`. **Olhe as fotos antes de dizer que ficou bom**: a simulação não vê proporção nem legibilidade. Nunca execute `lib/three.min.js` no Node. Diga ao usuário o que foi verificado e que falta playtest humano.
+Se mudou algo que o teste não alcança (nova tela, novo botão, novo estado, novo ponto ou personagem na nave), estenda `tools/testar-demo.js` (ele já prova: pontos da nave alcançáveis, ninguém sai do chão nem entra em móvel, cada ponto abre o que deve, conversa ao vivo abre e encerra) e, para o que é visual, adicione uma cena em `cenaDepuracao` e em `tools/fotos.sh`. Ao refatorar o motor compartilhado (`desenharParedes`, `projetor`), tire foto da missão **antes e depois** e compare. **Olhe as fotos antes de dizer que ficou bom**: a simulação não vê proporção nem legibilidade. Nunca execute `lib/three.min.js` no Node. Diga ao usuário o que foi verificado e que falta playtest humano.
+
+Pedido do usuário no formato "é possível?": responda sim em uma frase, diga como será e faça o menor quick win reaproveitando o que já existe (ex.: a conversa ao vivo reaproveitou `NOS`/`NOS_F`). Mensagem do usuário no meio do trabalho ("abra o jogo", "conseguimos?"): responda curto sobre o andamento e siga.
 
 ## 4. Mostre
 Se o usuário pedir ("abra"): `xdg-open demo.html`. Se quiser o link do artefato: `get_artifact` com o slug de `CLAUDE.md`, `list_files`, depois `publish_files` com `demo.html` como `index.html`, `base_version`, `shared_live` e `artifact_title` (o artefato hoje é público). O artefato não acompanha o repositório: atualize quando o usuário pedir o link. Diga "atualizei o artefato".
 
 ## 5. Registre
-- Atualize `PROXIMOS_PASSOS.md` (marque o que fez, anote o que descobriu faltando), `APRENDIZADOS.md` (resultado, armadilha nova), `README.md` se mudaram controles ou arquivos, e a memória do projeto (`project_game-status`, `project_game-vision`).
+- Atualize `PROXIMOS_PASSOS.md` (marque o que fez, anote o que descobriu faltando), `APRENDIZADOS.md` (resultado, armadilha nova), `README.md` se mudaram controles ou arquivos, e a memória do projeto (`project_game-status`: commit, versão do artefato e o que ainda não foi publicado; `project_game-vision`: decisões novas do usuário).
 - Se mudou design, atualize o `GDD.md`.
 
 ## 6. Commit

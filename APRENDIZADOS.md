@@ -49,6 +49,21 @@ Sessão de 2026-12-18: do "Hello, World" à demo jogável.
 - **Publicado:** artefato do claude.ai atualizado (versão anterior ao espelho) e repositório no GitHub (commit `2fb0e32`, depois o do espelho e da documentação).
 - **Ainda sem teste humano:** equilíbrio entre os personagens, sensação da troca, celular de verdade, texto do espelho.
 
+## Resultados da sessão (2026-12-18, parte 3: nave, gente e conversa ao vivo)
+
+- **Feito:** a Vagalume virou um mapa andável (6 salas, 7 pontos de interação); Rosa e Ferro andam por rotas, drone patrulha, passantes comentam uma frase; conversa "ao vivo" sem trocar de tela (legenda, respostas 1/2/3, câmera vira para quem fala) reaproveitando os nós de diálogo antigos.
+- **Verificado:** `node --check`; teste em Node nos dois modos (pontos alcançáveis, 1.500 quadros andando sem sair do chão, cada ponto abre a tela certa, gente percorre mais de 50 m sem entrar em móvel, Rosa volta ao posto à noite, câmera vira e a conversa encerra); fotos da nave, da conversa (PC e celular) e da missão antes e depois da refatoração (idênticas). **Nenhum humano jogou.**
+- **Publicado:** commits `58a5470` (espelho), `3ae085d` (nave) e `3c97f27` (gente e conversa) no GitHub; artefato público na versão `1797623238-2fac`.
+- **Tamanho:** `demo.html` foi de 1.797 para 2.147 linhas; o teste, de 137 para 216. Hora de quebrar o arquivo.
+
+## Aprendizados do processo (nave e conversa ao vivo)
+
+- **"É possível?" do usuário pede resposta curta e o quick win:** respondi que sim, descrevi o jeito (legenda, câmera vira, respostas numeradas) e já fiz, reaproveitando os nós de diálogo em vez de reescrever as cenas.
+- **Refatorar o motor com prova visual:** tirar paredes e sprites de `renderMissao` para funções compartilhadas só foi seguro porque a foto da missão antes e depois ficou idêntica.
+- **Mensagens do usuário no meio do trabalho** ("Conseguimos colocar a nave agora?", "abra o jogo") pedem resposta de uma linha sobre o andamento e seguir; um plano antigo em modo de plano deve ser sobrescrito quando a tarefa é outra.
+- **A foto achou o que o teste não achou** (botão Menu cobrindo o objetivo; legenda cobrindo o corpo de quem fala). O teste achou o que a foto não acha (alcançabilidade, colisão, asserção errada).
+- **Mexer no que o usuário já aprovou só com ele:** a conversa ao vivo mantém as falas e escolhas exatas da Rosa e do Ferro.
+
 ## Aprendizados de gente andando e conversa ao vivo
 
 - **Conversa ao vivo = a mesma tela de diálogo, só com outra roupa:** `#t-rosa` ganha a classe `vivo` (fundo transparente, caixa embaixo, retrato pequeno) e a `tela` continua `nave`; os nós antigos (`NOS`, `NOS_F`, romance, fade) não mudaram. `irPara("nave")` dentro de uma conversa só a encerra (`fimDialogo`).

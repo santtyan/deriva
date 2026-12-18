@@ -5,10 +5,11 @@ RPG de ação espacial em primeira pessoa, retrô, em HTML + Canvas + JavaScript
 ## Leia primeiro
 - `GDD.md` — design (mundo, tripulação, assaltos, nêmesis, roteiro).
 - `PROXIMOS_PASSOS.md` — pendências ordenadas. `APRENDIZADOS.md` — o que já deu certo ou errado.
-- Demo principal: `demo.html` (um arquivo, ~1.800 linhas, script dentro de uma IIFE). Os outros `.html` são experimentos de perspectiva.
+- Demo principal: `demo.html` (um arquivo, ~2.150 linhas, script dentro de uma IIFE; **quebrar em `src/*.js` é o item 4 de `PROXIMOS_PASSOS.md`**). Os outros `.html` são experimentos de perspectiva.
 
 ## Como o jogo é (para não reaprender)
 - **Controles na missão:** `WASD` anda, mouse olha, clique atira, `Espaço` esquiva, **`Q` troca de personagem** (também `Tab` e `1/2/3`; no celular o botão ⇄), **`R` habilidade** de quem você controla, `F` equipamento do time (uso único), segurar `E` hackeia o cofre. O usuário pediu a troca no Q; foi ele quem decidiu.
+- **Controles na nave:** `WASD` anda, mouse olha, `E` usa o que está na frente (numa pessoa começa a conversa ao vivo: `1/2/3` escolhem, `E` continua), `M` abre o menu antigo. Celular: joystick, arrastar para olhar, botão E.
 - **Equipe:** `PERSONAGENS` (kai, rosa, ferro) com vida, velocidade, cadência, dano e habilidade. Na missão, `M.time` tem os três; `M.jog` é o ativo. Quem não é o ativo segura a posição e só atira em inimigo alertado (`atualizarAliado`). Estado por personagem (vida, recargas, `dashT`, escudo) fica no membro; ao trocar, zerar o que não pode ficar pendurado.
 - **Androide x robô:** Sentinela, Ferro e nêmesis são androides (mesmo corpo de gente, `sprPessoa`); drones são robôs.
 - **A nave se anda** (`NV`, `MAPA_NAVE`, `criarNave`, `atualizarNave`, `renderNave3D`, `hudNave`): `E` usa o ponto à frente (`NV.pontos`), `M` abre o menu (tela `menu`, o antigo `t-nave`). O motor de paredes e sprites é compartilhado com a missão (`desenharParedes`, `projetor`); `mundo()` escolhe o mapa ativo. Novo ponto na nave = entrada em `NV.pontos` + teste em `tools/testar-demo.js`.
@@ -48,4 +49,6 @@ RPG de ação espacial em primeira pessoa, retrô, em HTML + Canvas + JavaScript
 - `localStorage` pode falhar ou não ser compartilhado entre arquivos `file://`.
 - Estado por personagem que fica pendurado ao trocar (ex.: `dashT`) vira invulnerabilidade ou bug; zerar em quem não é o ativo.
 - Colegas parados só atiram em inimigo alertado, senão estragam a abordagem silenciosa.
-- Cenas `?cena=…` usam `semSalvar` e texto de diálogo instantâneo; não confundir com o fluxo normal.
+- Cenas `?cena=…` usam `semSalvar` e texto de diálogo instantâneo; não confundir com o fluxo normal. Cenas da nave: `nave`, `naveGente`, `naveConversa`, `naveConversaFerro`, `naveComando`, `naveOficina`, `naveHangar`, `naveMenu`, `naveEspelho`.
+- Conversa ao vivo: o mouse travado impede clicar nas respostas (`falarCom` solta o pointer lock); Enter e Espaço já ativam o botão em foco, então só `E` e `1/2/3` têm tratamento próprio (senão clica duas vezes).
+- Teste de navegador de verdade não existe: foto é estática e a simulação usa DOM falso. Não baixar driver de navegador (regra de não executar código baixado); pedir ao usuário que jogue.

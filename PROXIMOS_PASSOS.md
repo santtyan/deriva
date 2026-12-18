@@ -26,7 +26,29 @@ Referências escolhidas (só mecânica e tema, nunca nomes ou arte): **Detroit: 
 14. [ ] **Caçadas de recompensa e trabalhos curtos** entre os assaltos (Cowboy Bebop).
 15. [ ] **Som e trilha sonora:** tiros, hack, alarme; jazz e blues com sintetizadores lentos.
 
-## Esquecemos de algo? Revisão do fim da sessão (2026-12-18)
+## Esquecemos de algo? Revisão 2: depois da nave andável e da conversa ao vivo (2026-12-18)
+
+**Ordem sugerida agora** (um quick win por vez; vale no lugar da ordem da revisão 1 abaixo, de onde vêm os itens 6 a 9):
+1. **Playtest humano de tudo** (PC e celular). Perguntas específicas: a nave tem a escala certa? A velocidade de andar está boa? A legenda da conversa cobre demais quem fala? A frase de passagem aparece demais ou de menos?
+2. **Esc e pausa**, na missão e na conversa. Hoje não dá para sair de uma conversa no meio (só "Encerrar" depois da última fala), clicar não completa a fala que está sendo digitada e a missão segue rodando com o mouse solto.
+3. **Partir para o assalto andando:** ponto "Escotilha da doca" na nave (a mesa só planeja), e Rosa e Ferro começam a missão de onde estavam na nave.
+4. **Quebrar `demo.html`** (2.147 linhas) antes de crescer mais: arquivos `src/*.js` com `<script>` comum (funciona em `file://`) e o artefato publicado com vários arquivos (`publish_files` aceita). Fazer num passo só, com a foto antes e depois.
+5. **Mais gente na nave** (decisão do usuário: inventar tripulantes novos? o GDD prevê outros), conversa andando junto (estilo Witcher), falas de passagem que reagem ao que aconteceu (resultado do assalto, romance, nêmesis).
+6. **A nave viva:** luzes mudam à noite (`S.noite` não aparece no mundo), piso e teto com textura, portas visíveis, sons e música.
+7. Kai sem habilidade própria; reviver colega caído; pausa na missão (item 2).
+8. Estamina, aparar e golpe pelas costas, depois pontos seguros e o chefão épico.
+9. Espelho: hackear androide que pede para parar, ou a Rosa reagir aos implantes no romance.
+
+**Buracos que achei olhando a nave e a conversa:**
+- Conversa ao vivo: a caixa com 3 respostas cobre o corpo de quem fala; você fica parado (não anda junto); só 1, 2, 3 (sem 4ª opção); sem voz nem som de digitação.
+- Só a Rosa, o Ferro e o drone andam. A ECO só fala por rádio (não é personagem com respostas). Os personagens não colidem entre si nem com o drone.
+- A nave tem 7 pontos e salas vazias; rótulos pixelados ao longe; sem textura de piso e teto.
+- O menu antigo (`M`) ficou como muleta: decidir se sai de vez quando a nave estiver completa.
+- **Sem teste de navegador de verdade:** foto é estática e a simulação usa DOM falso. Pointer lock, foco de botão, clique nas respostas e toque real só o humano confirma. (Baixar um driver de navegador para automatizar vai contra a regra de não executar código baixado.)
+- O artefato público está na versão `1797623238-2fac` (commit `3c97f27`); qualquer mudança nova o deixa velho.
+- Rosa e Ferro estão em lugares que a missão ignora; o assalto sempre começa com Kai no noroeste.
+
+## Esquecemos de algo? Revisão 1: depois do espelho (2026-12-18)
 
 **Ordem sugerida para a próxima sessão** (um quick win por vez):
 1. **Playtest humano da versão atual** (PC e celular). Nada abaixo vale mais do que isso: o equilíbrio entre Kai, Rosa e Ferro, a legibilidade dos androides e o texto do espelho só se confirmam jogando.
