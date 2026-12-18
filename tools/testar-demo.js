@@ -115,10 +115,41 @@ console.log("telas, romance, cena do Ferro e espelho OK");
     }
     if (!achou) throw new Error("sem lugar para ficar diante de " + o.id);
     T.teclas["e"] = false; passo(); T.teclas["e"] = true; passo(); passo();
-    if (NV.alvo === null && T.tela === "nave" && o.id !== "eco") throw new Error("não mirou em " + o.id);
+    if (NV.alvo === null && T.tela === "nave" && !NV.dialogo && o.id !== "eco") throw new Error("não mirou em " + o.id);
+    if (o.pessoa) {                                                     // conversa ao vivo: continua na nave, sem trocar de tela
+      if (T.tela !== "nave" || !NV.dialogo || NV.dialogo.com !== o.id) throw new Error("conversa ao vivo não abriu com " + o.id);
+      for (let i = 0; i < 90; i++) passo();                              // a câmera vira para quem fala
+      if (Math.abs(Math.atan2(Math.sin(Math.atan2(o.y - NV.jog.y, o.x - NV.jog.x) - NV.jog.ang), Math.cos(Math.atan2(o.y - NV.jog.y, o.x - NV.jog.x) - NV.jog.ang))) > 0.2) throw new Error("câmera não virou para " + o.id);
+      T.teclas["e"] = false; T.irPara("nave"); passo();
+      if (NV.dialogo) throw new Error("conversa ao vivo não encerrou");
+      continue;
+    }
     const quer = esperado[o.id] || "nave";
     if (T.tela !== quer) throw new Error(o.id + " abriu " + T.tela + " e não " + quer);
-    T.teclas["e"] = false; T.irPara(T.tela === "nave" ? "nave" : "nave"); passo();
+    T.teclas["e"] = false; T.irPara("nave"); passo();
+  }
+  // 3b) gente andando: ninguém sai do chão nem entra em móvel, e todos de fato andam
+  {
+    T.S.noite = false; T.S.assaltos = 1; T.S.ferroFalou = true; T.irPara("nave"); passo();
+    Object.assign(NV.jog, { x: 2.5, y: 6.0, ang: 0 });
+    const ini = NV.pontos.filter((o) => o.pessoa).map((o) => [o.x, o.y]), andou = [0, 0], moveis = NV.pontos.filter((o) => !o.pessoa);
+    let ant = ini.map((q) => q.slice());
+    for (let i = 0; i < 6000; i++) {
+      passo();
+      NV.pontos.filter((o) => o.pessoa).forEach((o, k) => {
+        if (!chao(o.x, o.y)) throw new Error(o.id + " saiu do chão em " + o.x.toFixed(2) + "," + o.y.toFixed(2));
+        for (const m of moveis) if (Math.hypot(m.x - o.x, m.y - o.y) < m.r + 0.1) throw new Error(o.id + " entrou em " + m.id);
+        andou[k] += Math.hypot(o.x - ant[k][0], o.y - ant[k][1]); ant[k] = [o.x, o.y];
+      });
+      if (!chao(NV.robo.x, NV.robo.y)) throw new Error("drone saiu do chão");
+    }
+    if (andou[0] < 8 || andou[1] < 8) throw new Error("a tripulação quase não andou: " + andou.map((v) => v.toFixed(1)).join(" / "));
+    // quem tem algo a dizer volta para a casa e espera
+    T.S.noite = true; for (let i = 0; i < 3600; i++) passo();
+    const rosa = NV.pontos.find((o) => o.id === "rosa");
+    if (Math.hypot(rosa.x - rosa.casa[0], rosa.y - rosa.casa[1]) > 0.5) throw new Error("Rosa não voltou para a casa à noite: " + rosa.x.toFixed(1) + "," + rosa.y.toFixed(1));
+    T.S.noite = false;
+    console.log("gente andando OK (percorreram " + andou.map((v) => v.toFixed(0) + " m").join(" e ") + ")");
   }
   // 4) próximo passo e menu
   T.S.noite = true; if (T.proximoPasso().id !== "rosa") throw new Error("próximo passo deveria ser a Rosa"); T.S.noite = false;

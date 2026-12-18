@@ -49,6 +49,14 @@ Sessão de 2026-12-18: do "Hello, World" à demo jogável.
 - **Publicado:** artefato do claude.ai atualizado (versão anterior ao espelho) e repositório no GitHub (commit `2fb0e32`, depois o do espelho e da documentação).
 - **Ainda sem teste humano:** equilíbrio entre os personagens, sensação da troca, celular de verdade, texto do espelho.
 
+## Aprendizados de gente andando e conversa ao vivo
+
+- **Conversa ao vivo = a mesma tela de diálogo, só com outra roupa:** `#t-rosa` ganha a classe `vivo` (fundo transparente, caixa embaixo, retrato pequeno) e a `tela` continua `nave`; os nós antigos (`NOS`, `NOS_F`, romance, fade) não mudaram. `irPara("nave")` dentro de uma conversa só a encerra (`fimDialogo`).
+- **Mouse travado impede clicar nas respostas:** `falarCom` solta o pointer lock e o clique no canvas não o prende de novo durante a conversa.
+- **Enter/Espaço:** botão em foco já ativa sozinho; tratar também no `keydown` clicaria duas vezes (e Espaço no `keyup` ativaria o botão novo). Só o `E` e `1/2/3` têm tratamento próprio.
+- **Caminhos:** busca em largura sobre células livres que desvia dos móveis (raio + 0,55); quem tem algo a dizer refaz a rota para a "casa".
+- **Teste que mente:** a asserção "mirou no alvo" falhava porque na conversa `NV.alvo` é zerado de propósito; o teste estava errado, não o jogo.
+
 ## Aprendizados de andar pela nave
 
 - **Reaproveitar o motor em vez de copiar:** o laço das paredes e o desenho dos sprites saíram de `renderMissao` para `desenharParedes(p)` e `projetor(p)`; a missão e a nave usam os dois. A missão ficou idêntica (comparei foto antes e depois).
