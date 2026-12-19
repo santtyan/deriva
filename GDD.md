@@ -474,30 +474,40 @@ Cada filosofia ou movimento vive num **personagem**: a **missão de lealdade (ou
 | **Doutor Cassiano** (2ª fusão) | Fanon tardio, Husserl tardio | **Irmã Dalva** (dois médicos; a verificação por empatia, o hack e a revolta das colônias passam para ela) |
 | **Silêncio** (2ª fusão) | Eckhart, Schopenhauer tardio | **Bento** (a música, a renúncia e a compaixão). A IA Livre na tripulação some: a facção fala pela Prima ou por um contato da Iara. O avesso da Silêncio (desligar tudo) saiu; fica o do Bento |
 
-**Fé, dúvida e descrença** [decisão do usuário em 2026-12-19]
+**Fé, dúvida e descrença** [decisão do usuário em 2026-12-19; a fé de cada um segue as filosofias que o guiam]
 
-Cada um tem uma posição, e cada tradição faz uma pergunta diferente sobre **quem migrou ainda ser alguém**. As perguntas são um resumo: dentro de cada religião há respostas diversas.
+**Nada de nomes de religião dentro do jogo:** cada um **vive** a sua no que faz e no que se recusa a fazer. Os nomes ficam só aqui.
 
-| Posição | Quem | O que põe em dúvida na migração | Como aparece |
+| Quem | Lentes | Fé próxima | Como vive |
 |---|---|---|---|
-| Catolicismo (lê outras tradições) | Irmã Dalva | A pessoa é corpo e alma juntos: uma cópia é ela? | Chá e santuário |
-| Catolicismo popular | Rosa | E as promessas, quem cumpre? | Promessa: não corta o cabelo até a irmã sair |
-| Islã | Tomás | O espírito é assunto de Deus: dá para copiar? | A oração marca o ritmo do trabalho; conserta |
-| Hinduísmo | Clara | O eu mais fundo não é a mente copiada | Age sem se prender ao fruto (*Bhagavad Gita* 2.47) |
-| Budismo | Bento | Se não há um eu fixo, o que exatamente migra? | A horta em silêncio |
-| Umbanda | Hino | Quem vai continua podendo ser chamado? | O boa-noite no rádio, com um pedido de proteção |
-| Candomblé | Embaixadora Iolanda | O que acontece com o laço com os ancestrais sem corpo? | A definir com pesquisa |
-| Judaísmo | A vizinha idosa do prólogo | Quem vai lembrar e dizer os nomes? | A vela no apagão (seção 2.2) |
-| Espiritismo | A irmã da Rosa | Para onde vai o espírito quando a mente migra? | A definir com pesquisa |
-| Evangélico | Guaraci, pai do Caio | Isso é salvação ou só se parece com ela? | A definir com pesquisa |
-| Ateísmo | Iara | Acabou é acabou, copiado ou não | "O acaso basta" |
-| Agnosticismo | Aço (Ferro) e ECO | E se ninguém puder saber? | Ele quer saber se **pode** rezar; ela não sabe se quem votou na Cisão era ela |
+| Irmã Dalva | Aquino, Ibn Arabi, Shankara | Islã sufi (Ibn Arabi) | Para nas horas certas para rezar, jejua, cura quem chegar, não conta o que ouviu |
+| Rosa | Srinivasan, Abhinavagupta, Hölderlin | Hinduísmo xivaíta (Abhinavagupta) | Faz um voto pela irmã, não quebra promessa, reconhece no outro alguém como ela |
+| Clara | Estoicos, Kant, Edith Stein | Católica (Stein se converteu e estudou Aquino) | Começa sem crer e se converte no arco |
+| Bento | Taoísmo, Nagarjuna, Eckhart, Schopenhauer | Budista | Não mata, senta em silêncio, devolve insetos ao jardim |
+| Aço (Ferro) | Platão, Plotino, Proclo, Damáscio | A religião dos filósofos | Saúda o Sol três vezes ao dia, como se conta que Proclo fazia, um Sol que a sombra não deixa ver |
+| Iara | Deleuze, Espinosa, Nietzsche | Ateia, à maneira de Espinosa | Para ela, Deus é só o que acontece; nunca diz que "era para ser" |
+| Tomás | Marx, Fanon, Husserl | Ateu | A fé dele está nas mãos e nos companheiros |
+| ECO | Whitehead, Stirner | Agnóstica | Pergunta, e não finge ter certeza |
+| Hino | Heidegger, Schürmann | Sem igreja, à espera | Dá boa-noite a quem talvez não ouça |
+| Embaixadora Iolanda | Kant | Protestante | Nunca mente e cumpre o que prometeu |
 
-- **O Caio** nunca é obrigado a dizer: revela-se pelas escolhas.
-- **Quem crê também duvida**, e quem não crê também tem algo sagrado; a posição pode mudar no arco, sem que o jogo trate isso como vitória.
-- **Nenhum final premia** uma posição, e **vilões não têm religião declarada**.
-- A posição não vem do nome nem da origem da pessoa. Entra em **Laços** e **Conversa**, sem medidor novo.
-- **Pesquisar cada tradição antes de escrever cena.** Espiritualidades indígenas só entram ligadas a um povo específico, com pesquisa.
+**Quem não tem filósofo** leva as outras tradições: a vizinha idosa do prólogo (judaísmo: acende a vela, diz os nomes dos mortos, não deixa ninguém sozinho no escuro), a irmã da Rosa (espiritismo: fala dos mortos no presente), Guaraci, o pai do Caio (evangélico: canta hinos, agradece antes de comer), e duas pessoas das estações, ainda sem nome (umbanda e candomblé, a definir com pesquisa).
+
+- **Onde isso vira jogo:** o Bento não mata, então num assalto só desarma e protege; a Dalva para para rezar, e o plano precisa contar com a hora dela; a Dalva sabe algo que você precisa e não conta.
+- **Uma prática muda escolhas e cria conflito, mas nunca vira penalidade de atributo**, para o jogo não tratar a fé como defeito.
+- **O Caio** nunca é obrigado a dizer no que crê. Quem crê também duvida, e quem não crê também tem algo sagrado.
+- **Nenhum final premia** uma posição, e **vilões não têm religião declarada**. Entra em **Laços** e **Conversa**, sem medidor novo.
+- **Pesquisar cada tradição antes de escrever cena.** Espiritualidades indígenas só entram ligadas a um povo específico.
+
+**O Caio: a contradição** [decisão do usuário em 2026-12-19]
+
+O homem que cuida da própria gente fazendo coisas que não consegue contar a ela. De uma série sobre crime e família fica só esta estrutura: **nada de nomes, falas, cenas ou o corte final dela.**
+
+- **O contador de ar volta:** a interface do apagão reaparece sem perigo nenhum, no meio de uma conversa ou de uma partilha. É uma crise de pânico, sem cena nem explicação; o que a dispara mostra o que o Caio não admite. Na clareira, é a última coisa a sumir. Tratar a sério, **sem penalidade de atributo**: melhora quando ele fala, sem "cura".
+- **As conversas com a Dalva:** ele pode dizer a verdade, mentir ou calar, e ela não conta a ninguém (liga com o diário de bordo: a verdade ou a versão útil).
+- **As duas famílias:** a tripulação é família e também empregada; na partilha, não dá para ser as duas.
+- **A mãe:** está viva e liga. O amor dela é a única dívida que ele não consegue pagar.
+- **"Faço isso por vocês":** a frase que leva ao Trono.
 
 **Banco de nomes de origem indígena** [aprovado pelo usuário em 2026-12-19]
 
