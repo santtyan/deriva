@@ -468,7 +468,7 @@ O usuário decidiu que **todas as mecânicas propostas até aqui entram no jogo*
 - ○ **Hierarquia com promoções e disputas** (seção 8); **cada posto herda poderes** do de cima (Proclo, Velasco); **o nêmesis aprende com o que você faz** (Hegel, Velasco): a tática que venceu ele uma vez não vence de novo.
 
 **11. Finais**
-- ○ Por **combinação** de: medidor da Vigília, % orgânico, `S.postura`, confiança e lealdade, e quanto você soltou. Rascunho: **Ascensão**, **Trono**, **Apagão**, **Herança**, **Convivência** (seção 1.2).
+- ○ **O que abre cada final está na escada de exigências (6.4)**, que substitui a combinação para isso; medidor da Vigília, % orgânico, `S.postura`, confiança e lealdade, e quanto você soltou seguem mudando o que o epílogo mostra. Finais: **Ascensão**, **Trono**, **Apagão**, **Herança**, **Convivência** (seção 1.2).
 - ○ **Epílogo em escalas** (vida real, seção 1.2): o final mostra as consequências em 10 anos, mil anos e um bilhão de anos, uma "visão do alto" no tempo.
 - ○ **Bom e ruim em todos os finais, em escada** (decisão do usuário): Ascensão (pior), Trono (2026-12-19), Apagão, Herança, Convivência (melhor, mas com perda); detalhes e epílogos na seção 6.4.
 - ○ **Missão final "O Último Corredor"** com papéis (Plotino, Clara), perdas possíveis e a chance de salvar todos.
@@ -636,6 +636,26 @@ Alguns mecanismos nasceram de um personagem, mas valem para **todo mundo**. O us
 
 A ordem entre Apagão e Herança pode ser trocada; o Apagão ficou abaixo porque tem sofrimento e colapso, e a Herança termina com cuidado.
 
+**A escada de exigências: quanto melhor o final, mais difícil** [decisão do usuário em 2026-12-19]
+
+| Final | O que exige | Dificuldade |
+|---|---|---|
+| Ascensão | Nada: é o que acontece se você não parar o enxame | nenhuma |
+| Trono | Vencer o Crasso e pegar o enxame | baixa |
+| Apagão | Vencer o Crasso e segurar o enxame sem ficar com ele | média |
+| Herança | Vencer o Crasso e ter o Ferro leal, para os androides continuarem | alta |
+| **Convivência** | Tudo o que está abaixo, junto | a maior |
+
+**Para a Convivência, todas:**
+1. Vencer o Crasso.
+2. Praticar os cinco cuidados ao longo do jogo: dar nomes, poupar quem pede, cuidar da nave como casa e saber esperar (pelo menos três vezes cada) e deixar um núcleo no cofre (ao menos uma vez).
+3. Cumprir a missão de lealdade dos cinco do ato 1 (Rosa, Ferro, Tomás, Vela e Irmã Dalva).
+4. **Os cinco sobreviverem** à missão final.
+5. No último momento, soltar o enxame e esperar, sem saber se vai dar certo.
+
+- **A dificuldade vem de constância**, não de pontaria nem de sorte: o último ato não conserta o que não foi feito antes. A tripulação dá sinais pelo caminho sem explicar a regra, para não virar segredo escondido.
+- **O que não entra:** o % orgânico e a opinião sobre os androides não trancam nenhum final (exigir um lado quebraria o espelho); eles mudam o epílogo.
+
 **O Trono** [decisão do usuário em 2026-12-19]: é o **Caio virando o novo Crasso** (a proposta de Attack on Titan que tinha ficado de fora na seção 2.1 entra aqui, como final). Fica **acima da Ascensão** porque a humanidade orgânica continua, e **abaixo do Apagão** porque alguém continua dono de tudo, e esse alguém é você.
 - **Como se chega:** você vence o Crasso, mas fica com o enxame, a Vigília e o **modelo que prevê as pessoas** (o mesmo "???" que hoje adivinha a sua abordagem na demo) e decide usá-los para impedir a Ascensão. Caminho provável na combinação da seção 6.2: muitas inversões suas (ficar com tudo, desligar quem pede) com o Crasso derrotado.
 - **Do fim de Duna, só a estrutura:** a vitória que vira tragédia (ganhar é o começo do problema); ver as consequências e não conseguir desviar; o herói como perigo (Frank Herbert dizia que o livro era um aviso contra líderes carismáticos); o domínio longo usado para espalhar a humanidade, para que ninguém a controle de novo. **Não copiar:** especiaria, vermes, deserto, profecia mística, nomes de casas e povos, o "Caminho" e a guerra santa em nome do herói. **No Deriva a previsão é cálculo, não visão.**
@@ -643,7 +663,7 @@ A ordem entre Apagão e Herança pode ser trocada; o Apagão ficou abaixo porque
 
 **Duas camadas de gradação**
 - **O final define o mundo** (a escada acima), pela combinação da seção 6.2, "Finais".
-- **As suas escolhas movem o bom e o ruim dentro dele:** quem da tripulação sobreviveu à missão final, o romance, o que foi para o arquivo da ECO, o destino da Prima. Uma Ascensão com a tripulação bem cuidada dói menos; uma Convivência com perdas na missão final dói mais. Os 10 anos do epílogo podem ser calorosos em qualquer final se você cuidou da sua gente.
+- **As suas escolhas movem o bom e o ruim dentro dele:** quem da tripulação sobreviveu à missão final (na Convivência, só os que entraram depois podem faltar), o romance, o que foi para o arquivo da ECO, o destino da Prima. Uma Ascensão com a tripulação bem cuidada dói menos; uma Convivência com perdas na missão final dói mais. Os 10 anos do epílogo podem ser calorosos em qualquer final se você cuidou da sua gente.
 
 **Epílogo em escalas** (seção 1.2)
 - **Mesmo enquadramento nos três tempos:** a vista da órbita de Cápua-4, onde o jogo começa; muda só o que aparece nela.
@@ -659,7 +679,7 @@ A frase "só um deus ainda pode nos salvar" (Heidegger, entrevista à *Der Spieg
 
 - **A cena:** no fim do Último Corredor não resta nada a fazer e nenhum plano fecha, nem o da Clara. A única saída de força oferecida é **pegar o enxame** (leva ao **Trono**). Se o jogador **solta e espera**, os coletores se abrem e Cápua-4 vê o Sol inteiro pela primeira vez em gerações: uma **clareira** no lugar exato onde caiu a sombra da infância.
 - **Nunca há deus em cena** (nem rosto nem voz), e ele **não é a Prima** nem o enxame: um deus feito de máquina seria a própria técnica de que se quer escapar. Perguntada, a Prima responde: "Não fui eu."
-- **O que prepara a abertura** (não é sorte nem milagre de última hora): dar nomes, poupar quem pede, cuidar da nave como casa (habitar), saber esperar e saber deixar um núcleo no cofre. **Sem preparação o momento não vem**, a Convivência não se abre e o final cai nos outros caminhos. Se a regra da memória da Prima (candidata) for aprovada, ela entra como **parte** da preparação, não como a chave sozinha.
+- **O que prepara a abertura** (não é sorte nem milagre de última hora): dar nomes, poupar quem pede, cuidar da nave como casa (habitar), saber esperar e saber deixar um núcleo no cofre (quanto de cada: escada de exigências, acima). **Sem preparação o momento não vem**, a Convivência não se abre e o final cai nos outros caminhos. Se a regra da memória da Prima (candidata) for aprovada, ela entra como **parte** da preparação, não como a chave sozinha.
 - **Ninguém desempata:** Dalva diz que foi Deus; Vela, que foi acaso e o acaso basta; Bento não diz nada e volta para a horta; o Hino dá a notícia sem explicar. Como na pergunta sobre o androide, o jogo não responde.
 - **A perda continua:** a clareira **não traz de volta quem migrou**. E a escolha de libertar ou manter a Prima presa (tabela acima) segue com o jogador.
 - **O círculo:** o jogo começa com uma sombra, em que o jogador **ganha** o controle, e termina com uma clareira, em que ele o **solta**.
