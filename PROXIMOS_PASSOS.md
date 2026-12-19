@@ -46,7 +46,10 @@ Referências escolhidas (só mecânica e tema, nunca nomes ou arte): **Detroit: 
 
 ## As três eras (GDD 2.3, aprovado em 2026-12-19): o que falta
 - **Decidir:** um jogo ou uma série; o que se joga no trecho da adolescência (já aprovado, curto); onde ficam o epílogo de 10 anos e os créditos; a era 3 na Ascensão e na Herança.
-- **Candidatos, ainda sem o "sim":** um desejo da herdeira que não tem a ver com o Caio; nenhum gesto trancado (o passado muda o preço); uma cena e um conflito por final; o homem do romance dela como filho do parceiro do primeiro roubo; o que cada mãe passa ao filho.
+- **Candidatos, ainda sem o "sim":** nenhum gesto trancado (o passado muda o preço); uma cena e um conflito por final; o homem do romance dela como filho do parceiro do primeiro roubo (que agora é o Crasso: seria o filho dele); o que cada mãe passa ao filho.
+- **ECO no menu (aprovada):** quick win na demo, o menu com uma fala da ECO que muda conforme o que foi feito (o estado salvo já guarda escolhas em `S`).
+- **Voz da herdeira (aprovada):** testar na demo, antes de ela existir na tela. **Rever** os textos de mil e um bilhão de anos (6.4) com o gesto dela.
+- **Aliança com o Crasso (candidatos, sem o "sim"):** caminho dentro da Ascensão; oferta "você não deve mais nada" e o contador de ar; ato curto de três missões jogando o Crasso.
 - **Teste barato (proposta):** uma escolha na infância e um eco dela na nave, antes de construir qualquer era.
 
 ## Esquecemos de algo? Revisão 6: nomes, Prima, Trono, prólogo e 2ª fusão (2026-12-19)

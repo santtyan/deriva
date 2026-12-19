@@ -236,6 +236,19 @@ A **espinha em atos ainda não está escrita** (falta: o que dá a partida ao pr
 
 **A adolescência é um trecho jogável curto** [decisão do usuário em 2026-12-19], entre o prólogo e o adulto: é o intervalo em que a dívida molda quem o Caio vira.
 
+**O Crasso na adolescência** [decisão do usuário em 2026-12-19; de *Berserk* só a estrutura: a amizade que um sonho maior que as pessoas rompe]: o Crasso é o **parceiro do primeiro roubo**, aos 16, e **o jogador também o controla** nesse trecho. Os dois querem nunca mais dever nada a ninguém; o roubo dá errado, e o Caio volta ou foge. No jogo principal, o Diretor é aquele menino.
+- **O jogador precisa gostar dele primeiro:** o trecho da adolescência vira um coração do jogo (piadas, plano, cumplicidade).
+- **A escolha dos 16 não cria o Crasso** (proposta): se o Caio fugiu, "você me ensinou"; se voltou, "você me mostrou que eu nunca mais podia precisar de ninguém".
+- **A conferir:** aos 29 é cedo para ser Diretor, e as idades precisam fechar com o que a Vigília fez antes (proposta: ele herda o cargo de quem o recolheu depois do roubo).
+- **Não copiar:** sacrifício ritual, marcas, personagens, cenas ou a violência da obra.
+
+**O espelho Caio e Crasso** [decisão do usuário em 2026-12-19]: **o que é exceção no Caio virou regra no Crasso.** São duas pessoas com o mesmo juramento, não uma cópia nem viagem no tempo.
+- **Avesso:** o Caio cai nele por gatilho e pode voltar; o Crasso entrou e decidiu ficar.
+- **Corpo:** o Crasso tem cada implante que o jogador pode comprar; os poderes dele são os do Caio levados até o fim.
+- **O avesso do Crasso é o menino:** o medo humano que ele nega e que, diante da morte, o faz se salvar (6.1).
+- **Convivência:** exige recusar um implante, a escolha que o Crasso nunca fez.
+- **Cuidado:** o implante não é o que o torna mau (isso quebraria o espelho). O que o faz é o que ele escolheu; a máquina só dá alcance, e o Aço, máquina por inteiro, é a prova.
+
 **O salto no tempo:** o jogador não vê a consequência crescer. Volta anos depois e a encontra pronta (o amigo abandonado agora chefia uma quadrilha, por exemplo).
 
 **A herdeira é sempre uma mulher** [decisão do usuário em 2026-12-19], e **o jogador escolhe o nome dela quando ela o risca na parede**, repetindo o gesto do prólogo (nomes românicos ou brasileiros).
@@ -293,6 +306,7 @@ A fé da Clara aparece nos gestos, sem ser nomeada, e não é o único motivo.
 3. Ela o encontra **feliz**, nem destruído nem arrependido.
 4. O Caio volta a ser jogável e decide se vai com ela ou fica com a família; no fim, aceita ou resiste, como nos outros.
 - **Os filhos**, no número de cada mãe (ver acima): na chegada, os mais velhos desconfiam da herdeira, e os mais novos puxam ao Caio (riscam paredes) e gostam dela sem saber quem é.
+- **Na Ascensão** [decisão do usuário em 2026-12-19]: fugir deixa o Caio fora do alcance **por um tempo**. Os filhos nascem, mas o enxame está chegando (ele leva gerações para se completar, 6.4), e a era 3 vira a herdeira avisando ou buscando essa família.
 - **Ideia de cena:** a chegada a uma mesa posta, com barulho de criança e nomes riscados na parede; o dela não está lá.
 - **Amarra:** o encontro do Caio com a criança precisa vir **antes** de qualquer convite de fuga.
 
@@ -302,8 +316,23 @@ A fé da Clara aparece nos gestos, sem ser nomeada, e não é o único motivo.
 
 (Propostas: ele comanda a escola clandestina e, como lembra o Caio inteiro, escolhe o que contar e o que não contar à herdeira.)
 
+**Mais peso para a herdeira** [decisão do usuário em 2026-12-19]
+1. **A voz dela abre o jogo**, antes do apagão, sem dizer quem é, e volta poucas vezes em momentos de escolha. A criança só aparece no meio da era 2: o jogo inteiro é **ela tentando entender o Caio**. (Proposta de fala: "Ele tinha nove anos quando ficou sem ar. Eu também.")
+2. **Ela tem um desejo próprio**, que o jogador escolhe e que pode ir contra o que o Caio fez.
+3. **O gesto dela muda os mil anos.** O final do Caio (6.4) vale no médio prazo, a vida da geração dele; o dela decide o futuro. Isso **substitui**, só no longo prazo, a regra de que ela não troca o final.
+
+| Ela | Nos mil anos |
+|---|---|
+| **Pega** | O mundo dele segue, com alguém no comando |
+| **Trava** | Aquilo acaba, e as pessoas recomeçam |
+| **Solta** | Vira de muitos, e ninguém sabe aonde vai |
+
+Os textos de mil e um bilhão de anos da 6.4 foram escritos antes disto e **precisam ser revistos** com o gesto dela.
+
+**A ECO no menu** [decisão do usuário em 2026-12-19; de *Detroit: Become Human* só a estrutura da anfitriã de menu]: a ECO recebe o jogador no menu, **comenta o que ele fez** e atravessa as três eras sem ser jogável. No fim, **ela faz um pedido**, e o jogador decide se atende. (Proposta: o pedido é parar de ser a nave.) Sem copiar a personagem, as falas nem o visual da obra.
+
 **O final da era 3** [decisão do usuário em 2026-12-19]
-1. **O final do Caio (6.4) fica valendo:** a herdeira não o troca.
+1. **O final do Caio (6.4) fica valendo** no médio prazo: a herdeira não o troca (no longo prazo, o gesto dela pesa; ver acima).
 2. Ela encontra os mesmos **três gestos** (pegar, travar, soltar) com o que herdou dele.
 3. O Caio **aceita ou resiste** (onde ele não existe mais, ela faz o gesto sozinha).
 4. A última imagem é o **nome na parede**, e vem a pergunta **"Faria tudo de novo?"**.
@@ -311,9 +340,9 @@ A fé da Clara aparece nos gestos, sem ser nomeada, e não é o único motivo.
 
 **A decidir** (propostas, ainda sem o "sim")
 - **Um jogo ou uma série.** Proposta: a era 2 é o jogo, a era 1 é um prólogo maior e a era 3 um capítulo final curto, que pode crescer depois.
-- **O que se joga na adolescência** (ideia: aos 16 anos, o primeiro roubo, para pagar a dívida do ar, com uma escolha que volta na era 2).
+- **O que se joga na adolescência** (decidido: o primeiro roubo, com o Crasso de parceiro; falta escrever o que acontece e a escolha que volta na era 2).
 - **Os créditos e o epílogo de 10 anos** (6.4): proposta de os 10 anos virem antes da era 3 e os créditos no fim de tudo.
-- **A era 3 em cada final:** na Ascensão (nada nasce dentro do enxame) e na Herança (a última geração orgânica), e se a herdeira é a criança que risca o nome na Convivência.
+- **A era 3 em cada final:** o conflito e a cena de cada um, em especial na Herança (a última geração orgânica), e se a herdeira é a criança que risca o nome na Convivência.
 
 ---
 
@@ -1132,7 +1161,7 @@ Quem cuidou das pessoas, mas esqueceu algum cuidado, deixou a Prima presa ou per
 
 | Final | Filhos |
 |---|---|
-| Ascensão | Não há: ninguém nasce dentro do enxame |
+| Ascensão | Ninguém nasce dentro do enxame. Se o Caio fugiu, nascem fora dele, com o enxame chegando (2.3) |
 | Trono | Uma criança que cresce sabendo que o pai é chamado de tirano |
 | Apagão | Nasce no frio, e é a primeira da família a crescer vendo estrelas |
 | Herança | Uma filha que pode ser **o último humano**: muitos anos depois, adormece ouvindo o **Peri** contar uma história |
