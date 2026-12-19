@@ -258,7 +258,7 @@
       <div class="topo">
         <div>
           <h2>A Vagalume</h2>
-          <p class="sub">Em órbita de Kessa-4 · <span class="valor" id="nCred"></span> créditos</p>
+          <p class="sub">Em órbita de Cápua-4 · <span class="valor" id="nCred"></span> créditos</p>
         </div>
         <canvas id="nRet" class="retrato" width="24" height="32"></canvas>
       </div>
@@ -389,7 +389,7 @@
   const ECO_CORPO = [null,
     (n) => "Notei o implante, " + n + ". Você trocou um pedaço seu por desempenho. Eu, sem corpo nenhum, só observo e anoto.",
     (n) => "Dois implantes, " + n + ". Dá para ouvir os servos quando você se vira. Você vira máquina por escolha, e o Ferro luta para ser alguém.",
-    (n) => "Mais de um terço de você já é peça, " + n + ". Se a Halvard escaneasse a nave, a ECO, o Ferro e você ficariam parecidos demais para a ficha."];
+    (n) => "Mais de um terço de você já é peça, " + n + ". Se a Vigília escaneasse a nave, a ECO, o Ferro e você ficariam parecidos demais para a ficha."];
   const ROSA_CORPO = ["",
     "Gostei do implante novo. Só... me avisa antes de trocar mais pedaços, tá?",
     "Duas vezes eu vi você parado, olhando para o nada, como se rodasse uma conta. Eu prefiro quando me responde rápido.",
@@ -441,8 +441,8 @@
       ? "Me reconstruíram depois da Doca 7. Corpo novo, " + nome + ". A memória eu fiz questão de guardar."
       : "Tá vendo esta cicatriz, " + nome + "? Foi você. Hoje eu devolvo.";
     if (n.ultimo === "intrigado") return "Você abriu o meu cofre e saiu de mãos vazias, " + nome + ". Estou aqui para descobrir por quê.";
-    if (n.ultimo === "humilhado") return "Você roubou a Halvard debaixo do meu nariz. Não sai daqui de novo, " + nome + ".";
-    return "Então você é " + nome + ", da Vagalume. A Halvard paga bem pela sua cabeça.";
+    if (n.ultimo === "humilhado") return "Você roubou a Vigília debaixo do meu nariz. Não sai daqui de novo, " + nome + ".";
+    return "Então você é " + nome + ", da Vagalume. A Vigília paga bem pela sua cabeça.";
   }
 
   // =====================================================================
@@ -578,7 +578,7 @@
     let eco;
     if (S.assaltos === 0) eco = "Tudo pronto, " + nome + ". O cofre da Doca 7 guarda um núcleo de dados, e quem o protege é " + nomeNem() + ".";
     else if (n.ultimo === "venceu") eco = nomeNem() + " subiu para " + n.posto + " às suas custas. Cuidado, " + nome + ".";
-    else if (n.ultimo === "derrotado") eco = nomeNem() + " vai voltar, " + nome + ". A Halvard não desperdiça ninguém.";
+    else if (n.ultimo === "derrotado") eco = nomeNem() + " vai voltar, " + nome + ". A Vigília não desperdiça ninguém.";
     else eco = nomeNem() + " ficou obcecado por você, " + nome + ".";
     if (S.assaltos > 0) {                               // a ECO lembra o que você fez (lente de Whitehead, GDD 6.1): uma lembrança a cada duas falas
       const l = [];
@@ -592,7 +592,7 @@
       if (S.ferroNome === "seu") l.push("O Ferro tem um nome que é dele agora. O número de série ainda está no meu arquivo; deixei lá e não uso.");
       if (S.ferroNome === "dele") l.push("Você deixou o Ferro escolher o próprio nome. Ele ainda está escolhendo. Anotei o que ele já descartou.");
       if (S.ferroNome === "apelido") l.push("Para você, “Ferro” é um apelido. Para ele, ficou sem corrigir. Eu notei a diferença.");
-      if (S.nucleoDeixado > 0) l.push("Você deixou o núcleo no cofre. A Halvard ainda não sabe se foi medo ou escolha. Eu também não, e eu estava na sua frequência.");
+      if (S.nucleoDeixado > 0) l.push("Você deixou o núcleo no cofre. A Vigília ainda não sabe se foi medo ou escolha. Eu também não, e eu estava na sua frequência.");
       const nomeados = S.poupados.filter((q) => q.nome);
       if (nomeados.length) l.push("Você deu nome a quem ia ser desligado: " + nomeados[nomeados.length - 1].nome + ". Guardei o nome no lugar do código.");
       else if (S.poupados.length) l.push("Você poupou um androide e deixou o código no lugar do nome. Eu respeito. Guardei os dois.");
@@ -635,7 +635,7 @@
     const linha = (rot, lista) => `<div class="nivel"><span class="rot">${rot}</span>${lista}</div>`;
     const fr = FRAQUEZAS[n.fraqueza];
     $("t-ranking").innerHTML = `
-      <h2>Hierarquia da Halvard</h2>
+      <h2>Hierarquia da Vigília</h2>
       <p class="sub">A segurança da Doca 7. Eles sobem de posto, lembram de você e mudam a cada encontro.</p>
       <div class="hier">
         ${linha("Diretor", '<span class="pessoa oculta">???</span>')}
@@ -643,7 +643,7 @@
         ${linha("Capitães", S.hier.capitaes.map(pessoa).join("") + (n.posto === "Capitão" ? nemTag : ""))}
         ${linha("Tenentes", S.hier.tenentes.map(pessoa).join("") + (n.posto === "Tenente" ? nemTag : ""))}
       </div>
- <div class="corpo"><span>Escala de Kardashev da Halvard: <b>${fmtK(S.halvardK)}</b> · o tipo II é 2,00</span><div class="b"><div style="width:${Math.round(clampK(S.halvardK) * 100)}%"></div></div>
+ <div class="corpo"><span>Escala de Kardashev da Vigília: <b>${fmtK(S.halvardK)}</b> · o tipo II é 2,00</span><div class="b"><div style="width:${Math.round(clampK(S.halvardK) * 100)}%"></div></div>
         <small class="aviso">Cada assalto bem-sucedido a atrasa; cada falha e cada promoção do nêmesis a aceleram.</small></div>
       <div class="ficha">
         <canvas id="rkNem" class="retrato" width="24" height="32"></canvas>
@@ -749,7 +749,7 @@
     inicio: { rosto: "neutro", texto: () => "Também sem sono, " + S.perfil.nome + "? Depois da Doca 7 eu não consigo desligar a cabeça.",
       opcoes: [
         { t: "[Empática] Penso na sua irmã. Estamos mais perto de quitar o contrato dela.", d: 2, n: "r1a" },
-        { t: "[Pragmática] Revisando a rota. A Halvard vai vir atrás da gente.", d: 0, n: "r1b" },
+        { t: "[Pragmática] Revisando a rota. A Vigília vai vir atrás da gente.", d: 0, n: "r1b" },
         { t: "[Provocadora] Esperando você aparecer.", d: 1, n: "r1c" },
         { t: "[Em silêncio] Ficar ao lado dela, sem dizer nada.", d: 2, n: "rsil" }] },
     rsil: { rosto: "timida", silencio: true, texto: () => S.silencioRosa > 1
@@ -758,7 +758,7 @@
     r1a: { rosto: "timida", texto: () => "Você lembra disso? Eu falei uma vez, de passagem. E você guardou.", auto: "meio" },
     r1b: { rosto: "neutro", texto: () => "Sempre o trabalho. Tudo bem. Mas fica aqui um pouco, a vista ajuda a pensar.", auto: "meio" },
     r1c: { rosto: "sorriso", texto: () => "Ha! Ousadia. Por acaso eu estava mesmo passando por aqui. Por acaso.", auto: "meio" },
-    meio: { rosto: "neutro", texto: () => "Quando embarquei eu só queria o contrato quitado e distância da Halvard. Não esperava encontrar gente de verdade.",
+    meio: { rosto: "neutro", texto: () => "Quando embarquei eu só queria o contrato quitado e distância da Vigília. Não esperava encontrar gente de verdade.",
       opcoes: [
         { t: "Você é da família agora. Eu me importo com você.", d: 2, n: "r2a" },
         { t: "Você é a melhor piloto com quem já voei.", d: 1, n: "r2b" },
@@ -804,7 +804,7 @@
       const t = S.assaltos === 0
         ? "Primeiro o trabalho, " + nome + ". Depois a gente conversa. E se quiser alguém que acerte o alvo de verdade, me leva no assalto."
         : S.romance ? "Ei, " + nome + ". Ainda tô pensando na outra noite. Toma cuidado lá fora, tá?"
-        : "Bom trabalho na Doca 7. Mas o próximo vai ser mais difícil. A Halvard não esquece.";
+        : "Bom trabalho na Doca 7. Mas o próximo vai ser mais difícil. A Vigília não esquece.";
       rDigitar(t + (S.assaltos > 0 && nivelCorpo() > 0 ? " " + ROSA_CORPO[nivelCorpo()] : ""), () => rBotao("◀ Voltar à nave", () => irPara("nave")).focus());
       return;
     }
@@ -901,7 +901,7 @@
     ea: { espelho: true, texto: () => "Escolhemos, então. Vou lembrar disso na próxima vez que eu hesitar com o dedo no gatilho. Obrigado, " + S.perfil.nome + "." },
     eb: { espelho: true, texto: () => "Voltar atrás. Tem razão, eu não tenho esse luxo. Mas repare: você ainda não voltou. Boa noite, " + S.perfil.nome + "." },
     ec: { espelho: true, texto: () => "É a resposta mais honesta que já ouvi. Fico mais tranquilo, e mais inquieto. Obrigado, " + S.perfil.nome + "." },
-    vida: { texto: () => "Fiz as contas depois da Doca 7, " + S.perfil.nome + ". Meu corpo foi feito para trinta anos de serviço. Já gastei onze. Na Halvard eu era “Lote 7, exemplar 41”, e ninguém me chamou de outra coisa. Aqui me chamam de Ferro. Quero saber de quem é esse nome.",
+    vida: { texto: () => "Fiz as contas depois da Doca 7, " + S.perfil.nome + ". Meu corpo foi feito para trinta anos de serviço. Já gastei onze. Na Vigília eu era “Lote 7, exemplar 41”, e ninguém me chamou de outra coisa. Aqui me chamam de Ferro. Quero saber de quem é esse nome.",
       opcoes: [
         { t: "É seu, Ferro. Você o ganhou.", p: 1, n: "va" },
         { t: "Escolha você como quer ser chamado.", p: 1, n: "vb" },
@@ -1638,7 +1638,7 @@
       n.ultimo = "derrotado"; n.derrotas++;
       const nova = pick(Object.keys(FORCAS).filter((k) => !n.forcas.includes(k) && k !== "obcecado"));
       if (nova) n.forcas.push(nova);
-      R.nemTxt = (n.tipo === "robo" ? nn + " foi desligado, mas a Halvard já está reconstruindo o corpo e copiando a memória." : nn + " caiu, mas sobreviveu com uma cicatriz nova.")
+      R.nemTxt = (n.tipo === "robo" ? nn + " foi desligado, mas a Vigília já está reconstruindo o corpo e copiando a memória." : nn + " caiu, mas sobreviveu com uma cicatriz nova.")
         + (nova ? " Vai voltar " + FORCAS[nova].nome.toLowerCase() + "." : " Vai voltar com rancor.");
     } else if (res === "renuncia") {
       // deixar o núcleo no cofre (renúncia, GDD 6.3b): sem saque, sem humilhar; o nêmesis não entende
@@ -1687,7 +1687,7 @@
       ...(caidos.length ? [{ t: "Caíram: " + caidos.join(", "), c: "ruim" }] : []),
       { t: R.nemTxt, c: res === "morte" ? "ruim" : res === "renuncia" ? "" : "bom" },
       ...extra,
-      { t: "Escala da Halvard: " + fmtK(kAntes) + " → " + fmtK(S.halvardK) + (Math.abs(R.kDelta) < 1e-9 ? " (sem mudança)" : R.kDelta < 0 ? " (atrasou)" : " (acelerou)"), c: Math.abs(R.kDelta) < 1e-9 ? "" : R.kDelta < 0 ? "bom" : "ruim" }];
+      { t: "Escala da Vigília: " + fmtK(kAntes) + " → " + fmtK(S.halvardK) + (Math.abs(R.kDelta) < 1e-9 ? " (sem mudança)" : R.kDelta < 0 ? " (atrasou)" : " (acelerou)"), c: Math.abs(R.kDelta) < 1e-9 ? "" : R.kDelta < 0 ? "bom" : "ruim" }];
     S.assaltos++;
     M.R = R;
     salvar();
@@ -1772,7 +1772,7 @@
   function passoDiario() {
     $("resAcoes").innerHTML = `<div class="retorno"><h3>Diário de bordo</h3><p><small>A ECO arquiva o relato deste assalto. Os contratantes leem. Quem escreve é você.</small></p>
       <div class="escolhas">
-        <button class="escolha" data-diario="verdade"><span><b>Contar como foi</b><small>Contratantes pagam menos por quem não embeleza: −60 cr. A Halvard perde um pouco de terreno (escala −0,01).</small></span></button>
+        <button class="escolha" data-diario="verdade"><span><b>Contar como foi</b><small>Contratantes pagam menos por quem não embeleza: −60 cr. A Vigília perde um pouco de terreno (escala −0,01).</small></span></button>
         <button class="escolha" data-diario="util"><span><b>Contar a versão que ajuda</b><small>+60 cr. Alguém pode conferir depois.</small></span></button>
         <button class="escolha" data-diario="nada"><span><b>Não contar nada</b><small>Sem custo, sem ganho. A ECO guarda o silêncio.</small></span></button>
       </div></div>`;
@@ -2077,7 +2077,7 @@
       pontos: [
         { id: "espelho", nome: "Espelho", dica: "Mudar aparência", x: 3.5, y: 1.5, r: 0.3, ir: "criacao", spr: sprEspelho, alt: 0.8 },
         { id: "mesa", nome: "Mesa de plano", dica: "Planejar o assalto", x: 10.2, y: 2.3, r: 0.4, ir: "plano", spr: sprMesa, alt: 0.65 },
-        { id: "quadro", nome: "Halvard", dica: "Ver a hierarquia da Halvard", x: 14.0, y: 1.5, r: 0.3, ir: "ranking", spr: sprQuadro, alt: 0.7, elev: 0.15 },
+        { id: "quadro", nome: "Vigília", dica: "Ver a hierarquia da Vigília", x: 14.0, y: 1.5, r: 0.3, ir: "ranking", spr: sprQuadro, alt: 0.7, elev: 0.15 },
         { id: "rosa", nome: "Rosa", dica: "Falar com a Rosa", x: 20.5, y: 1.8, r: 0.3, ir: "rosa", pessoa: "rosa", ang: Math.PI / 2, casa: [20.5, 1.8], vel: 1.1, rota: [], espera: 5, anda: false },
         { id: "bancada", nome: "Bancada", dica: "Abrir a bancada de implantes", x: 12.0, y: 9.6, r: 0.45, ir: "bancada", spr: sprBancada, alt: 0.62 },
         { id: "ferro", nome: "Ferro", dica: "Falar com o Ferro", x: 3.0, y: 9.3, r: 0.3, ir: "ferro", pessoa: "ferro", ang: -Math.PI / 4, casa: [3.0, 9.3], vel: 0.95, rota: [], espera: 9, anda: false },
@@ -2170,7 +2170,7 @@
   function linhasAmbiente(id) {
     const nome = S.perfil.nome, c = nivelCorpo(), l = [];
     if (id === "rosa") {
-      l.push(S.assaltos === 0 ? "Rota até Kessa-4 conferida três vezes. Prefiro errar por excesso." : "A Halvard não esquece. Eu também não.");
+      l.push(S.assaltos === 0 ? "Rota até Cápua-4 conferida três vezes. Prefiro errar por excesso." : "A Vigília não esquece. Eu também não.");
       l.push("Se a ECO mexer nos meus controles de novo, eu corto o microfone dela.");
       if (S.romance) l.push("Ei, " + nome + ". Passa na ponte depois.");
       if (c >= 2) l.push("Dá para ouvir seus servos de longe, sabia? Estou me acostumando.");
@@ -2373,6 +2373,11 @@
     try { salvo = JSON.parse(localStorage.getItem(CHAVE) || "null"); } catch (e) { /* sem armazenamento */ }
     const base = (dados && dados.S) || salvo;
     S = Object.assign(estadoInicial(), base || {});
+    // regra de nomes (2026-12-19): saves antigos trocam os nomes sorteados que não são românicos nem brasileiros
+    const ANTIGOS = { Dorna: "Dorotea", Kessler: "Cássio", Mabe: "Marcela", Oruk: "Otávio", Varga: "Valéria", Ilse: "Inês", Brann: "Bruno", Rook: "Rufo", Sabine: "Sabina", "Modelo Ísis": "Modelo Júnia", "Modelo Kron": "Modelo Fulgor", "Modelo Atlas": "Modelo Áquila" };
+    const novoNome = (n) => { for (const k in ANTIGOS) if (n === k || n.startsWith(k + "-")) return ANTIGOS[k] + n.slice(k.length); return n; };
+    if (S.hier) { S.hier.capitaes = S.hier.capitaes.map(novoNome); S.hier.tenentes = S.hier.tenentes.map(novoNome); }
+    if (S.nem) S.nem.nome = novoNome(S.nem.nome);
     if (S.perfil && S.perfil.nome === "Kai") S.perfil.nome = "Caio";                     // regra de nomes (2026-12-19): saves antigos trocam o nome padrão
     if (!base) { try { Object.assign(S.perfil, JSON.parse(localStorage.getItem("deriva_perfil") || "{}")); } catch (e) { /* nada */ } }
     if (!S.nem || !S.hier) gerarHalvard();

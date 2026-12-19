@@ -52,11 +52,11 @@ Sessão de 2026-12-18: do "Hello, World" à demo jogável.
 ## Resultados da sessão (2026-12-19, parte 7: Heidegger aplicado, Nietzsche e romance só humanos)
 
 - Heidegger tardio aplicado em 13 personagens, 7 momentos de jogo e nos finais; Nietzsche tardio com o protocolo completo; romance restrito a humanos (Rosa e Vela); lente de Nietzsche no banco 1.4.
-- Quick wins filosóficos escolhidos para a demo: Rosa decide, ECO lembra, visão do alto, "faria tudo de novo?", Ferro e o nome, desligar implante, medidor da Halvard.
+- Quick wins filosóficos escolhidos para a demo: Rosa decide, ECO lembra, visão do alto, "faria tudo de novo?", Ferro e o nome, desligar implante, medidor da Vigília.
 
 ## Resultados da demo (2026-12-19): quick wins filosóficos
 
-- Seis quick wins na demo: a Rosa decide, a ECO lembra, "visão do alto" e "faria tudo de novo?" no resultado, 3ª conversa do Ferro (o nome), implante desligável e medidor da Halvard. Verificados por simulação (`tools/testar-demo.js`, PC e celular) e fotos de 6 cenas novas; ninguém jogou ainda.
+- Seis quick wins na demo: a Rosa decide, a ECO lembra, "visão do alto" e "faria tudo de novo?" no resultado, 3ª conversa do Ferro (o nome), implante desligável e medidor da Vigília. Verificados por simulação (`tools/testar-demo.js`, PC e celular) e fotos de 6 cenas novas; ninguém jogou ainda.
 - **Aprendizados técnicos:** o harness Node usa um DOM falso em Proxy, então só dá para testar o **estado e o HTML gerado** (`els["t-resultado"].innerHTML`), não cliques: por isso a lógica de botão foi separada em funções (`aplicarPartilha`, `responderRetorno`, `alternarImplante`) que o teste chama direto. Efeito de implante passa por `implAtivo(k)`; novo estado em `S` entra em `estadoInicial()` e saves antigos continuam carregando.
 - **Aprendizado de design:** trocar "confiança insuficiente (precisa de 8)" por um motivo dito pela Rosa tirou o número da cena sem tirar a regra; a recusa fica como personagem, não como erro do jogador.
 
@@ -91,7 +91,7 @@ Sessão de 2026-12-18: do "Hello, World" à demo jogável.
 
 - **Fundir pelo ponto em que as lentes concordam**, não por afinidade de nome ou época: Eckhart e Schopenhauer (abrir mão da vontade), Deleuze e Spinoza (potência), Fanon e Husserl (experiência contra a ficha). Quando um autor admira o outro (Schopenhauer e Eckhart, Hegel e Proclo), a fusão é mais segura.
 - **"Agir estritamente segundo a filosofia" pede um contrato escrito** (sempre e nunca) para cada personagem; sem isso, cada fala nova pode puxar para um lado.
-- **Juntar mecânicas parecidas em um sistema com faces** evita medidores duplicados: um medidor com várias entradas (Halvard) é melhor que três medidores.
+- **Juntar mecânicas parecidas em um sistema com faces** evita medidores duplicados: um medidor com várias entradas (Vigília) é melhor que três medidores.
 - **Vários vilões funcionam quando cada um responde de um jeito à mesma pergunta**; um só no topo dá o fio da história.
 - Manter uma tabela "para onde foi cada personagem antigo" para a fusão ser reversível.
 
@@ -160,7 +160,7 @@ Sessão de 2026-12-18: do "Hello, World" à demo jogável.
 
 - **Decisão da escolha como estado, não como tela:** quem pede clemência continua no mundo (`e.pediu`); poupar é E perto, desligar é atirar de novo. Duas travas evitam decidir por acidente: 1 s de carência (`pedeT`) e a mira automática do celular ignorar quem pede.
 - **Fluxo da tela de resultado:** partilha → diário de bordo → "faria tudo de novo?". Cada passo troca o conteúdo de `#resAcoes`; o teste precisa percorrer o fluxo inteiro (o teste antigo do "faria de novo" quebrou até ser atualizado).
-- **Previsão do Crasso e testes:** qualquer teste que mexe na escala da Halvard precisa zerar `S.assaltos` e `S.kadePrevisao`, senão a previsão soma ±0,01 e o resultado vira ruído.
+- **Previsão do Crasso e testes:** qualquer teste que mexe na escala da Vigília precisa zerar `S.assaltos` e `S.kadePrevisao`, senão a previsão soma ±0,01 e o resultado vira ruído.
 - **Drone como ponto:** transformar o drone em `NV.pontos` simplificou o alvo do E, mas exigiu excluí-lo (`robo`) do bloqueio de movimento, do caminho das pessoas e do teste de "jogador dentro de móvel".
 - **Foto pega o instante:** o clarão de rendição apareceu como retângulo enorme na primeira foto; efeitos de um quadro precisam ser pequenos e curtos ou a cena de foto precisa limpá-los (`M.fx.length = 0`).
 - **Ainda não testado por humano:** o equilíbrio do guarda (hp 14) e se a carência de 1 s basta no dedo.

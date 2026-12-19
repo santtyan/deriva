@@ -207,7 +207,7 @@ for (const p of planos) for (const r of ["forte", "matar", "morrer"]) {
   T.irPara("nave"); T.irPara("ranking"); passo();
 }
 
-// ---- quick wins filosóficos (2026-12-19): Rosa decide, ECO lembra, visão do alto, Ferro e o nome, desligar implante, medidor da Halvard ----
+// ---- quick wins filosóficos (2026-12-19): Rosa decide, ECO lembra, visão do alto, Ferro e o nome, desligar implante, medidor da Vigília ----
 {
   const falha = (m) => { throw new Error("quick win filosófico: " + m); };
   const noite = (conf, partilha, jaRecusou) => { T.S.noite = true; T.S.confianca = conf; T.S.ultimaPartilha = partilha; T.S.rosaAindaNao = jaRecusou; T.S.romance = false; T.irPara("rosa"); T.rMostrar("final"); };
@@ -233,7 +233,7 @@ for (const p of planos) for (const r of ["forte", "matar", "morrer"]) {
   if (!/com tudo/.test(f1)) falha("a ECO não lembrou a partilha: " + f1);
   if (/com tudo/.test(f2)) falha("a ECO repetiu a lembrança na fala seguinte");
 
-  // missão, visão do alto, partilha, 'faria tudo de novo?' e medidor da Halvard
+  // missão, visão do alto, partilha, 'faria tudo de novo?' e medidor da Vigília
   for (const [rot, plano, esperaDelta] of [["matar", planos[0], (d) => d < 0], ["morrer", planos[2], (d) => d > 0]]) {
     T.gerarHalvard(); T.S.halvardK = 1.10; T.S.fariaDeNovo = []; T.S.assaltos = 0; T.S.kadePrevisao = null;     // sem previsão do Crasso: ela soma ±0,01
     jogar(plano, rot);
@@ -250,7 +250,7 @@ for (const p of planos) for (const r of ["forte", "matar", "morrer"]) {
     if (T.S.fariaDeNovo.length !== 1 || T.S.fariaDeNovo[0].sim !== true || T.tela !== "nave") falha("a resposta não foi guardada ou não voltou à nave");
   }
   T.irPara("ranking"); passo();
-  if (!/Escala de Kardashev/.test(els["t-ranking"].innerHTML)) falha("o quadro da Halvard não mostra o medidor");
+  if (!/Escala de Kardashev/.test(els["t-ranking"].innerHTML)) falha("o quadro da Vigília não mostra o medidor");
 
   // Ferro: 3ª conversa só depois de 2 assaltos, e o nome fica guardado
   T.S.ferroFalou = true; T.S.ferroEspelho = true; T.S.ferroNome = null; T.S.implantes = {};
@@ -271,7 +271,7 @@ for (const p of planos) for (const r of ["forte", "matar", "morrer"]) {
   T.alternarImplante("derme");
   if (!T.implAtivo("derme") || vidaKai() !== comDerme) falha("religar não devolveu o efeito");
   T.S.implantes = {}; T.irPara("nave");
-  console.log("quick wins filosóficos OK (Rosa decide, ECO lembra, visão do alto, Ferro e o nome, implante desligável, medidor da Halvard)");
+  console.log("quick wins filosóficos OK (Rosa decide, ECO lembra, visão do alto, Ferro e o nome, implante desligável, medidor da Vigília)");
 }
 
 // ---- pequenos e médios (2026-12-19, 2ª leva): Crasso prevê, núcleo no cofre, clemência, guarda, diário, drone, silêncio ----
