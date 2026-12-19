@@ -36,6 +36,9 @@ Referências escolhidas (só mecânica e tema, nunca nomes ou arte): **Detroit: 
 18. [ ] **Soltar: renúncia e compaixão** (Eckhart e Schopenhauer, a Silêncio; GDD 6.2): **não pegar** (deixar o núcleo, recusar um implante, abrir mão da vingança) e **poupar quem sofre** (inimigo ferido conta algo ou baixa o alarme); contam juntos no mapa de escolhas e pesam no final Convivência. Depende do item 8.
 15. [ ] **Som e trilha sonora:** tiros, hack, alarme; jazz e blues com sintetizadores lentos.
 
+## Damáscio tardio (2026-12-19, registrado no GDD 6.3c)
+- Aplicado o protocolo "o que dá para universalizar" depois de o usuário lembrar que faltava. Casa: **Clara**. Mecanismos: aporia antes da escolha, lacuna honesta (funde com Fundo, Eckhart, taoísmo e Bento), topo do sistema falha, o que se leva quando fecham a casa. **Falta:** conferir as fontes (datas 529 e 532, tratado, o que a obra diz do Inefável) e decidir se a voz da ECO com lacuna entra na demo.
+
 ## Esquecemos de algo? Revisão 5: depois das lentes tardias e do Nietzsche (2026-12-19)
 
 **Feito nesta parte (documentos):** Heidegger tardio aplicado a personagens, momentos de jogo e finais (GDD 6.3b); **Nietzsche tardio** com o mesmo protocolo (universais, personagens, finais, cuidados); **romance só com humanos** (Rosa e Vela; ECO e Ferro saíram); lente de Nietzsche no banco (1.4).
