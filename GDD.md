@@ -648,13 +648,13 @@ A ordem entre Apagão e Herança pode ser trocada; o Apagão ficou abaixo porque
 
 **Para a Convivência, todas:**
 1. Vencer o Crasso.
-2. Praticar os cinco cuidados ao longo do jogo: dar nomes, poupar quem pede, cuidar da nave como casa e saber esperar (pelo menos três vezes cada) e deixar um núcleo no cofre (ao menos uma vez).
+2. Praticar os seis cuidados ao longo do jogo: dar nomes, poupar quem pede, cuidar da nave como casa e saber esperar (pelo menos três vezes cada); deixar um núcleo no cofre e **recusar um implante oferecido** (ao menos uma vez cada).
 3. Cumprir a missão de lealdade dos cinco do ato 1 (Rosa, Ferro, Tomás, Vela e Irmã Dalva).
 4. **Os cinco sobreviverem** à missão final.
 5. No último momento, soltar o enxame e esperar, sem saber se vai dar certo.
 
 - **A dificuldade vem de constância**, não de pontaria nem de sorte: o último ato não conserta o que não foi feito antes. A tripulação dá sinais pelo caminho sem explicar a regra, para não virar segredo escondido.
-- **O que não entra:** o % orgânico e a opinião sobre os androides não trancam nenhum final (exigir um lado quebraria o espelho); eles mudam o epílogo.
+- **O que não entra:** o % orgânico e a opinião sobre os androides não trancam nenhum final (exigir um lado quebraria o espelho); eles mudam o epílogo. Recusar um implante é um gesto, não a exigência de ficar orgânico: quem tem outros implantes também chega à Convivência.
 
 **O Trono** [decisão do usuário em 2026-12-19]: é o **Caio virando o novo Crasso** (a proposta de Attack on Titan que tinha ficado de fora na seção 2.1 entra aqui, como final). Fica **acima da Ascensão** porque a humanidade orgânica continua, e **abaixo do Apagão** porque alguém continua dono de tudo, e esse alguém é você.
 - **Como se chega:** você vence o Crasso, mas fica com o enxame, a Vigília e o **modelo que prevê as pessoas** (o mesmo "???" que hoje adivinha a sua abordagem na demo) e decide usá-los para impedir a Ascensão. Caminho provável na combinação da seção 6.2: muitas inversões suas (ficar com tudo, desligar quem pede) com o Crasso derrotado.
@@ -679,7 +679,7 @@ A frase "só um deus ainda pode nos salvar" (Heidegger, entrevista à *Der Spieg
 
 - **A cena:** no fim do Último Corredor não resta nada a fazer e nenhum plano fecha, nem o da Clara. A única saída de força oferecida é **pegar o enxame** (leva ao **Trono**). Se o jogador **solta e espera**, os coletores se abrem e Cápua-4 vê o Sol inteiro pela primeira vez em gerações: uma **clareira** no lugar exato onde caiu a sombra da infância.
 - **Nunca há deus em cena** (nem rosto nem voz), e ele **não é a Prima** nem o enxame: um deus feito de máquina seria a própria técnica de que se quer escapar. Perguntada, a Prima responde: "Não fui eu."
-- **O que prepara a abertura** (não é sorte nem milagre de última hora): dar nomes, poupar quem pede, cuidar da nave como casa (habitar), saber esperar e saber deixar um núcleo no cofre (quanto de cada: escada de exigências, acima). **Sem preparação o momento não vem**, a Convivência não se abre e o final cai nos outros caminhos. Se a regra da memória da Prima (candidata) for aprovada, ela entra como **parte** da preparação, não como a chave sozinha.
+- **O que prepara a abertura** (não é sorte nem milagre de última hora): dar nomes, poupar quem pede, cuidar da nave como casa (habitar), saber esperar, saber deixar um núcleo no cofre e saber recusar um implante (quanto de cada: escada de exigências, acima). **Sem preparação o momento não vem**, a Convivência não se abre e o final cai nos outros caminhos. Se a regra da memória da Prima (candidata) for aprovada, ela entra como **parte** da preparação, não como a chave sozinha.
 - **Ninguém desempata:** Dalva diz que foi Deus; Vela, que foi acaso e o acaso basta; Bento não diz nada e volta para a horta; o Hino dá a notícia sem explicar. Como na pergunta sobre o androide, o jogo não responde.
 - **A perda continua:** a clareira **não traz de volta quem migrou**. E a escolha de libertar ou manter a Prima presa (tabela acima) segue com o jogador.
 - **O círculo:** o jogo começa com uma sombra, em que o jogador **ganha** o controle, e termina com uma clareira, em que ele o **solta**.
