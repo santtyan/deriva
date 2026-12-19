@@ -344,12 +344,27 @@ A voz de cada uma (falas de exemplo):
 | Caio aceita, **Ferro não leal** | Ninguém assume, e o jogo acaba na Ascensão |
 
   - **Finais com o Ferro:** **Herança** (vence e solta o enxame, e os androides assumem), **Apagão** (vence e trava o enxame) ou **Ascensão** (perde). A **Convivência fica fechada** e o Trono também: o melhor final exige que o Caio **recuse** o convite de quem ama.
-  - **A cena da passagem:** o Ferro senta na cadeira do Caio, e o nome que aparece na tela é o que você deu a ele. Mais adiante, chega pelo rádio a voz do Caio, de muito longe, e o jogador, agora Ferro, decide se responde.
+  - **A cena da passagem:** o Ferro senta na cadeira do Caio, e a legenda dele é **Aço**, o nome que ele escolheu (a passagem exige a lealdade, então é sempre esse). Mais adiante, chega pelo rádio a voz do Caio, de muito longe, e o jogador, agora Ferro, decide se responde.
   - **O círculo:** o jogo começa quando o Caio ganha o controle, e aqui ele o perde por escolha própria. A demo já deixa jogar com o Ferro (`Q`); o trecho final com ele é um ato a mais para escrever.
 - **Recusar não acaba o romance** nem baixa a confiança dela (a mesma regra de quando é ela quem diz não).
 
 - **Diálogos com 3 respostas** em geral (empática, pragmática, provocadora), sem certo/errado óbvio, e uma **4ª resposta rara** que dissolve a pergunta, só nas perguntas grandes (seção 6.2, "Conversa").
 - **Tamanho da equipe** (decisão do usuário, 2026-12-19): núcleo de 5 no ato 1 (seção 6.1), mais a ECO e o drone; até 3 entram depois conforme as escolhas; teto de 8 a bordo, mais o Caio; até 2 acompanham cada missão.
+
+**O Ferro escolhe o próprio nome: Aço** [ideia do usuário, registrada em 2026-12-19]
+
+Na missão de lealdade dele, o Ferro escolhe como quer ser chamado. **Aço é ferro com um pouco de carbono**, e carbono é a base da vida: os humanos põem metal no corpo para virar outra coisa, e ele põe carbono no nome. É o espelho do jogo numa piada, e responde à pergunta dele (ser outra coisa sem deixar de ser o que era).
+
+A cena, seca:
+
+> **Caio:** Escolheu?
+> **Ferro:** Escolhi. Aço.
+> **Rosa:** Esse tempo todo pensando, pra isso?
+> **Tomás:** Aço é ferro com um pouco de carbono.
+> **Ferro:** É pouco. Mas fui eu que pus.
+
+- **Depois da missão**, a legenda dele passa de "Ferro" para "Aço".
+- **Na demo**, a conversa sobre o nome já existe. Seja qual for a resposta do jogador, ele escolhe Aço: a escolha é dele.
 
 **Os quatro primeiros** (o elenco completo, com filosofia e comportamento, está na seção 6.1)
 | Nome | Quem é | Combate (habilidade) | Gosta de | Não gosta de | Missão de lealdade | Romance |
@@ -616,7 +631,7 @@ Alguns mecanismos nasceram de um personagem, mas valem para **todo mundo**. O us
 **Heidegger tardio: nos personagens** (traços que se somam ao "Age assim"; a lente é a da técnica, da coisa e do habitar)
 | Personagem | Como o conceito aparece |
 |---|---|
-| **Ferro** | Na missão de lealdade descobre o **número de série** que tinha na Vigília; "Ferro" é o nome que a tripulação deu a ele (nomes contra códigos), e a escola dele dá nome aos androides que despertam. Arco de encarar a morte a **habitar**: se busca as peças, vive e mora na nave; se aceita o fim, morre em casa |
+| **Ferro** | Na missão de lealdade descobre o **número de série** que tinha na Vigília; "Ferro" é o nome que a tripulação deu a ele (nomes contra códigos), e no fim da missão ele escolhe o próprio: **Aço** (abaixo), e a escola dele dá nome aos androides que despertam. Arco de encarar a morte a **habitar**: se busca as peças, vive e mora na nave; se aceita o fim, morre em casa |
 | **ECO** | Toda revelação esconde algo: entrega o arquivo da Cisão em partes e sabe que nunca terá tudo |
 | **Rosa** | Rápido não é perto: as conversas importantes com ela são **só em pessoa**, nunca pelo rádio; a coisa que a reúne pode ser algo da irmã, como uma carta |
 | **Tomás** | Coisas que reúnem: conserta em vez de comprar; a mesa da nave pode ser obra dele |
