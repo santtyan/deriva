@@ -36,6 +36,13 @@ Referências escolhidas (só mecânica e tema, nunca nomes ou arte): **Detroit: 
 18. [ ] **Soltar: renúncia e compaixão** (Eckhart e Schopenhauer, a Silêncio; GDD 6.2): **não pegar** (deixar o núcleo, recusar um implante, abrir mão da vingança) e **poupar quem sofre** (inimigo ferido conta algo ou baixa o alarme); contam juntos no mapa de escolhas e pesam no final Convivência. Depende do item 8.
 15. [ ] **Som e trilha sonora:** tiros, hack, alarme; jazz e blues com sintetizadores lentos.
 
+## Espinha da história: o que falta aprovar (2026-12-19)
+- **Aprovado (GDD 2.1):** a ECO votou "sim" na Cisão; o Crasso só começou como o Caio. **Lentes redistribuídas** e pergunta/atrito/mania (GDD 6.1).
+- **Candidato, ainda sem o "sim":** a Prima é a primeira IA, feita para reger o enxame; recusou, e a Vigília cortou a memória dela em núcleos (os dos cofres); o contrato anônimo que dá a partida é dela (seria a primeira falha). Atos: "A dívida" (vira quando você descobre que o cliente é a Prima), "O arquivo" (vira no voto da ECO), "A Prima" (o Crasso tenta apagar a vontade dela; Último Corredor).
+- **Regra candidata para o final:** muitos núcleos recuperados, a Prima volta lembrando e a Convivência fica aberta; poucos, volta cega e a Convivência fecha; os outros quatro finais não dependem disso.
+- **"Age assim" e avesso da Prima (candidatos):** nunca decide por outra pessoa, mostra o custo e espera; sem memória, decide por todos.
+- **A confirmar:** Clara (Aristóteles e estoicos), Hino (Heidegger tardio), Proclo dividido entre Velasco e Ferro, Nietzsche na Vela e na Íris.
+
 ## Esquecemos de algo? Revisão 6: nomes, Prima, Trono, prólogo e 2ª fusão (2026-12-19)
 
 **Feito nesta parte (só design, menos os nomes, que também mudaram a demo):** nomes só românicos e brasileiros (Caio, Crasso, Tomás Andrade, Vigília, Cápua-4); Damáscio na Clara (6.3c); a primeira IA virou **Prima** e a coluna do lado escuro virou **Avesso**; quinto final **"O Trono"** (estrutura do fim de Duna); **prólogo na infância** (apagão de Cápua-4, nome riscado na parede); **2ª fusão do elenco**: núcleo de 5 (Rosa, Ferro com o Lume, Tomás, Vela, Irmã Dalva com o Cassiano), a ECO e o drone, e até 3 que entram depois conforme as escolhas (Clara, Bento com a Silêncio, Hino); teto de 8.
