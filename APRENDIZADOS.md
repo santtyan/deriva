@@ -49,6 +49,19 @@ Sessão de 2026-12-18: do "Hello, World" à demo jogável.
 - **Publicado:** artefato do claude.ai atualizado (versão anterior ao espelho) e repositório no GitHub (commit `2fb0e32`, depois o do espelho e da documentação).
 - **Ainda sem teste humano:** equilíbrio entre os personagens, sensação da troca, celular de verdade, texto do espelho.
 
+## Resultados da sessão (2026-12-18 e 19, parte 6: enredo, escalas, finais e lentes tardias)
+
+- Peças do enredo de Attack on Titan e Game of Thrones (GDD 2.1); escalas de tempo da vida real (1.2); finais em escada com bom e ruim em todos (6.4); a ética de Schelling em todo o jogo (coluna "Fundo"); as lentes tardias de dez filósofos universalizadas (6.3) e na estrutura do final (6.4); Aristóteles na Irmã Dalva.
+- Tudo só em documentos; o código e o artefato seguem em `3c97f27`.
+
+## Aprendizados do processo (enredo e finais)
+
+- **Final sombrio demais assusta:** quando os quatro finais ficaram escuros, o usuário reagiu ("nenhum final bom?"). O tom do jogo é calor com fundo melancólico, e o GDD já pedia "dar saída". Conferir o tom antes de propor.
+- **Bom e ruim em todos, em escada** resolve "sem nota moral" e "dar saída" ao mesmo tempo: a escada mede o que acontece com as pessoas, não o jogador.
+- **Universalizar** é a pergunta mais produtiva para filosofia: um mecanismo de um personagem que vale para todos vira dado do motor de reações, não código novo.
+- **Exceção escrita não quebra o "age estritamente":** o fundo tem gatilho fixo e é igual para todos.
+- **Autores com obra ou vida problemática** (Nick Land, Fichte, Heidegger, a escravidão em Aristóteles, a censura nas *Leis*): usar só a ideia que serve, registrar o que fica fora e, quando couber, dar o pior ao antagonista.
+
 ## Resultados da sessão (2026-12-18, parte 5: fusão do elenco e sistemas unificados)
 
 - Registrados os sete candidatos e Plotino tardio; o elenco foi fundido em **10 tripulantes, 4 coadjuvantes e 4 antagonistas** (GDD 6.1), com a coluna "Age assim" pedida pelo usuário.
