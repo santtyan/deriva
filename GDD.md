@@ -344,6 +344,8 @@ Cada filosofia ou movimento vive num **personagem**: a **missão de lealdade (ou
 | **Vela** | Isso me deixa mais forte ou mais fraco? | **Bento** | Nunca senta no mesmo lugar |
 | **Bento** | E se não for preciso agir? | **Vela** | Dá nome às plantas |
 | **ECO** | Quem eu fui ainda sou? | **A Prima**, que disse "não" quando ela disse "sim" | Informa a hora exata de tudo |
+| **Clara** | O que está mesmo na minha mão? | **Vela**, que improvisa | Desenha o plano em qualquer superfície |
+| **Hino** | O que vem quando a ordem cai? | **Velasco**, que acha que ela nunca cai | Dá boa-noite no rádio mesmo sem ouvinte |
 
 - As brigas em pares viram falas na nave e cenas em que o jogador toma partido. A mais forte é **Rosa contra Dalva**: um dia a Dalva cuida de um agente da Vigília ferido, a Rosa quer deixá-lo morrer, e você decide.
 - **Distribuição das lentes (2026-12-19), toda escolhida pelo usuário:** Ferro, Rosa, Tomás, Vela, Bento, ECO, Dalva, **Clara** (estoicos, Kant, Edith Stein), **Hino** (Heidegger, Schürmann) e **Velasco** (só Hegel; o Proclo fica com o Ferro, e a herança de poderes por posto continua como mecânica). **Sugestão do Claude, a confirmar:** o Nietzsche na Vela **e** na Íris (espelho rival). O Kant da Clara (ninguém é só meio) divide a fonte com a Iolanda (promessas e paz).
