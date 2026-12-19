@@ -307,6 +307,38 @@ As durações são estimativas de ritmo [proposta], para ajustar depois de testa
 
 - **Como o "ainda não" da Clara acaba** (decisão do usuário, 2026-12-19): o Caio é o capitão o jogo inteiro, então ele termina quando você deixa **a Clara escolher o próprio papel no Último Corredor**, mesmo que seja o mais perigoso. Só então a conversa abre, na véspera da missão, e ela decide.
 
+**Três romances, três pessoas muito diferentes** [decisão do usuário em 2026-12-19]
+
+As três são adultas, entre **20 e 30 anos**, a faixa do Caio. Elas se diferenciam na escrita e em **como o romance é jogado**.
+
+| | Rosa | Vela | Clara |
+|---|---|---|---|
+| Que amor é | De parceria: "comigo, de igual para igual" | De encontro: "hoje, sem promessa" | De confiança: "eu coloco isto nas suas mãos" |
+| Jeito | Sarcástica, direta, esquenta rápido | Leve, brincalhona, escorregadia | Contida, formal, fala pouco |
+| O que se vê | Macacão de piloto | Roupas de muitos portos | Giz nos dedos |
+| Quando | Desde o começo, devagar | No meio, aos saltos | Perto do fim, numa noite |
+| Onde o romance acontece | Nas conversas, sempre em pessoa | Durante os golpes, fora da nave | Sobre a mesa de planos |
+| Quem procura quem | Os dois | Só ela aparece; procurar não adianta | Só você pode abrir a porta, dando espaço a ela |
+| O conflito | A vingança pela irmã contra a equipe | Você quer que ela fique | O plano pede sacrifício, e ela se oferece |
+
+A voz de cada uma (falas de exemplo):
+- **Rosa:** "Eu gosto de você. Não fica convencido, eu também gosto deste painel, e olha o que eu falo pra ele."
+- **Vela:** "Não me espera. Se eu vier, é porque eu quis vir."
+- **Clara:** "Não posso prometer o que não está na minha mão. Esta noite está."
+
+**Regra de escrita:** se uma fala ou uma cena servir para duas delas, está errada e precisa ser reescrita.
+
+**O gesto de amor das três: chamar o Caio para fugir**, cada uma do seu jeito.
+
+| Quem | Quando convida | Como convida | O que a fuga significa |
+|---|---|---|---|
+| Rosa | Quando a irmã fica livre | "A gente pega a nave e some. Nós três. Você vem?" | Começar uma vida |
+| Vela | No meio de um golpe, sem aviso | "Agora. Sem mala. Vem?" | Nunca parar |
+| Clara | Na véspera do Último Corredor | Mostra uma rota desenhada com dois lugares: "É o único plano que eu não recomendo." | Salvar o que dá para salvar |
+
+- **Aceitar encerra o jogo numa Ascensão:** ninguém detém o Crasso, e vocês dois escapam. Quase só trágico, com um fio de beleza: ela está com você e a tripulação ficou. É a opção sombria que funciona; o melhor final exige **recusar** o convite de quem se ama.
+- **Recusar não acaba o romance** nem baixa a confiança dela (a mesma regra de quando é ela quem diz não).
+
 - **Diálogos com 3 respostas** em geral (empática, pragmática, provocadora), sem certo/errado óbvio, e uma **4ª resposta rara** que dissolve a pergunta, só nas perguntas grandes (seção 6.2, "Conversa").
 - **Tamanho da equipe** (decisão do usuário, 2026-12-19): núcleo de 5 no ato 1 (seção 6.1), mais a ECO e o drone; até 3 entram depois conforme as escolhas; teto de 8 a bordo, mais o Caio; até 2 acompanham cada missão.
 
@@ -345,7 +377,7 @@ Cada filosofia ou movimento vive num **personagem**: a **missão de lealdade (ou
 **Podem entrar depois** (até 3; cada entrada tem um arco e depende das suas escolhas)
 | Lentes | Personagem | Enredo | Mecânica (seção 6.2) | Age assim | Avesso (quando a vontade própria toma conta) |
 |---|---|---|---|---|---|
-| Estoicos, Kant e Edith Stein (tardios) | **Clara** (humana, planejadora, nova) | Sobreviveu a uma catástrofe anterior à Cisão; já viu uma civilização acabar. **Entra no ato 2 ou 3**, como planejadora, e monta o Último Corredor | **Assalto:** plano ideal contra execução. **Missão final:** papéis (dar a cada um o papel que lhe cabe) | Procura o que é prudente agora; separa o que depende de nós do que não depende; fica calma mesmo ferida; o plano dá a cada um o papel que é dele, por quem a pessoa é, e não usa ninguém só como meio. **Nunca** improvisa sem antes ter um plano; antes de agir pede a objeção mais forte contra o próprio plano e a escuta | Impõe o plano: sacrifica alguém para a forma perfeita se cumprir; **fecha a objeção à força e declara o plano perfeito** |
+| Estoicos, Kant e Edith Stein (tardios) | **Clara** (humana, planejadora, nova) | Sobreviveu, ainda criança, a uma catástrofe anterior à Cisão; já viu uma civilização acabar. **Entra no ato 2 ou 3**, como planejadora, e monta o Último Corredor | **Assalto:** plano ideal contra execução. **Missão final:** papéis (dar a cada um o papel que lhe cabe) | Procura o que é prudente agora; separa o que depende de nós do que não depende; fica calma mesmo ferida; o plano dá a cada um o papel que é dele, por quem a pessoa é, e não usa ninguém só como meio. **Nunca** improvisa sem antes ter um plano; antes de agir pede a objeção mais forte contra o próprio plano e a escuta | Impõe o plano: sacrifica alguém para a forma perfeita se cumprir; **fecha a objeção à força e declara o plano perfeito** |
 | Taoísmo, Nagarjuna, Eckhart e Schopenhauer (tardios) | **Bento** (humano, jardineiro hidropônico que toca música, sem implantes; absorve Ninguém e, em 2026-12-19, a **Silêncio**) | A horta numa estação, lugar onde humanos e androides meditam, que a Vigília quer confiscar. **Entra na tripulação se você salvar a horta**; se ela for confiscada, ele não vem | **Assalto:** vencer sem lutar (bônus por missão sem abates). **Conversa:** a 4ª resposta (o silêncio). **Soltar:** renúncia e compaixão. **Laços:** a música dele levanta o ânimo. **Corpo:** reage aos implantes ("coração de máquina") | Evita a força quando há outro caminho; usa a ferramenta mais simples; não escolhe lado nas perguntas grandes, mostra que elas estão mal feitas; não quer nada para si; sente o sofrimento do outro como seu e poupa. **Nunca** insiste nem discute para ganhar, e **nunca** se vinga | A calma vira omissão: deixa acontecer quando era preciso agir |
 | Heidegger e Reiner Schürmann (tardios) | **Hino** (humano, locutor de rádio pirata) | Narra entre os atos, do perigo ao que salva. **Entra na tripulação se a rádio pirata for destruída** e ele não tiver para onde ir; senão continua narrando de fora | **A Vigília:** o rádio desmente a propaganda; **mundo que lembra:** a rádio muda com o mundo | Dá nome a quem morreu, nunca número; não obedece a nenhum princípio que diga explicar tudo e desconfia de toda ordem nova que ocupe o lugar da velha; em toda notícia ruim procura o que pode salvar. **Nunca** mente para consolar | Mente para consolar |
 
@@ -671,7 +703,7 @@ Todos os finais são **belos e trágicos**: o pior é mais trágico do que belo,
 
 | Final | O que exige | Dificuldade |
 |---|---|---|
-| Ascensão | Nada: é o que acontece se você não parar o enxame | nenhuma |
+| Ascensão | Nada: é o que acontece se você não parar o enxame, ou se fugir com quem ama | nenhuma |
 | Trono | Vencer o Crasso e pegar o enxame | baixa |
 | Apagão | Vencer o Crasso e segurar o enxame sem ficar com ele | média |
 | Herança | Vencer o Crasso e ter o Ferro leal, para os androides continuarem | alta |
