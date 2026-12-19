@@ -60,7 +60,7 @@ Referências escolhidas (só mecânica e tema, nunca nomes ou arte): **Detroit: 
 - **Fontes a conferir cresceram:** *Ser e Tempo* (ser-para-a-morte, o "a gente"); Schelling 1809 contra a fase tardia; Damáscio (529, 532, o Inefável); a frase de Frank Herbert sobre líderes carismáticos.
 - **GDD com ~800 linhas:** separar `ELENCO.md` e `FILOSOFIA.md` continua pendente.
 - **Playtest humano:** ainda nenhum.
-- **Push:** os commits do prólogo e desta revisão ainda não foram enviados.
+- **Push:** os commits do prólogo e desta revisão foram enviados em 2026-12-19.
 
 ## Prólogo e final O Trono (2026-12-19, registrados no GDD 2.2 e 6.4)
 - **Prólogo "A sombra sobre Cápua-4":** infância do Caio, controle só no apagão (ser-para-a-morte), nome riscado na parede, primeira escolha e a dívida do ar. **Na demo (candidato):** um quarto escuro no motor de raycasting, com a contagem do ar, o nome na parede e as três escolhas; a tela de criação passaria a escolher só a aparência.
