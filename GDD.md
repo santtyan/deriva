@@ -395,7 +395,7 @@ Recusar mantém os cinco finais abertos, e cada uma recebe o "não" do seu jeito
 | Aço (Ferro) | Platão, Plotino, Proclo, Damáscio | A dos filósofos | Compõe hinos ao Sol, contando as sílabas |
 | Tomás | Marx, Fanon, Husserl | Ateu | Marcenaria com sucata: a mesa da nave é dele |
 | Iara | Deleuze, Espinosa, Nietzsche | Ateia | Dança, sem repetir um passo |
-| Clara | Estoicos, Kant, Edith Stein | Em aberto | Desenha rostos às escondidas, tentando lembrar o da criança que ficou no lugar dela |
+| Clara | Estoicos, Kant, Edith Stein | Católica em formação | Desenha rostos às escondidas, tentando lembrar o da criança que ficou no lugar dela |
 
 - **A arte é onde o segredo vaza** antes da missão de lealdade (alguém vê o desenho e pergunta quem é), **se acumula na nave** (cuidado com a casa) e **não dá bônus de atributo**.
 
@@ -552,7 +552,7 @@ Cada filosofia ou movimento vive num **personagem**: a **missão de lealdade (ou
 |---|---|---|---|
 | Irmã Dalva | Aquino, Ibn Arabi, Shankara | Islã sufi (Ibn Arabi) | Para nas horas certas para rezar, jejua, cura quem chegar, não conta o que ouviu |
 | Rosa | Srinivasan, Abhinavagupta, Hölderlin | Hinduísmo xivaíta (Abhinavagupta) | Faz um voto pela irmã, não quebra promessa, reconhece no outro alguém como ela |
-| Clara | Estoicos, Kant, Edith Stein | Em aberto | A conversão foi retirada por enquanto (decisão do usuário, 2026-12-19) |
+| Clara | Estoicos, Kant, Edith Stein | Católica (Stein se converteu e estudou Aquino) | Começa sem crer e se converte no arco |
 | Bento | Taoísmo, Nagarjuna, Eckhart, Schopenhauer | Budista | Não mata, senta em silêncio, devolve insetos ao jardim |
 | Aço (Ferro) | Platão, Plotino, Proclo, Damáscio | A religião dos filósofos | Saúda o Sol três vezes ao dia, como se conta que Proclo fazia, um Sol que a sombra não deixa ver |
 | Iara | Deleuze, Espinosa, Nietzsche | Ateia, à maneira de Espinosa | Para ela, Deus é só o que acontece; nunca diz que "era para ser" |
