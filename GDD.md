@@ -725,15 +725,15 @@ Supõe que todos sobreviveram ao Último Corredor; quem morreu, a lealdade de ca
 
 | | Ascensão | Trono | Apagão | Herança | Convivência |
 |---|---|---|---|---|---|
-| **Rosa** | Migra com a irmã, e você não sabe se ainda é ela | Vai embora | Leva socorro entre estações escuras | Pilota até envelhecer | A irmã sai livre, e ela segue pilotando |
-| **Ferro** | Guarda estações vazias | Fica, sem saber se por lealdade ou medo | Sem energia, a vida dele encurta | A escola vira cidade | Acha casa, vivo ou morto em paz |
-| **Tomás** | O último a migrar, consertando o que ninguém usa | O medo vence, e ele foge | Mantém a estação natal de pé | Ensina androides a consertar | A estação dele está salva |
-| **Vela** | Some numa rota sem volta | Some com a rede | Contrabandeia remédio e calor | Segue viagem | Liga as colônias, sem centro |
-| **Irmã Dalva** | Fica com quem recusou migrar | Julga você e nega cura | Enfermaria sempre cheia | Cuida da última geração | Cura todos, até gente da Vigília |
-| **ECO** | É absorvida no enxame | Guarda para si o que sabe | Protege o arquivo com pouca energia | Entrega o arquivo aos androides | Abre o arquivo inteiro, com o voto |
-| **Clara** | Faz planos que ninguém cumpre | Planeja para você, com sacrifícios | Organiza o racionamento | Ajuda a erguer cidades | Ajuda a montar a federação |
-| **Bento** | A horta vira reserva, sem visitas | Cala e não se envolve | A horta alimenta a estação | Androides cuidam da horta com ele | Horta, música e gente de todo tipo |
-| **Hino** | Faz a última transmissão | Vira a voz oficial e mente | O rádio cala, e ele vai de porta em porta | Lê os nomes dos últimos | Dá boas notícias sem mentir |
+| **Rosa** | Migra de mãos dadas com a irmã, e você não sabe se ainda é ela | Vai embora, e o painel da nave fica sem quem o xingue | Leva socorro entre estações escuras, e às vezes chega tarde | Pilota até envelhecer, e ensina a última rota a um androide | A irmã sai livre; ela segue pilotando, e algumas rotas acabam em casas vazias |
+| **Ferro** | Guarda estações vazias, contando os passos para ninguém | Fica, sem saber se por lealdade ou medo, e é o único que ainda chama você pelo nome | A vida dele encurta, e ele a gasta dando nome aos corredores | A escola dele vira cidade, onde já quase não nasce gente de carne | Acha casa, e sabe que tem pouco tempo para morar nela |
+| **Tomás** | O último a migrar: deixa as ferramentas arrumadas para quem não vem | O medo vence e ele foge, deixando a mesa que fez | Mantém a estação natal de pé, sem ter peça para tudo | Ensina androides a consertar; a última lição é conversar com a ferramenta | A estação dele está salva, com bancadas demais para quem ficou |
+| **Vela** | Some numa rota sem volta, livre até o fim | Some com a rede, salvando gente de você | Contrabandeia remédio e calor, e nunca é o bastante | Segue viagem, e cada porto tem menos gente | Liga as colônias sem centro, e continua sem casa |
+| **Irmã Dalva** | Fica com quem recusou migrar, e o chá vai acabando | Nega cura a você, e ainda deixa uma xícara de chá na porta | Enfermaria cheia: onde falta remédio, sobra companhia | Cuida da última geração, um por um, até não haver quem cuidar | Cura até gente da Vigília, e há quem nunca a perdoe |
+| **ECO** | É absorvida no enxame; a última coisa que diz é a hora exata | Guarda para si o que sabe, e só responde a você com a hora | Protege o arquivo apagando partes de si para caber | Entrega o arquivo aos androides, porque já quase não há humano para ouvir | Abre o arquivo inteiro, com o próprio voto, e nem todos voltam a falar com ela |
+| **Clara** | Desenha nas paredes de corredores vazios planos que ninguém cumpre | Planeja para você, e anota num canto o nome de cada sacrificado | O racionamento dela salva quase todos | Ajuda a erguer cidades que outros vão habitar | Ajuda a montar a federação, e deixa no mapa um lugar para quem partiu |
+| **Bento** | A horta vira reserva sem visitas, e as plantas ainda têm os nomes que ele deu | Cala e não se envolve, e segue nomeando plantas que você nunca verá | A horta alimenta a estação, mas não todo mundo | Os androides aprendem o nome das plantas antes que ele esqueça | Horta, música e gente de todo tipo, e uma planta para quem migrou |
+| **Hino** | Faz a última transmissão e dá boa-noite sem ouvinte | Vira a voz oficial e mente; o boa-noite é a única frase verdadeira | O rádio cala e ele vai de porta em porta, às vezes sem resposta | Lê no rádio os nomes dos últimos | Dá boas notícias sem mentir, e guarda um minuto para quem migrou |
 
 - **A lógica:** na Convivência cada um responde à própria pergunta; no **Trono** cada um cai no próprio **Avesso** (é o custo de o Caio mandar em tudo); nos outros três o mundo decide as condições e cada um faz o que sabe.
 - **Quem pode ter entrado depois** (Clara, Bento, Hino) só tem a sua linha se estiver a bordo ou tiver sido salvo.
@@ -746,10 +746,24 @@ Um romance por vez. O romance **não muda o que cada uma faz** (tabela acima), s
 | Final | Rosa | Vela | Clara |
 |---|---|---|---|
 | Ascensão | Pede que você vá junto. Depois, a voz dela volta, educada: não xinga mais o painel | Chama você uma vez e não espera resposta | O último plano dela tem o seu nome, e ninguém o cumpre |
-| Trono | Diz que ainda ama você, e vai mesmo assim | É a única pessoa que o seu modelo não consegue prever | Põe a si mesma entre os sacrifícios do plano, e quem assina é você |
-| Apagão | Vocês se veem quando a rota dela passa, e cada visita pode ser a última | Aparece sem avisar e vai embora de manhã | Não separa uma porção a mais para você; separa o tempo que sobra |
-| Herança | Envelhecem juntos; com pouco orgânico, só ela envelhece | Leva você por um trecho, sem promessa | Desenha na cidade uma casa para os dois, sabendo que pode perdê-la |
-| Convivência | Volta para o jantar porque quer, não porque deve | Senta duas vezes no mesmo lugar, ao seu lado, e sai de novo | Pela primeira vez faz um plano sem rota de fuga |
+| Trono | Diz que ainda ama você, e vai mesmo assim | É a única que o seu modelo não consegue prever, e você nunca sabe onde ela está | Põe a si mesma entre os sacrifícios do plano, e quem assina é você |
+| Apagão | Vocês se veem quando a rota dela passa, e cada visita pode ser a última | Aparece sem avisar, traz calor e vai embora de manhã | Não separa uma porção a mais para você; separa o tempo que sobra |
+| Herança | Envelhecem juntos; com pouco orgânico, só ela envelhece | Leva você por um trecho, sem promessa de chegar ao fim | Desenha na cidade uma casa para os dois, sabendo que pode perdê-la |
+| Convivência | Volta para o jantar porque quer, não porque deve, e parte de novo de manhã | Ela, que nunca senta no mesmo lugar, volta, senta ao seu lado onde já sentou, e parte de novo | Pela primeira vez faz um plano sem rota de fuga, e ainda olha para a porta |
+
+**O longo prazo** [decisão do usuário em 2026-12-19]
+
+O peso de cada final (belo e trágico) se mantém no tempo, mas a dor muda de tipo: aos **10 anos** dói pelas **pessoas**, aos **mil** pela **memória**, e a **um bilhão** pela **casa** (a Terra secando, em todos).
+
+| Final | Mil anos | Um bilhão de anos |
+|---|---|---|
+| Ascensão | Uma horta é mantida como reserva, perfeita, e floresce para ninguém | O enxame aguenta o Sol mais forte. Nada se perdeu, e não há quem lembre |
+| Trono | Mil povos livres, e em quase todas as línguas o seu nome é o de um tirano | Luzes por toda parte, sem centro. Ninguém sabe se você salvou a espécie |
+| Apagão | Cada mensagem entre colônias leva anos, e mesmo assim alguém responde | A Terra seca entre as ruínas do enxame. Alguns partiram a tempo, ninguém sabe quantos |
+| Herança | Androides perguntam se os humanos eram conscientes de verdade, e guardam as nossas canções por via das dúvidas | Eles se afastam do Sol levando o arquivo, onde está o seu nome |
+| Convivência | O arquivo é lido nas escolas, e já ninguém lembra o rosto de quem migrou | A partida é votada em conjunto. A Terra fica para trás, numa nave chamada Vagalume |
+
+- **O nome na parede** é o fio da infância ao fim: o nome riscado no prólogo fica ilegível na Ascensão, maldito no Trono, guardado na Herança.
 
 **Rascunho das cenas** (ajustar ao escrever)
 | Final | 10 anos | Mil anos | Um bilhão de anos |
