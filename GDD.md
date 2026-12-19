@@ -291,7 +291,7 @@ As durações são estimativas de ritmo [proposta], para ajustar depois de testa
 - Em Confiança 6, libera a **missão de lealdade**. Completá-la torna o tripulante **Leal** (bônus em combate e assaltos, sobrevive mais fácil no final).
 - **Romance: a confiança abre a conversa, não garante o sim.** Na demo, a conversa da noite com a Rosa abre com confiança 8 e hoje sempre leva ao romance. A regra nova (lente de Srinivasan) é que **a pessoa decide pelo que ela quer** e pode recusar mesmo com confiança alta, sem que isso pareça erro do jogador nem punição. A regra vale para **todos os romances** e para todas as relações (seção 6.3). Um romance por vez. O limite continua: até o corte de cena, nunca explícito.
 - **Quando a Rosa recusa** (decisão do usuário, 2026-12-18): **antes da missão de lealdade, é "ainda não"**, por um motivo dela (não quer misturar as coisas enquanto o contrato da irmã não está quitado), e a conversa pode voltar depois. **Depois da missão, ela decide pelo que valoriza** ("Age assim": como você tratou um "não" antes, se foi cruel sem necessidade), não pela confiança. **Recusar nunca baixa a confiança; insistir baixa**, porque respeitar um "não" é algo que ela aprova. A demo já tem o caminho de amizade (`rAmizade`) para quem fica como amigo.
-- **Têm romance: só mulheres humanas, sem a Irmã Dalva** (decisão do usuário, 2026-12-19, que **substitui** a de 2026-12-18 com ECO e Ferro e a regra "só humanos" do mesmo dia): **Rosa** e **Vela**. Cada uma ama pela própria lente: a Rosa decide o que quer e recusa sem dever afeto; a Vela deseja sem possuir. ECO, Ferro, Lume e os outros androides e IAs **não têm romance** (a amizade e o cuidado com eles seguem). O espelho no romance vem das reações da Rosa e da Vela ao seu corpo (% orgânico) e ao que você faz com androides. Também não há romance com os homens (Tomás, Bento, Hino) nem com a Irmã Dalva. **Em aberto: só a Clara.**
+- **Têm romance: só mulheres humanas, sem a Irmã Dalva** (decisão do usuário, 2026-12-19, que **substitui** a de 2026-12-18 com ECO e Ferro e a regra "só humanos" do mesmo dia): **Rosa**, **Vela** e **Clara**. Cada uma ama pela própria lente: a Rosa decide o que quer e recusa sem dever afeto; a Vela deseja sem possuir; a Clara ama sabendo que não está na mão dela guardar ninguém (e, como entra no ato 2 ou 3, esse romance começa tarde). ECO, Ferro, Lume e os outros androides e IAs **não têm romance** (a amizade e o cuidado com eles seguem). O espelho no romance vem das reações da Rosa e da Vela ao seu corpo (% orgânico) e ao que você faz com androides. Também não há romance com os homens (Tomás, Bento, Hino) nem com a Irmã Dalva.
 - **Diálogos com 3 respostas** em geral (empática, pragmática, provocadora), sem certo/errado óbvio, e uma **4ª resposta rara** que dissolve a pergunta, só nas perguntas grandes (seção 6.2, "Conversa").
 - **Tamanho da equipe** (decisão do usuário, 2026-12-19): núcleo de 5 no ato 1 (seção 6.1), mais a ECO e o drone; até 3 entram depois conforme as escolhas; teto de 8 a bordo, mais o Caio; até 2 acompanham cada missão.
 
@@ -550,7 +550,7 @@ Alguns mecanismos nasceram de um personagem, mas valem para **todo mundo**. O us
 **Ficam restritos** (perdem a força se aparecerem sempre):
 - **A 4ª resposta** (Nagarjuna): rara, só nas perguntas grandes.
 - **As previsões do Crasso:** poucas, para assustar quando acertam.
-- **As cenas de romance:** a regra é universal, mas as cenas são de poucos personagens, **só mulheres humanas** (Rosa e Vela; a Clara em aberto).
+- **As cenas de romance:** a regra é universal, mas as cenas são de poucos personagens, **só mulheres humanas** (Rosa, Vela e Clara).
 - **Os santuários:** lugares escolhidos, não espalhados.
 
 **No código:** os dois primeiros ("a pessoa decide" e "Age assim") viram **dados**: etiquetas nas ações e uma tabela de reações por personagem, no lugar das reações escritas à mão de hoje (`ECO_CORPO`, `ROSA_CORPO`, `NOS_F.espelho`). Personagem novo passa a ser uma linha de dados. Construir logo depois de quebrar `demo.html` em arquivos.
@@ -695,15 +695,15 @@ Supõe que todos sobreviveram ao Último Corredor; quem morreu, a lealdade de ca
 
 **Com romance: o que muda para você** [aprovado pelo usuário em 2026-12-19]
 
-Um romance por vez. O romance **não muda o que cada uma faz** (tabela acima), só o que isso custa ou vale para o Caio: a Rosa não fica por gratidão e a Vela não vira posse de ninguém, então no Trono você perde as duas, com ou sem amor.
+Um romance por vez. O romance **não muda o que cada uma faz** (tabela acima), só o que isso custa ou vale para o Caio: a Rosa não fica por gratidão e a Vela não vira posse de ninguém, então no Trono você perde as duas, com ou sem amor. A Clara é a única que fica, e paga por isso. A coluna dela só vale se ela estiver a bordo.
 
-| Final | Rosa | Vela |
-|---|---|---|
-| Ascensão | Pede que você vá junto. Depois, a voz dela volta, educada: não xinga mais o painel | Chama você uma vez e não espera resposta |
-| Trono | Diz que ainda ama você, e vai mesmo assim | É a única pessoa que o seu modelo não consegue prever |
-| Apagão | Vocês se veem quando a rota dela passa, e cada visita pode ser a última | Aparece sem avisar e vai embora de manhã |
-| Herança | Envelhecem juntos; com pouco orgânico, só ela envelhece | Leva você por um trecho, sem promessa |
-| Convivência | Volta para o jantar porque quer, não porque deve | Senta duas vezes no mesmo lugar, ao seu lado, e sai de novo |
+| Final | Rosa | Vela | Clara |
+|---|---|---|---|
+| Ascensão | Pede que você vá junto. Depois, a voz dela volta, educada: não xinga mais o painel | Chama você uma vez e não espera resposta | O último plano dela tem o seu nome, e ninguém o cumpre |
+| Trono | Diz que ainda ama você, e vai mesmo assim | É a única pessoa que o seu modelo não consegue prever | Põe a si mesma entre os sacrifícios do plano, e quem assina é você |
+| Apagão | Vocês se veem quando a rota dela passa, e cada visita pode ser a última | Aparece sem avisar e vai embora de manhã | Não separa uma porção a mais para você; separa o tempo que sobra |
+| Herança | Envelhecem juntos; com pouco orgânico, só ela envelhece | Leva você por um trecho, sem promessa | Desenha na cidade uma casa para os dois, sabendo que pode perdê-la |
+| Convivência | Volta para o jantar porque quer, não porque deve | Senta duas vezes no mesmo lugar, ao seu lado, e sai de novo | Pela primeira vez faz um plano sem rota de fuga |
 
 **Rascunho das cenas** (ajustar ao escrever)
 | Final | 10 anos | Mil anos | Um bilhão de anos |
@@ -821,7 +821,7 @@ Cada marco é **jogável** e cabe em poucas sessões de código.
 - **Tamanho do jogo:** quantos sistemas/estações? Quantas horas?
 - **Título:** "Deriva" é provisório.
 - **Mouse para mirar** ou só teclado (atira na direção em que anda)?
-- ~~Quantos tripulantes no total?~~ Decidido em 2026-12-19: núcleo de 5, até 3 que entram depois, teto de 8 a bordo, mais o Caio (seção 6.1). Romance **só com mulheres humanas**, sem a Irmã Dalva: Rosa e Vela, com a Clara em aberto (decisão de 2026-12-19).
+- ~~Quantos tripulantes no total?~~ Decidido em 2026-12-19: núcleo de 5, até 3 que entram depois, teto de 8 a bordo, mais o Caio (seção 6.1). Romance **só com mulheres humanas**, sem a Irmã Dalva: Rosa, Vela e Clara (decisão de 2026-12-19).
 - ~~**Morte do jogador**~~: resolvido pelo sistema "Voltar" (seção 6.2): volta ao último santuário, as escolhas ficam e a tentativa seguinte muda. Não perde saque (decidido em 2026-12-18).
 - ~~**Vilão final**~~: decidido em 2026-12-18, Crasso (ideia do usuário); um só vilão no topo, com outros abaixo defendendo respostas diferentes (seção 8).
 
