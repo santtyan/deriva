@@ -1033,7 +1033,7 @@ Quem cuidou das pessoas, mas esqueceu algum cuidado, deixou a Prima presa ou per
 | Iara | Viajam juntos, cada vez mais devagar, até ela escolher um lugar para sentar | Ela viaja com ele enquanto pode; depois é ele quem sempre volta para ela |
 | Clara | Envelhecem na casa que ela desenhou | Ela muda a casa conforme o corpo pede, e ele carrega o que ela já não carrega |
 
-**Filhos** (só no epílogo, sem mecânica, e por escolha dos dois: ela pode não querer)
+**Filhos** (**só existem se houve romance**; só no epílogo, sem mecânica, e por escolha dos dois: ela pode não querer). Sem romance, ou sem filhos, a criança da Convivência que risca o nome é outra, de Cápua-4, e o último humano da Herança é outra pessoa.
 
 | Final | Filhos |
 |---|---|
