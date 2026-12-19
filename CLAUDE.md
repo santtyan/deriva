@@ -17,6 +17,8 @@ RPG de ação espacial em primeira pessoa, retrô, em HTML + Canvas + JavaScript
 - **Espelho (dilema central):** `IMPLANTES` têm custo `org` (% orgânico); `organico()` e `nivelCorpo()` alimentam a bancada, a ECO (`ECO_CORPO`), a Rosa (`ROSA_CORPO`) e a segunda conversa do Ferro (`NOS_F.espelho`). `S.postura` guarda as respostas sobre androides.
 - **Estado salvo (`S`):** perfil, créditos, implantes, confiança, `postura`, `ferroFalou`, `ferroEspelho`, `espelhoEco`, `dicas`, `nem`, `hier`, `log`, `plano` (abordagem e equipamento; `parceiro` só existe em saves antigos), e os campos de 2026-12-19: `ultimaPartilha` (igual, rosa, tudo), `rosaAindaNao`, `fariaDeNovo` (lista de `{n, sim}`), `ecoLembrou`, `ferroNome` (seu, dele, apelido), `desligados` (implantes desligados), `halvardK` (escala da Vigília, 1,10 a 2,00) e, da 2ª leva, `kadePrevisao`/`kadeAcertos`/`kadeErros`, `poupados` (lista de `{tipo, nome, codigo, n}`), `desligouQuemPediu`, `rendidosPoupados`, `droneNome`, `hinoMentira`/`hinoUltima`, `nucleoDeixado`, `silencioRosa`, `avesso` (`{rosa:{voltou}, ferro}`) e `rosaExplicar`. Cena de foto `avessoRosa`. Efeito de implante na missão: `implAtivo(k)`, nunca `S.implantes.k` direto.
 
+- **Cena de teste da clareira** (`iniciarClareira`, `atualizarClareira`, `renderClareira`, estado `CL`, tela `clareira`): abre só por `?cena=clareira` (fotos: `clareiraSenta`, `clareiraLuz`). Não explicar a regra na tela: esperar não é um botão.
+
 ## Método
 - **Quick win a quick win:** é o jeito de desenvolver (passos pequenos que já rodam no navegador). **Não** é mecânica do jogo: não inventar recompensas, notas ou ritmo para "parecer quick win".
 - Fazer uma coisa pequena, verificar, mostrar. Abrir no navegador quando o usuário pedir ("abra").
@@ -56,7 +58,7 @@ RPG de ação espacial em primeira pessoa, retrô, em HTML + Canvas + JavaScript
 - `localStorage` pode falhar ou não ser compartilhado entre arquivos `file://`.
 - Estado por personagem que fica pendurado ao trocar (ex.: `dashT`) vira invulnerabilidade ou bug; zerar em quem não é o ativo.
 - Colegas parados só atiram em inimigo alertado, senão estragam a abordagem silenciosa.
-- Fotos novas: `resultado`, `resultadoFalha`, `ferroVida`, `rosaAindaNao`, `ranking`, `bancadaDesligada`, `planoKade`, `missaoPede`, `resultadoRenuncia`, `resultadoPoupou`, `diario`, `naveDrone`.
+- Fotos novas: `resultado`, `resultadoFalha`, `ferroVida`, `rosaAindaNao`, `ranking`, `bancadaDesligada`, `planoKade`, `missaoPede`, `resultadoRenuncia`, `resultadoPoupou`, `diario`, `naveDrone`, `clareira`, `clareiraSenta`, `clareiraLuz`.
 - **Quem pede clemência** (`e.pediu`): `atualizarInimigo` e `atualizarAliado` o ignoram, `miraAssistida` também; E perto poupa (`poupar`), tiro depois da carência (`pedeT`) desliga. O drone da nave é um ponto (`id: "drone"`, `robo: true`) que segue `NV.robo` e não bloqueia o jogador.
 - Cenas `?cena=…` usam `semSalvar` e texto de diálogo instantâneo; não confundir com o fluxo normal. Cenas da nave: `nave`, `naveGente`, `naveConversa`, `naveConversaFerro`, `naveComando`, `naveOficina`, `naveHangar`, `naveMenu`, `naveEspelho`.
 - Conversa ao vivo: o mouse travado impede clicar nas respostas (`falarCom` solta o pointer lock); Enter e Espaço já ativam o botão em foco, então só `E` e `1/2/3` têm tratamento próprio (senão clica duas vezes).

@@ -4,7 +4,7 @@ let src = fs.readFileSync(process.argv[2], "utf8").split("<script>")[1].split("<
 // expõe internos numa cópia temporária
 const fim = src.lastIndexOf("})();");
 src = src.slice(0, fim) +
-  "window.__t = { get S(){return S}, get M(){return M}, get tela(){return tela}, trocar, chamarRosa, irPara, iniciarMissao, comecarMissao, teclas, mouse, fimMissao, mostrarResultado," +
+  "window.__t = { get S(){return S}, get M(){return M}, get tela(){return tela}, trocar, chamarRosa, iniciarClareira, comecarClareira, tocarNoMundo, segurar, largar, get CL(){return CL}, irPara, iniciarMissao, comecarMissao, teclas, mouse, fimMissao, mostrarResultado," +
   " get NV(){return NV}, MAPA_NAVE, proximoPasso, usarPonto, renderRanking, renderPlano, renderBancada, renderNave, iniciarRosa, rMostrar, NOS, fMostrar, NOS_F, PORTA, usarHab, usarEquip, trocar, gerarHalvard, matar, joy, rosaDecide, aplicarPartilha, responderRetorno, falaEco, ferroVidaPendente, ferroQuer, implAtivo, alternarImplante, organico, acertar, pedir, poupar, passoDiario, responderDiario, nomearPoupado, nomearDrone, iniciarDrone, falarCom, fimDialogo };\n" + src.slice(fim);
 
 const noop = () => {};
@@ -371,6 +371,24 @@ for (const p of planos) for (const r of ["forte", "matar", "morrer"]) {
   T.S.confianca = 5; T.S.rosaExplicar = true; T.S.noite = false; T.irPara("rosa"); T.iniciarRosa();
   console.log("avesso e a pessoa decide OK");
   T.S.rosaExplicar = false; T.S.ultimaPartilha = null; T.irPara("nave");
+}
+{
+  const falha = (m) => { throw new Error("cena da clareira: " + m); };
+  const andar = (s) => { for (let i = 0; i < s * 62; i++) passo(); };
+  const nova = () => { T.iniciarClareira(); passo(); T.comecarClareira(); return T.CL; };
+  T.S.avesso = {};
+  let C = nova(); andar(20); if (C.fase !== "espera") falha("a clareira veio cedo demais");
+  andar(22); if (C.fase !== "luz") falha("esperando 40 s a clareira deveria vir");
+  andar(14); if (C.luz < 1) falha("a luz não entrou");
+  C = nova(); andar(20); T.tocarNoMundo(); if (C.espera !== 0 || !C.senta) falha("o primeiro toque deveria recomeçar a contagem");
+  T.tocarNoMundo(); if (C.fim) falha("o mesmo susto não pode contar duas vezes");
+  andar(6); T.tocarNoMundo(); if (C.fim !== "heranca") falha("o segundo toque deveria levar à Herança");
+  C = nova(); T.segurar("1"); andar(1); T.largar(true); andar(4); if (C.fim || C.toques !== 1) falha("soltar antes de 3 s conta como um toque e não fecha");
+  T.segurar("1"); andar(4); if (C.fim !== "trono") falha("segurar 1 deveria dar o Trono");
+  C = nova(); T.segurar("2"); andar(4); if (C.fim !== "apagao") falha("segurar 2 deveria dar o Apagão");
+  C = nova(); C.pausa = true; andar(60); if (C.fase !== "espera" || C.espera !== 0) falha("pausado, a contagem deveria congelar");
+  console.log("cena da clareira OK");
+  T.irPara("nave");
 }
 console.log("missões:", JSON.stringify(resumo), "| nêmesis derrubados:", totalNemMortos, "de", rodadas);
 console.log("TESTE CONCLUÍDO SEM EXCEÇÕES");

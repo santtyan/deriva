@@ -202,6 +202,24 @@
   #hDica { position: absolute; left: 0; right: 0; top: 62%; text-align: center; color: var(--ocre); text-shadow: 0 1px 0 #000; font-weight: 600; }
   .tela.on.painelMissao { display: grid; place-items: center; text-align: center; background: rgba(10, 8, 5, .84); }
   .painelMissao p { margin: .35em 0; }
+  /* cena de teste: a clareira (a interface some peça por peça) */
+  #clareira { position: absolute; inset: 0; pointer-events: none; z-index: 3; font-size: clamp(11px, 1.7cqw, 24px); }
+  #clareira[hidden], #clareira [hidden] { display: none; }
+  #clareira .peca { position: absolute; transition: opacity 2s; }
+  #clareira .foi { opacity: 0; }
+  #clareira .foi button { pointer-events: none; }
+  #clMira { left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 1.4em; color: #fff; }
+  #clVida { left: 2.5cqw; bottom: 3cqh; color: #ff6b81; letter-spacing: .1em; }
+  #clTime { left: 2.5cqw; top: 3cqh; background: rgba(0,0,0,.55); padding: .3em .7em; }
+  #clAr { right: 2.5cqw; top: 3cqh; background: rgba(0,0,0,.55); padding: .3em .7em; color: #4fd1ff; font-weight: 700; }
+  #clOferta { left: 0; right: 0; top: 68%; display: flex; gap: .8em; justify-content: center; }
+  #clOferta button { pointer-events: auto; touch-action: none; border: 2px solid rgba(255,255,255,.5); color: #fff; font: inherit; padding: .6em 1em;
+    background: linear-gradient(90deg, rgba(242,166,90,.85) var(--p, 0%), rgba(20,15,26,.75) var(--p, 0%)); }
+  #clTexto { position: absolute; left: 8%; right: 8%; bottom: 14cqh; text-align: center; color: #fff; text-shadow: 0 1px 2px #000; }
+  #clSair { position: absolute; right: 2.5cqw; bottom: 3cqh; pointer-events: auto; background: none; border: 0; color: rgba(255,255,255,.55); font: inherit; }
+  #clCartao, #clFim { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; padding: 1em 10%;
+    background: rgba(10, 8, 5, .86); pointer-events: auto; z-index: 2; }
+  #jogo.clareira #tDash, #jogo.clareira #tE, #jogo.clareira #tQ, #jogo.clareira #tR, #jogo.clareira #tF, #jogo.clareira.semArma #tTiro { display: none; }
   /* controles de toque (celular) */
   #toque { position: absolute; inset: 0; touch-action: none; }
   #zMov { position: absolute; left: 0; top: 0; bottom: 0; width: 45%; }
@@ -315,6 +333,26 @@
       <div id="hDica"></div>
       <div id="hNaveInfo"><span id="hNaveT"></span><button id="hMenu" type="button">≡ Menu <kbd>M</kbd></button></div>
       <div id="hRadio" hidden><b id="hRadioQuem"></b> <span id="hRadioTxt"></span></div>
+    </div>
+
+    <!-- CENA DE TESTE: A CLAREIRA (demo.html?cena=clareira) -->
+    <div id="clareira" hidden>
+      <div id="clMira" class="peca">+</div>
+      <div id="clVida" class="peca">♥♥♥♥♥</div>
+      <div id="clTime" class="peca">Caio · Rosa · Ferro</div>
+      <div id="clAr" class="peca">AR 31%</div>
+      <div id="clOferta" class="peca">
+        <button type="button" id="clPegar">Segure <span class="soTeclado">1 </span>para pegar o enxame</button>
+        <button type="button" id="clTravar">Segure <span class="soTeclado">2 </span>para travar o enxame</button>
+      </div>
+      <div id="clTexto"></div>
+      <button type="button" id="clSair" data-ir="nave" hidden>Voltar à nave</button>
+      <div id="clCartao">
+        <h2>O Último Corredor</h2>
+        <p>O Crasso caiu. O enxame que cobre o Sol está sem dono, esperando uma ordem.</p>
+        <button type="button" class="btn grande" id="clComecar">Começar</button>
+      </div>
+      <div id="clFim" hidden><h2 id="clFimT"></h2><p id="clFimP"></p><div class="acoes" style="justify-content:center"><button type="button" class="btn" id="clDeNovo">Jogar a cena de novo</button><button type="button" class="btn sec" data-ir="nave">Ir para a nave</button></div></div>
     </div>
 
     <!-- CONTROLES DE TOQUE -->
@@ -526,8 +564,10 @@
     document.querySelectorAll(".tela").forEach((t) => t.classList.toggle("on", t.id === "t-" + secao && id !== "nave"));
     $("hud").hidden = id !== "missao" && id !== "nave";
     $("hud").classList.toggle("nave", id === "nave");
+    $("clareira").hidden = id !== "clareira"; $("jogo").classList.toggle("clareira", id === "clareira");
     $("jogo").classList.toggle("mirando", id === "missao" || id === "nave");
     $("jogo").classList.toggle("naveAndar", id === "nave");
+    if (id === "clareira") $("toque").hidden = true;
     if (id !== "missao" && id !== "nave") { mouse.down = false; try { if (document.exitPointerLock && document.pointerLockElement) document.exitPointerLock(); } catch (e) { /* nada */ } }
     if (id === "criacao") renderCriacao();
     if (id === "nave") entrarNave(anterior);
@@ -979,7 +1019,7 @@
 
   let M = null;                    // estado da missão
   let NV = null;                   // mundo da nave (andar pela Vagalume); guarda a posição ao entrar em outras telas
-  const mundo = () => (tela === "nave" ? NV : M);   // o mapa ativo: a nave quando se anda por ela, senão a missão
+  const mundo = () => (tela === "nave" ? NV : tela === "clareira" ? CL : M);   // o mapa ativo: a nave quando se anda por ela, senão a missão
   const teclas = {}, mouse = { down: false };
   let travado = false;
   const zbuf = new Float32Array(W).fill(99);
@@ -1218,6 +1258,7 @@
       if (k === " " || k === "tab" || k.startsWith("arrow")) e.preventDefault();
       if (k === "m" && !e.repeat) { teclas[k] = false; irPara("menu"); return; }
     }
+    if (tela === "clareira") { teclaClareira(e, k); return; }
     if (tela === "missao") {
       if (k === " " || k === "tab" || k.startsWith("arrow")) e.preventDefault();
       if (M && M.estado === "intro" && k === "enter") comecarMissao();
@@ -1230,9 +1271,11 @@
     }
     teclas[k] = true;
   });
-  addEventListener("keyup", (e) => { teclas[e.key.toLowerCase()] = false; });
-  addEventListener("blur", () => { for (const k in teclas) teclas[k] = false; mouse.down = false; });
+  addEventListener("keyup", (e) => { const k = e.key.toLowerCase(); teclas[k] = false; if (tela === "clareira" && (k === "1" || k === "2")) largar(true); });
+  addEventListener("blur", () => { for (const k in teclas) teclas[k] = false; mouse.down = false; if (CL) { CL.pausa = true; largar(); } });
+  addEventListener("focus", () => { if (CL) CL.pausa = false; });
   cv.addEventListener("mousedown", () => {
+    if (tela === "clareira") { if (CL) CL.pausa = false; tocarNoMundo(); return; }
     if (tela === "nave") { if (!travado && !(NV && NV.dialogo)) pedirMouse(); return; }
     if (tela !== "missao" || !M || M.estado !== "jogando") return;
     if (!travado) pedirMouse();
@@ -1241,6 +1284,7 @@
   addEventListener("mouseup", () => { mouse.down = false; });
   cv.addEventListener("contextmenu", (e) => e.preventDefault());
   addEventListener("mousemove", (e) => {
+    if (tela === "clareira") { if (CL && CL.comecou) CL.jog.ang += (e.movementX || 0) * 0.0022; return; }   // olhar em volta não conta como tocar
     if (tela === "nave" && NV && travado) { NV.jog.ang += e.movementX * 0.0022; return; }
     if (tela !== "missao" || !M || M.estado !== "jogando") return;
     if (travado) M.jog.ang += e.movementX * 0.0022;
@@ -1280,7 +1324,7 @@
   });
   zOlhar.addEventListener("pointermove", (e) => {
     if (!olhar || e.pointerId !== olhar.id) return;
-    const alvo = tela === "nave" && NV ? NV.jog : (M && M.estado === "jogando" ? M.jog : null);
+    const alvo = tela === "clareira" && CL ? CL.jog : tela === "nave" && NV ? NV.jog : (M && M.estado === "jogando" ? M.jog : null);
     if (!alvo) return;
     alvo.ang += (e.clientX - olhar.x) * 0.0075; olhar.x = e.clientX;
   });
@@ -1293,6 +1337,7 @@
       e.preventDefault();
       try { b.setPointerCapture(e.pointerId); } catch (_) { /* nada */ }
       if ((M && M.estado === "jogando" && tela === "missao") || tela === "nave") apertar();
+      if (tela === "clareira") tocarNoMundo();
       b.classList.add("ap");
     });
     const fim = () => { if (soltar) soltar(); b.classList.remove("ap"); };
@@ -2434,6 +2479,162 @@
   }
 
   // =====================================================================
+  //  CENA DE TESTE: A CLAREIRA (GDD 6.4). Esperar não é um botão.
+  // =====================================================================
+  const MAPA_CLAREIRA = [
+    "111111111",
+    "1.......1",
+    "1.......1",
+    "1.......1",
+    "1.......1",
+    "1.......1",
+    "1.......1",
+    "1.......1",
+    "111111111",
+  ];
+  const CL_ESPERA = 40, CL_SEGURAR = 3, CL_LUZ = 12;
+  const CL_PECAS = [["clMira", 6], ["clVida", 12], ["clTime", 18], ["clOferta", 26], ["clAr", 33]];   // o contador de ar é o último
+  let CL = null;
+  function iniciarClareira() {
+    CL = {
+      mapa: MAPA_CLAREIRA.map((r) => r.split("")),
+      jog: { x: 2.0, y: 4.5, ang: 0 },
+      gente: [{ id: "rosa", x: 5.4, y: 2.6 }, { id: "ferro", x: 5.8, y: 6.4 }],
+      comecou: false, fase: "espera", espera: 0, toques: 0, volta: 0, luz: 0, segura: null, seguro: 0,
+      pausa: false, joyAntes: false, senta: false, fim: null, depois: 0,
+    };
+    for (const k in teclas) teclas[k] = false;
+    mouse.down = false; soltarJoy(); olhar = null;
+    $("clCartao").hidden = false; $("clFim").hidden = true; $("clSair").hidden = true; $("clTexto").textContent = "";
+    $("jogo").classList.remove("semArma");
+    pecas(0); barra();
+    irPara("clareira");
+  }
+  function comecarClareira() { if (CL) { CL.comecou = true; CL.pausa = false; $("clCartao").hidden = true; } }
+  function pecas(t) { for (const [id, quando] of CL_PECAS) $(id).classList.toggle("foi", t >= quando); }
+  function barra() {
+    for (const [id, n] of [["clPegar", "1"], ["clTravar", "2"]]) $(id).style.background = CL && CL.segura === n
+      ? "linear-gradient(90deg, rgba(242,166,90,.85) " + Math.round(CL.seguro / CL_SEGURAR * 100) + "%, rgba(20,15,26,.75) 0)" : "";
+  }
+  // um "toque" é qualquer gesto no mundo: andar, atirar, apertar tecla. Olhar em volta não conta.
+  function tocarNoMundo() {
+    if (!CL || !CL.comecou || CL.fase !== "espera") return;
+    if (CL.volta > 2) return;                        // os toques do mesmo susto contam uma vez só
+    CL.toques++;
+    if (CL.toques >= 2) { fecharClareira(S.avesso.ferro ? "apagao" : "heranca"); return; }
+    CL.espera = 0; CL.volta = 5; CL.senta = true; pecas(0);
+    Object.assign(CL.gente[0], { x: CL.jog.x + 1.4 * Math.cos(CL.jog.ang + 0.5), y: CL.jog.y + 1.4 * Math.sin(CL.jog.ang + 0.5) });
+    if (!livre(CL.gente[0].x, CL.gente[0].y, 0.15)) Object.assign(CL.gente[0], { x: CL.jog.x, y: clamp(CL.jog.y - 0.8, 1.2, 7.8) });
+    $("clTexto").textContent = "Rosa senta ao seu lado. Não fala nada.";
+  }
+  function teclaClareira(e, k) {
+    if (k === " " || k === "tab" || k.startsWith("arrow")) e.preventDefault();
+    if (!CL) return;
+    if (!CL.comecou) { if (k === "enter" && !e.repeat) { e.preventDefault(); comecarClareira(); } return; }
+    if (["escape", "p", "alt", "meta", "control", "shift", "tab", "altgraph", "capslock", "printscreen"].includes(k) || /^f\d+$/.test(k)) {
+      if (k === "p" && !e.repeat) CL.pausa = !CL.pausa;
+      return;
+    }
+    CL.pausa = false;
+    if (k.startsWith("arrow")) { teclas[k] = k === "arrowleft" || k === "arrowright"; if (teclas[k]) return; }   // setas de lado só olham
+    teclas[k] = true;
+    if (e.repeat) return;
+    if (k === "1" || k === "2") segurar(k);           // segurar é escolher; só conta como toque se soltar antes da hora
+    else tocarNoMundo();
+  }
+  function segurar(n) { if (CL && CL.comecou && CL.fase === "espera") { CL.segura = n; CL.seguro = 0; } }
+  function largar(cedo) { if (CL && CL.segura) { CL.segura = null; CL.seguro = 0; barra(); if (cedo) tocarNoMundo(); } }
+  const CL_FINAIS = {
+    trono: ["O Trono", "O enxame é seu. A luz de Cápua-4 acende quando você manda, e só quando você manda."],
+    apagao: ["O Apagão", "O enxame para. Ninguém mais manda no Sol, e as colônias ficam no escuro que isso custa."],
+    heranca: ["A Herança", "Ninguém vem. Os androides assumem o cuidado do enxame. É o fim mais comum de quem tentou fazer tudo certo."],
+  };
+  function fecharClareira(qual) {
+    CL.fim = qual; CL.fase = "fim"; largar(); pecas(999);
+    $("clTexto").textContent = "";
+    $("clFimT").textContent = CL_FINAIS[qual][0]; $("clFimP").textContent = CL_FINAIS[qual][1];
+    $("clFim").hidden = false;
+  }
+  function atualizarClareira(dt) {
+    if (!CL.comecou || CL.pausa || CL.fase === "fim") return;
+    const p = CL.jog;
+    p.ang += ((teclas["arrowright"] ? 1 : 0) - (teclas["arrowleft"] ? 1 : 0)) * 2.4 * dt;
+    const andaJoy = joy.ativo && Math.hypot(joy.x, joy.y) > 0.15;
+    if (andaJoy && !CL.joyAntes) tocarNoMundo();
+    CL.joyAntes = andaJoy;
+    let fr = (teclas["w"] || teclas["arrowup"] ? 1 : 0) - (teclas["s"] || teclas["arrowdown"] ? 1 : 0), la = (teclas["d"] ? 1 : 0) - (teclas["a"] ? 1 : 0);
+    if (andaJoy) { fr = -joy.y; la = joy.x; }
+    if (CL.fase === "fim") return;                   // o segundo toque pode ter acabado de fechar a cena
+    if (fr || la) { const n = Math.max(1, Math.hypot(fr, la)), dx = Math.cos(p.ang), dy = Math.sin(p.ang); mover(p, (fr * dx - la * dy) / n * 2.4 * dt, (fr * dy + la * dx) / n * 2.4 * dt, 0.2); }
+    if (CL.fase === "espera") {
+      if (CL.segura) {
+        CL.seguro += dt; barra();
+        if (CL.seguro >= CL_SEGURAR) fecharClareira(CL.segura === "1" ? "trono" : "apagao");
+        return;
+      }
+      if (CL.volta > 0) { CL.volta -= dt; if (CL.volta <= 0) $("clTexto").textContent = ""; }
+      CL.espera += dt; pecas(CL.espera);
+      $("clAr").textContent = "AR " + Math.max(9, Math.round(31 - CL.espera / 2)) + "%";
+      if (CL.espera >= CL_ESPERA) { CL.fase = "luz"; $("clTexto").textContent = ""; $("jogo").classList.add("semArma"); pecas(999); }
+    } else {
+      CL.luz = Math.min(1, CL.luz + dt / CL_LUZ);
+      if (CL.luz >= 1) { CL.depois += dt; if (CL.depois > 15) $("clSair").hidden = false; }   // sem texto: só, bem depois, uma saída discreta
+    }
+  }
+  function renderClareira() {
+    const p = CL.jog, luz = CL.luz;
+    g.drawImage(fundoMissao, 0, 0);
+    desenharParedes(p);
+    const { proj, colunas } = projetor(p);
+    // a parede de Cápua-4 (a leste): onde o raio bate nela, a luz entra devagar
+    const dirX = Math.cos(p.ang), dirY = Math.sin(p.ang), plX = -dirY * PL, plY = dirX * PL;
+    if (luz > 0) {
+      for (let x = 0; x < W; x++) {
+        const cam = 2 * x / W - 1, rx = dirX + plX * cam, ry = dirY + plY * cam, t = (8 - p.x) / rx;
+        if (rx <= 0 || t > zbuf[x] + 0.05) continue;
+        const yb = p.y + ry * t, forca = luz * Math.max(0, 1 - Math.abs(yb - 4.5) / (0.6 + luz * 3.4));
+        const alt = Math.min(H * 3, ESC / t);
+        g.fillStyle = `rgba(255,226,160,${forca * 0.92})`; g.fillRect(x, Math.floor(H / 2 - alt / 2), 1, Math.ceil(alt));
+        g.fillStyle = `rgba(255,226,160,${forca * 0.25})`; g.fillRect(x, Math.floor(H / 2 + alt / 2), 1, H);
+      }
+    }
+    // o nome riscado, preso à parede
+    const centro = proj(8, 4.5);
+    if (luz > 0.25 && centro.ty > 0.3) {
+      const sx = Math.round(W / 2 * (1 + centro.tx / centro.ty)), tam = Math.min(52, Math.round(ESC / centro.ty * 0.24));
+      if (sx > 0 && sx < W && centro.ty <= zbuf[sx] + 0.1) {
+        g.globalAlpha = Math.min(1, (luz - 0.25) * 2); g.fillStyle = "#3a2410"; g.textAlign = "center";
+        g.font = "italic bold " + tam + "px serif"; g.fillText(S.perfil.nome, sx, H / 2 + tam / 3);
+        g.fillRect(sx - tam, H / 2 + tam / 2, tam * 2, 1); g.globalAlpha = 1;
+      }
+    }
+    // a tripulação está ali e ninguém fala
+    const lista = CL.gente.map((m) => ({ m, ...proj(m.x, m.y) })).filter((it) => it.ty > 0.25).sort((a, b) => b.ty - a.ty);
+    for (const it of lista) {
+      const sentada = CL.senta && it.m.id === "rosa";
+      let spr = sprPessoa(visualAliado(it.m.id), "f", false, false, false, "aliado");
+      if (sentada) {                                   // sentada: só a parte de cima do corpo, apoiada no chão
+        const c = document.createElement("canvas"); c.width = spr.width; c.height = Math.round(spr.height * 0.66);
+        c.getContext("2d").drawImage(spr, 0, 0); spr = c;
+      }
+      colunas(spr, it, sentada ? 0.41 : it.m.id === "ferro" ? 0.66 : 0.62, 0);
+    }
+    if (luz > 0) { g.fillStyle = `rgba(255,226,160,${luz * 0.12})`; g.fillRect(0, 0, W, H); }
+    // a arma: some junto com a interface e não volta
+    if (CL.fase === "espera" && CL.espera < CL_PECAS[0][1]) {
+      g.fillStyle = "#39404f"; g.fillRect(W / 2 + 34, H - 38, 10, 30); g.fillStyle = "#59647c"; g.fillRect(W / 2 + 35, H - 38, 3, 30);
+      g.fillStyle = visualAliado("kai").pele; g.fillRect(W / 2 + 32, H - 18, 14, 7);
+    }
+  }
+  $("clComecar").addEventListener("click", comecarClareira);
+  $("clDeNovo").addEventListener("click", iniciarClareira);
+  for (const [id, n] of [["clPegar", "1"], ["clTravar", "2"]]) {
+    const b = $(id);
+    b.addEventListener("pointerdown", (e) => { e.preventDefault(); if (CL) CL.pausa = false; segurar(n); });
+    for (const ev of ["pointerup", "pointercancel", "pointerleave"]) b.addEventListener(ev, () => largar(true));
+  }
+
+  // =====================================================================
   //  LOOP E INÍCIO
   // =====================================================================
   let ultimo = performance.now();
@@ -2442,6 +2643,7 @@
     if (tela === "missao" && M) { atualizarMissao(dt); renderMissao(); hudMissao(); }
     else if (tela === "nave" && NV) { atualizarNave(dt); if (tela === "nave") { renderNave3D(); hudNave(); } }
     else if (tela === "resultado" && M) renderMissao();
+    else if (tela === "clareira" && CL) { atualizarClareira(dt); renderClareira(); $("toque").hidden = !(toque && CL.comecou && CL.fase !== "fim"); }
     else desenharCenarioNave(dt);
     requestAnimationFrame(loop);
   }
@@ -2473,6 +2675,13 @@
   function cenaDepuracao(c) {
     semSalvar = true; S.criado = true;
     if (c === "criacao") { S.criado = false; irPara("criacao"); return; }
+    if (c.startsWith("clareira")) {
+      iniciarClareira(); if (c === "clareira") return;
+      comecarClareira();
+      if (c === "clareiraSenta") { tocarNoMundo(); CL.pausa = true; atualizarClareira(0); }
+      else if (c === "clareiraLuz") { CL.fase = "luz"; CL.luz = 1; CL.pausa = true; CL.jog.x = 3.6; $("jogo").classList.add("semArma"); pecas(999); }
+      return;
+    }
     if (c === "nave" || c === "naveAndar") { S.assaltos = 1; irPara("nave"); Object.assign(NV.jog, { x: 20.5, y: 6.3, ang: -Math.PI / 2 }); NV.radioAtual = null; return; }
     if (c === "naveComando") { irPara("nave"); Object.assign(NV.jog, { x: 12.0, y: 4.7, ang: -Math.PI / 2 }); NV.radioAtual = null; return; }
     if (c === "naveOficina") { S.assaltos = 1; S.implantes = { derme: true }; irPara("nave"); Object.assign(NV.jog, { x: 12.0, y: 6.1, ang: Math.PI / 2 }); NV.radioAtual = null; return; }
