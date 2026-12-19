@@ -288,6 +288,7 @@
         <button class="cartao" data-ir="bancada"><b>Implantes</b><span id="nImpl"></span></button>
         <button class="cartao" data-ir="rosa"><b>Rosa</b><span id="nRosa"></span></button>
         <button class="cartao" data-ir="ferro"><b>Ferro</b><span id="nFerro"></span></button>
+        <button class="cartao" id="nClareira"><b>O Último Corredor</b><span>cena de teste do fim, fora da história</span></button>
       </div>
     </section>
 
@@ -2626,6 +2627,7 @@
       g.fillStyle = visualAliado("kai").pele; g.fillRect(W / 2 + 32, H - 18, 14, 7);
     }
   }
+  $("nClareira").addEventListener("click", iniciarClareira);
   $("clComecar").addEventListener("click", comecarClareira);
   $("clDeNovo").addEventListener("click", iniciarClareira);
   for (const [id, n] of [["clPegar", "1"], ["clTravar", "2"]]) {
