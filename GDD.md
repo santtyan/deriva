@@ -110,7 +110,7 @@ Ideias de filosofia usadas **só como lente para escrever as vozes**. Nenhum aut
 | **A pergunta não se sustenta** | Nagarjuna (recusa as quatro posições: o mundo tem fim, não tem, as duas, nenhuma; tudo depende de outra coisa) | Dissolver a pergunta em vez de responder |
 | **O fim do humano é etapa** (só antagonista) | Nick Land tardio (o tecnocapital acelera rumo a uma inteligência que escapa do humano) | A humanidade como meio; "é inevitável" no grau máximo |
 
-**Vozes do jogo:** cada lente vive num personagem, com enredo, mecânica e um contrato de comportamento ("Age assim"), no **elenco filosófico (seção 6.1)**. **A composição atual da tripulação está na seção 6** (a nave é só de quem assalta); o resumo a seguir é das fusões de 2026-12-18 e 2026-12-19: **tripulantes no ato 1** (Rosa: Srinivasan; Ferro: Heidegger, estoicos tardios, Abhinavagupta, Fichte tardio e Ubuntu; Tomás Andrade: feministas e Marx tardio; Iara: Deleuze e Spinoza; Irmã Dalva: Aquino, Aristóteles, Fanon e Husserl tardios), **a ECO** (Whitehead e Ibn Arabi) e o drone, **3 que podem entrar depois** (Clara: Platão, Plotino tardio e Damáscio tardio; Bento: taoísmo clássico, Nagarjuna, Eckhart e Schopenhauer tardio; Hino: Hölderlin), **2 coadjuvantes** (Celeste: taoísmo tardio; Embaixadora Iolanda: Kant tardio) e **4 antagonistas** (Crasso: Nick Land tardio; Arconte Velasco: Proclo e Hegel; Íris Vidal: Nietzsche; a Prima: Schelling tardio). O Caio não tem lente fixa. Nenhuma voz é a "certa". **Atenção:** em 2026-12-19 o usuário redistribuiu as lentes da tripulação; as tabelas da seção 6.1 prevalecem sobre este resumo.
+**Vozes do jogo:** cada lente vive num personagem, com enredo, mecânica e um contrato de comportamento ("Age assim"), no **elenco filosófico (seção 6.1)**. **A composição atual da tripulação está na seção 6** (a nave é só de quem assalta); o resumo a seguir é das fusões de 2026-12-18 e 2026-12-19: **tripulantes no ato 1** (Rosa: Srinivasan; Ferro: Heidegger, estoicos tardios, Abhinavagupta, Fichte tardio e Ubuntu; Tomás Andrade: feministas e Marx tardio; Iara: Deleuze e Spinoza; Irmã Dalva: Aquino, Aristóteles, Fanon e Husserl tardios), **a ECO** (Whitehead e Ibn Arabi) e o drone, **3 que podem entrar depois** (Clara: Platão, Plotino tardio e Damáscio tardio; Bento: taoísmo clássico, Nagarjuna, Eckhart e Schopenhauer tardio; Hino: Hölderlin), **2 coadjuvantes** (Celeste: taoísmo tardio; Embaixadora Iolanda: Kant tardio) e **4 antagonistas** (Crasso: Nick Land tardio; Arconte Velasco: Proclo e Hegel; Íris Vidal: Nietzsche; a Prima: Schelling tardio). O Caio começa em Camus tardio e muda conforme o jogador (seção 6). Nenhuma voz é a "certa". **Atenção:** em 2026-12-19 o usuário redistribuiu as lentes da tripulação; as tabelas da seção 6.1 prevalecem sobre este resumo.
 
 - **O enxame de Dyson** (se adotado): é a "armação" da técnica em escala de estrela, tudo virando estoque de energia.
 - **Migrar todos para máquinas**, como o Diretor oferece, pode ser lido de duas maneiras que o jogador percebe por conta própria, sem ninguém dizer: como fugir da morte própria em vez de vencê-la, ou como esquecer o que se é sem notar.
@@ -219,7 +219,7 @@ A **espinha em atos ainda não está escrita** (falta: o que dá a partida ao pr
 - **O enxame vira pessoal:** a sombra que você combate no fim é a que apagou a sua infância.
 
 **Cuidados**
-- O **Caio continua sem lente fixa**: o ser-para-a-morte é o evento que o põe no mundo, não a filosofia dele.
+- O ser-para-a-morte é o evento que põe o Caio no mundo; a filosofia do adulto vem depois (Camus e Heidegger tardios, seção 6).
 - É o **Heidegger da fase inicial** (*Ser e Tempo*), não o tardio já usado no GDD; do autor fica só o conceito (regra das ideologias odiosas, seção 1.4).
 - **Criança em perigo:** perigo, frio e medo; **nenhuma morte de criança mostrada, nenhum ferimento explícito**.
 - **Demo:** prólogo curto; dá para fazer como um quarto escuro no motor de raycasting que já existe (próximos passos).
@@ -385,6 +385,33 @@ Recusar mantém os cinco finais abertos, e cada uma recebe o "não" do seu jeito
 
 - **O que liga a cidade aos golpes:** a Dalva quer os laudos que assinou, o Bento tem a horta ameaçada e o Hino precisa de provas para pôr no ar.
 - **Motivo e segredo se ligam** (quando o cofre abre, o segredo aparece), **os limites brigam na hora do golpe**, e **o motivo pode acabar antes do jogo** (se Lia sai livre, por que a Rosa fica? É o arco dela). Várias fés condenam roubar: cada um precisa se justificar.
+
+**Filosofia, fé e arte de cada jogável** [decisão do usuário em 2026-12-19]
+
+| Quem | Filosofia | Fé ou não | Arte |
+|---|---|---|---|
+| Caio | Camus e Heidegger tardios, a partir da contradição do chefe de família | Criado na fé do pai, hoje não sabe | Risca nomes e desenhos nas paredes |
+| Rosa | Srinivasan, Abhinavagupta, Hölderlin | Hindu | Canta na cabine quando acha que ninguém ouve |
+| Aço (Ferro) | Platão, Plotino, Proclo, Damáscio | A dos filósofos | Compõe hinos ao Sol, contando as sílabas |
+| Tomás | Marx, Fanon, Husserl | Ateu | Marcenaria com sucata: a mesa da nave é dele |
+| Iara | Deleuze, Espinosa, Nietzsche | Ateia | Dança, sem repetir um passo |
+| Clara | Estoicos, Kant, Edith Stein | Católica em formação | Desenha rostos às escondidas, tentando lembrar o da criança que ficou no lugar dela |
+
+- **A arte é onde o segredo vaza** antes da missão de lealdade (alguém vê o desenho e pergunta quem é), **se acumula na nave** (cuidado com a casa) e **não dá bônus de atributo**.
+
+**O arco do Caio: três momentos**
+1. **A contradição** (o chefe de família): cuida da própria gente fazendo o que não conta, e o pânico traz o contador de ar.
+2. **A revolta com limite** (Camus: *O Homem Revoltado*, "eu me revolto, logo somos"; o pensamento do meio-dia; *O Primeiro Homem*, a volta à infância atrás do pai): de "eu" a "nós".
+3. **Soltar** (Heidegger tardio): depois de se revoltar, deixar ser; é o gesto da clareira.
+
+| Se o jogador... | O Caio passa a... | Sinal |
+|---|---|---|
+| Poupa, divide e recusa matar | Permanecer na revolta com limite | "A gente" volta a ser dito, agora por escolha |
+| Fica com tudo e passa por cima | Achar que o fim justifica tudo (o risco do Trono) | "Eu faço por vocês" |
+| Deixa, espera e abre mão | Soltar | Fala menos |
+| Foge e evita responder | Viver com o que não fez | Desenha e apaga |
+
+- **Sem medidor nem nome na tela:** a mudança aparece nas falas e nos desenhos da parede. O ponto de partida não tranca nada: qualquer caminho chega a qualquer final, se o jogador fizer o que o final pede. Leituras de memória, a conferir.
 
 **O que cada um faz no assalto** [decisão do usuário em 2026-12-19: **todos jogáveis**, menos a ECO]
 
@@ -804,7 +831,7 @@ Alguns mecanismos nasceram de um personagem, mas valem para **todo mundo**. O us
 | **O eterno retorno como teste** (*A Gaia Ciência* §341) | Depois de cada momento grande, a pergunta **"Faria tudo de novo?"**: Sim ou Não, guardada, **sem nota** e sem efeito numérico; a ECO e o Hino a citam depois | Resultado do assalto, missões de lealdade, finais |
 | **Amor fati contra ressentimento** (*Genealogia da Moral*, *Ecce Homo*) | Etiqueta do motor de reações: **afirmar** o que aconteceu contra **reagir com rancor**. O nêmesis com rancor é ressentimento; a Íris nunca o tem; o Ferro vai de um ao outro | Motor de reações, nêmesis, Íris, Ferro |
 | **Perspectivismo** (*Genealogia da Moral*, III.12) | A visão do alto mostra a **mesma missão contada por personagens diferentes**; liga com a virada de ponto de vista do ato 3 | Resultado, ato 3 |
-| **Torna-te quem tu és** (*Ecce Homo*) | Os arcos e o Caio sem lente fixa: você se torna quem é pelas escolhas | Arcos, o Caio |
+| **Torna-te quem tu és** (*Ecce Homo*) | Os arcos e o Caio, que parte de uma lente e muda: você se torna quem é pelas escolhas | Arcos, o Caio |
 | **O que não me mata me fortalece** (*Crepúsculo dos Ídolos*) | Quem sobrevive a um quase-fim ou à irrupção do próprio avesso ganha um traço; funde com a **virada** do Hino (quem sobra de pé fica mais forte) | Missão final, Hino |
 
 - **Personagens:** Íris (já: volta sempre e ama cada derrota); Iara (o Nietzsche lido por Deleuze: afirmar); Rosa (raiva justa que age contra ressentimento que só reage); Ferro (amor fati lido junto de Heidegger); Crasso (o niilismo, em que nada vale nada).
