@@ -110,7 +110,7 @@ Ideias de filosofia usadas **só como lente para escrever as vozes**. Nenhum aut
 | **A pergunta não se sustenta** | Nagarjuna (recusa as quatro posições: o mundo tem fim, não tem, as duas, nenhuma; tudo depende de outra coisa) | Dissolver a pergunta em vez de responder |
 | **O fim do humano é etapa** (só antagonista) | Nick Land tardio (o tecnocapital acelera rumo a uma inteligência que escapa do humano) | A humanidade como meio; "é inevitável" no grau máximo |
 
-**Vozes do jogo:** cada lente vive num personagem, com enredo, mecânica e um contrato de comportamento ("Age assim"), no **elenco filosófico (seção 6.1)**. Depois das fusões de 2026-12-18 e 2026-12-19: **núcleo de 5 tripulantes no ato 1** (Rosa: Srinivasan; Ferro: Heidegger, estoicos tardios, Abhinavagupta, Fichte tardio e Ubuntu; Tomás Andrade: feministas e Marx tardio; Iara: Deleuze e Spinoza; Irmã Dalva: Aquino, Aristóteles, Fanon e Husserl tardios), **a ECO** (Whitehead e Ibn Arabi) e o drone, **3 que podem entrar depois** (Clara: Platão, Plotino tardio e Damáscio tardio; Bento: taoísmo clássico, Nagarjuna, Eckhart e Schopenhauer tardio; Hino: Hölderlin), **2 coadjuvantes** (Celeste: taoísmo tardio; Embaixadora Iolanda: Kant tardio) e **4 antagonistas** (Crasso: Nick Land tardio; Arconte Velasco: Proclo e Hegel; Íris Vidal: Nietzsche; a Prima: Schelling tardio). O Caio não tem lente fixa. Nenhuma voz é a "certa". **Atenção:** em 2026-12-19 o usuário redistribuiu as lentes da tripulação; as tabelas da seção 6.1 prevalecem sobre este resumo.
+**Vozes do jogo:** cada lente vive num personagem, com enredo, mecânica e um contrato de comportamento ("Age assim"), no **elenco filosófico (seção 6.1)**. **A composição atual da tripulação está na seção 6** (a nave é só de quem assalta); o resumo a seguir é das fusões de 2026-12-18 e 2026-12-19: **tripulantes no ato 1** (Rosa: Srinivasan; Ferro: Heidegger, estoicos tardios, Abhinavagupta, Fichte tardio e Ubuntu; Tomás Andrade: feministas e Marx tardio; Iara: Deleuze e Spinoza; Irmã Dalva: Aquino, Aristóteles, Fanon e Husserl tardios), **a ECO** (Whitehead e Ibn Arabi) e o drone, **3 que podem entrar depois** (Clara: Platão, Plotino tardio e Damáscio tardio; Bento: taoísmo clássico, Nagarjuna, Eckhart e Schopenhauer tardio; Hino: Hölderlin), **2 coadjuvantes** (Celeste: taoísmo tardio; Embaixadora Iolanda: Kant tardio) e **4 antagonistas** (Crasso: Nick Land tardio; Arconte Velasco: Proclo e Hegel; Íris Vidal: Nietzsche; a Prima: Schelling tardio). O Caio não tem lente fixa. Nenhuma voz é a "certa". **Atenção:** em 2026-12-19 o usuário redistribuiu as lentes da tripulação; as tabelas da seção 6.1 prevalecem sobre este resumo.
 
 - **O enxame de Dyson** (se adotado): é a "armação" da técnica em escala de estrela, tudo virando estoque de energia.
 - **Migrar todos para máquinas**, como o Diretor oferece, pode ser lido de duas maneiras que o jogador percebe por conta própria, sem ninguém dizer: como fugir da morte própria em vez de vencê-la, ou como esquecer o que se é sem notar.
@@ -293,7 +293,7 @@ As durações são estimativas de ritmo [proposta], para ajustar depois de testa
 - Em Confiança 6, libera a **missão de lealdade**. Completá-la torna o tripulante **Leal** (bônus em combate e assaltos, sobrevive mais fácil no final).
 - **Romance: a confiança abre a conversa, não garante o sim.** Na demo, a conversa da noite com a Rosa abre com confiança 8 e hoje sempre leva ao romance. A regra nova (lente de Srinivasan) é que **a pessoa decide pelo que ela quer** e pode recusar mesmo com confiança alta, sem que isso pareça erro do jogador nem punição. A regra vale para **todos os romances** e para todas as relações (seção 6.3). Um romance por vez. O limite continua: até o corte de cena, nunca explícito.
 - **Quando a Rosa recusa** (decisão do usuário, 2026-12-18): **antes da missão de lealdade, é "ainda não"**, por um motivo dela (não quer misturar as coisas enquanto o contrato da irmã não está quitado), e a conversa pode voltar depois. **Depois da missão, ela decide pelo que valoriza** ("Age assim": como você tratou um "não" antes, se foi cruel sem necessidade), não pela confiança. **Recusar nunca baixa a confiança; insistir baixa**, porque respeitar um "não" é algo que ela aprova. A demo já tem o caminho de amizade (`rAmizade`) para quem fica como amigo.
-- **Têm romance: só mulheres humanas, sem a Irmã Dalva** (decisão do usuário, 2026-12-19, que **substitui** a de 2026-12-18 com ECO e Ferro e a regra "só humanos" do mesmo dia): **Rosa**, **Iara** e **Clara**. Cada uma ama pela própria lente: a Rosa decide o que quer e recusa sem dever afeto; a Iara deseja sem possuir; a Clara ama sabendo que não está na mão dela guardar ninguém (e, como entra no ato 2 ou 3, esse romance começa tarde). ECO, Ferro, Lume e os outros androides e IAs **não têm romance** (a amizade e o cuidado com eles seguem). O espelho no romance vem das reações da Rosa e da Iara ao seu corpo (% orgânico) e ao que você faz com androides. Também não há romance com os homens (Tomás, Bento, Hino) nem com a Irmã Dalva.
+- **Têm romance: só mulheres humanas, sem a Irmã Dalva** (decisão do usuário, 2026-12-19, que **substitui** a de 2026-12-18 com ECO e Ferro e a regra "só humanos" do mesmo dia): **Rosa**, **Iara** e **Clara**. Cada uma ama pela própria lente: a Rosa decide o que quer e recusa sem dever afeto; a Iara deseja sem possuir; a Clara ama sabendo que não está na mão dela guardar ninguém (o romance com ela só se abre perto do fim). ECO, Ferro, Lume e os outros androides e IAs **não têm romance** (a amizade e o cuidado com eles seguem). O espelho no romance vem das reações da Rosa e da Iara ao seu corpo (% orgânico) e ao que você faz com androides. Também não há romance com os homens (Tomás, Bento, Hino) nem com a Irmã Dalva.
 - **As três seguem a lente de Srinivasan** (decisão do usuário, 2026-12-19): ela governa **como** o romance acontece, e a filosofia de cada uma continua explicando **por que** diz sim ou não. Vale para Rosa, Iara e Clara:
   - A confiança abre a conversa e não garante o sim.
   - Ninguém deve desejo, nem por favor recebido: cumprir a missão de lealdade não compra o romance.
@@ -307,7 +307,7 @@ As durações são estimativas de ritmo [proposta], para ajustar depois de testa
 | Iara | Você tenta prendê-la: pede que fique ou decide por ela | Se você a deixou ir quando ela quis |
 | Clara | É você quem manda no plano que pode custar a vida dela | Se você tratou alguém só como peça |
 
-- **Como o "ainda não" da Clara acaba** (decisão do usuário, 2026-12-19): o Caio é o capitão o jogo inteiro, então ele termina quando você deixa **a Clara escolher o próprio papel no Último Corredor**, mesmo que seja o mais perigoso. Só então a conversa abre, na véspera da missão, e ela decide.
+- **Como o "ainda não" da Clara acaba** (decisão do usuário, 2026-12-19): o Caio é o capitão o jogo inteiro, então ele termina quando você deixa **a Clara escolher o próprio papel no Último Corredor**, mesmo que seja o mais perigoso. Só então a conversa abre, na véspera da missão, e ela decide. **Com a missão de lealdade dela cumprida, ela sobrevive** ao papel que escolheu (quem cuidou dela não é castigado por respeitá-la); sem a missão, ela pode morrer.
 
 **Três romances, três pessoas muito diferentes** [decisão do usuário em 2026-12-19]
 
@@ -365,7 +365,26 @@ Recusar mantém os cinco finais abertos, e cada uma recebe o "não" do seu jeito
 - **A vida que não aconteceu:** no epílogo, mesmo na Convivência, cada uma a menciona uma única vez.
 
 - **Diálogos com 3 respostas** em geral (empática, pragmática, provocadora), sem certo/errado óbvio, e uma **4ª resposta rara** que dissolve a pergunta, só nas perguntas grandes (seção 6.2, "Conversa").
-- **Tamanho da equipe** (decisão do usuário, 2026-12-19): núcleo de 5 no ato 1 (seção 6.1), mais a ECO e o drone; até 3 entram depois conforme as escolhas; teto de 8 a bordo, mais o Caio; até 2 acompanham cada missão.
+- **A nave é de quem assalta; os outros vivem na cidade** (decisão do usuário, 2026-12-19, que **substitui** o "núcleo de 5 mais 3, teto de 8"):
+  - **Na Vagalume, desde o ato 1:** Caio, Rosa, Aço (Ferro), Tomás, Iara, Clara, e a ECO (a própria nave, que ajuda de longe), mais o drone. Até 2 acompanham o Caio em cada missão.
+  - **Em Cápua-4, a cidade:** a Irmã Dalva (enfermaria), o Bento (horta) e o Hino (rádio), além de Celeste, Iolanda, a mãe do Caio e o Guaraci. São personagens secundários: não assaltam nem vão ao Último Corredor, mantêm fé, segredo e história, e é preciso **descer até eles**.
+  - **Recrutamento:** o Caio começa quase sozinho, com a nave e a dívida, e recruta um de cada vez no ato 1; cada entrada é uma pequena história, e **a pessoa pode dizer não**.
+  - **A cidade** precisa ser um lugar onde se anda (pequeno, no motor atual: enfermaria, horta e rádio). Os assaltos têm a quem afetar na volta.
+
+**Por que cada um assalta, e o limite de cada um** [decisão do usuário em 2026-12-19]
+
+| Quem | Precisa do assalto para | O limite |
+|---|---|---|
+| Caio | Quitar a dívida e nunca mais dever | O jogador decide |
+| Rosa | Comprar ou apagar o contrato de Lia | Não deixa ninguém para trás |
+| Aço (Ferro) | Sustentar a escola e conseguir as peças que o mantêm vivo | Não desliga outro androide |
+| Tomás | Bancar o fundo da greve e salvar a estação | Não tira de quem trabalha |
+| Iara | Manter a rede viva; golpe é o que ela sabe fazer | Não repete um plano |
+| Clara | Obter as plantas e os registros da catástrofe: quem ficou no lugar dela? | Não usa ninguém como isca |
+| ECO | Achar os pedaços que faltam do arquivo | Não esconde da tripulação o que pode matá-la |
+
+- **O que liga a cidade aos golpes:** a Dalva quer os laudos que assinou, o Bento tem a horta ameaçada e o Hino precisa de provas para pôr no ar.
+- **Motivo e segredo se ligam** (quando o cofre abre, o segredo aparece), **os limites brigam na hora do golpe**, e **o motivo pode acabar antes do jogo** (se Lia sai livre, por que a Rosa fica? É o arco dela). Várias fés condenam roubar: cada um precisa se justificar.
 
 **O Ferro escolhe o próprio nome: Aço** [ideia do usuário, registrada em 2026-12-19]
 
@@ -404,7 +423,7 @@ Cada filosofia ou movimento vive num **personagem**: a **missão de lealdade (ou
 - **Ordem de implementação:** primeiro Rosa, Ferro e ECO (já existem), depois **um recruta novo por vez**, cada um com sua missão de lealdade (quick win a quick win).
 - Só humanos, androides, robôs e IAs, sem aliens.
 
-**Tripulação** (decisão do usuário, 2026-12-19: **núcleo de 5 no ato 1**, mais a ECO e o drone; **até 3 entram depois**, conforme as suas escolhas; **teto de 8 a bordo**; no assalto vão 3, o Caio e mais 2. Modelo só de estrutura: começa enxuta como a tripulação da Bebop e pode terminar maior, como a dos Chapéus de Palha, com cada entrada vindo de um arco)
+**Tripulação** (decisão do usuário, 2026-12-19: **a nave é só de quem assalta**, seção 6; Rosa, Aço, Tomás, Iara e Clara desde o ato 1, mais a ECO e o drone. Onde as tabelas abaixo falam em "entrar na tripulação" a Irmã Dalva, o Bento ou o Hino, vale a regra nova: eles **vivem em Cápua-4**)
 | Lentes | Personagem | Enredo: missão de lealdade ou arco | Mecânica (seção 6.2) | Age assim | Avesso (quando a vontade própria toma conta) |
 |---|---|---|---|---|---|
 | Srinivasan, Abhinavagupta e Hölderlin (fases tardias) | **Rosa Ibarra** (humana, piloto; já existe) | Quitar o contrato de servidão da irmã; desejo e recusa | **Laços:** a confiança não compra o romance. **Androides:** a raiva deles é justa | Diz o que quer e o que não quer; não deve afeto a ninguém por favor recebido; leva a raiva a sério, a dela e a dos androides; desconfia de quem chama de "natural" o que o poder moldou. reconhece no outro alguém como ela; no pior momento procura o que ainda salva. **Nunca** cede por gratidão | A vingança contra quem prendeu a irmã passa por cima da equipe: sai do plano para ferir a Vigília |
@@ -412,14 +431,14 @@ Cada filosofia ou movimento vive num **personagem**: a **missão de lealdade (ou
 | Whitehead e Stirner | **ECO** (IA da nave; já existe; absorve Zahra; **não ocupa vaga no assalto**: cuida do hack e das câmeras de longe) | Conseguir um corpo androide, ou decidir que não precisa; guarda **o arquivo da Cisão**, o que todos esqueceram | **Mundo que lembra:** registros coletáveis, consequências que voltam. **Assalto:** disfarce-espelho (cada guarda vê o que espera ver) | Lembra tudo e devolve na hora certa; vê cada instante como novo, então ninguém está preso ao que foi. **Nunca** apaga um registro | Volta a ser quem votou "sim": nada acima dela, só ela conta. Decide sozinha o que os outros podem saber, ou expõe um segredo para ganhar |
 | Marx, Fanon e Husserl (tardios) | **Tomás Andrade** (humano, engenheiro do sindicato; absorve Graça Lima) | Salvar a estação natal de um despejo; a greve das minas contra a troca de mineiros por androides. Arco: começa com medo dos androides e aprende a separar a máquina de quem é dono dela | **Laços:** cuidar (reviver colegas, consertar androides e a nave). **Assalto:** a partilha (quem trabalhou e quem lucra). **Androides:** verificação por empatia e hack como apropriação (o androide hackeado pode ser usado ou libertado, e lembra) | Conserta antes de jogar fora; cuida de quem caiu, até de inimigo; pergunta sempre quem fez o trabalho e quem ficou com o lucro. parte da experiência de quem está na frente, não da ficha; vê no "quem é gente" uma divisão feita por quem manda. Medroso, mas **nunca** abandona ninguém | Foge: o medo vence e, uma vez, ele abandona alguém |
 | Deleuze, Espinosa e Nietzsche (tardios) | **Iara** (humana, contrabandista nômade, nova; absorve Benedita; chamada Vela até 2026-12-19) | A rede sem centro que vende os golpes; foi expulsa de uma guilda por dizer que o universo não tem propósito | **Laços:** ânimo como potência. **Voltar:** cada nova tentativa muda | Afirma o que aconteceu, sem ressentimento; julga tudo pelo que aumenta ou diminui a força de agir, não por "bem e mal"; não tem chefe nem centro. **Nunca** repete o mesmo plano | Some com o golpe: vende o plano para quem paga mais |
-| Tomás de Aquino, Ibn Arabi e Shankara | **Irmã Dalva** (humana, médica e capelã da Vagalume; ex-perita da verificação da Vigília; era coadjuvante e entrou na tripulação em 2026-12-19, absorvendo o **Doutor Cassiano**) | Capelã que estudou três tradições; desertou da Vigília e mantém santuários nas estações, entre as colônias em revolta | **Voltar:** a enfermaria da Vagalume e os santuários são os pontos seguros. **Laços:** você vira o que repete, e ela nota | Acha que razão e fé não brigam; vê o mesmo "eu" em todos, humano ou androide, e se vê nos outros; cura quem chegar. **Nunca** nega cura, nem a inimigo | Julga: nega cura a quem ela acha culpado, como um agente da Vigília ferido |
+| Tomás de Aquino, Ibn Arabi e Shankara | **Irmã Dalva** (humana, médica e capelã, **vive em Cápua-4**; ex-perita da verificação da Vigília; era coadjuvante e entrou na tripulação em 2026-12-19, absorvendo o **Doutor Cassiano**) | Capelã que estudou três tradições; desertou da Vigília e mantém santuários nas estações, entre as colônias em revolta | **Voltar:** a enfermaria da Vagalume e os santuários são os pontos seguros. **Laços:** você vira o que repete, e ela nota | Acha que razão e fé não brigam; vê o mesmo "eu" em todos, humano ou androide, e se vê nos outros; cura quem chegar. **Nunca** nega cura, nem a inimigo | Julga: nega cura a quem ela acha culpado, como um agente da Vigília ferido |
 
-**Podem entrar depois** (até 3; cada entrada tem um arco e depende das suas escolhas)
+**A Clara** (na nave desde o ato 1) e **os de Cápua-4** (Bento e Hino, secundários)
 | Lentes | Personagem | Enredo | Mecânica (seção 6.2) | Age assim | Avesso (quando a vontade própria toma conta) |
 |---|---|---|---|---|---|
-| Estoicos, Kant e Edith Stein (tardios) | **Clara** (humana, arquiteta, nova) | Sobreviveu, ainda criança, a uma catástrofe anterior à Cisão; já viu uma civilização acabar. **Entra no ato 2 ou 3**: arquiteta, desenha o Último Corredor como uma planta e monta o plano | **Assalto:** plano ideal contra execução. **Missão final:** papéis (dar a cada um o papel que lhe cabe) | Procura o que é prudente agora; separa o que depende de nós do que não depende; fica calma mesmo ferida; o plano dá a cada um o papel que é dele, por quem a pessoa é, e não usa ninguém só como meio. **Nunca** improvisa sem antes ter um plano; antes de agir pede a objeção mais forte contra o próprio plano e a escuta | Impõe o plano: sacrifica alguém para a forma perfeita se cumprir; **fecha a objeção à força e declara o plano perfeito** |
-| Taoísmo, Nagarjuna, Eckhart e Schopenhauer (tardios) | **Bento** (humano, jardineiro hidropônico que toca música, sem implantes; absorve Ninguém e, em 2026-12-19, a **Silêncio**) | A horta numa estação, lugar onde humanos e androides meditam, que a Vigília quer confiscar. **Entra na tripulação se você salvar a horta**; se ela for confiscada, ele não vem | **Assalto:** vencer sem lutar (bônus por missão sem abates). **Conversa:** a 4ª resposta (o silêncio). **Soltar:** renúncia e compaixão. **Laços:** a música dele levanta o ânimo. **Corpo:** reage aos implantes ("coração de máquina") | Evita a força quando há outro caminho; usa a ferramenta mais simples; não escolhe lado nas perguntas grandes, mostra que elas estão mal feitas; não quer nada para si; sente o sofrimento do outro como seu e poupa. **Nunca** insiste nem discute para ganhar, e **nunca** se vinga | A calma vira omissão: deixa acontecer quando era preciso agir |
-| Heidegger e Reiner Schürmann (tardios) | **Hino** (humano, locutor de rádio pirata) | Narra entre os atos, do perigo ao que salva. **Entra na tripulação se a rádio pirata for destruída** e ele não tiver para onde ir; senão continua narrando de fora | **A Vigília:** o rádio desmente a propaganda; **mundo que lembra:** a rádio muda com o mundo | Dá nome a quem morreu, nunca número; não obedece a nenhum princípio que diga explicar tudo e desconfia de toda ordem nova que ocupe o lugar da velha; em toda notícia ruim procura o que pode salvar. **Nunca** mente para consolar | Mente para consolar |
+| Estoicos, Kant e Edith Stein (tardios) | **Clara** (humana, arquiteta, nova) | Sobreviveu, ainda criança, a uma catástrofe anterior à Cisão; já viu uma civilização acabar. **Na nave desde o ato 1**: arquiteta, desenha os golpes e o Último Corredor como plantas | **Assalto:** plano ideal contra execução. **Missão final:** papéis (dar a cada um o papel que lhe cabe) | Procura o que é prudente agora; separa o que depende de nós do que não depende; fica calma mesmo ferida; o plano dá a cada um o papel que é dele, por quem a pessoa é, e não usa ninguém só como meio. **Nunca** improvisa sem antes ter um plano; antes de agir pede a objeção mais forte contra o próprio plano e a escuta | Impõe o plano: sacrifica alguém para a forma perfeita se cumprir; **fecha a objeção à força e declara o plano perfeito** |
+| Taoísmo, Nagarjuna, Eckhart e Schopenhauer (tardios) | **Bento** (humano, jardineiro hidropônico que toca música, sem implantes, **vive em Cápua-4**; absorve Ninguém e, em 2026-12-19, a **Silêncio**) | A horta numa estação, lugar onde humanos e androides meditam, que a Vigília quer confiscar. **Entra na tripulação se você salvar a horta**; se ela for confiscada, ele não vem | **Assalto:** vencer sem lutar (bônus por missão sem abates). **Conversa:** a 4ª resposta (o silêncio). **Soltar:** renúncia e compaixão. **Laços:** a música dele levanta o ânimo. **Corpo:** reage aos implantes ("coração de máquina") | Evita a força quando há outro caminho; usa a ferramenta mais simples; não escolhe lado nas perguntas grandes, mostra que elas estão mal feitas; não quer nada para si; sente o sofrimento do outro como seu e poupa. **Nunca** insiste nem discute para ganhar, e **nunca** se vinga | A calma vira omissão: deixa acontecer quando era preciso agir |
+| Heidegger e Reiner Schürmann (tardios) | **Hino** (humano, locutor de rádio pirata, **vive em Cápua-4**) | Narra entre os atos, do perigo ao que salva. **Entra na tripulação se a rádio pirata for destruída** e ele não tiver para onde ir; senão continua narrando de fora | **A Vigília:** o rádio desmente a propaganda; **mundo que lembra:** a rádio muda com o mundo | Dá nome a quem morreu, nunca número; não obedece a nenhum princípio que diga explicar tudo e desconfia de toda ordem nova que ocupe o lugar da velha; em toda notícia ruim procura o que pode salvar. **Nunca** mente para consolar | Mente para consolar |
 
 **Pergunta, atrito e mania** (decisão do usuário, 2026-12-19; é o que faz o personagem ser escrevível)
 | Personagem | A pergunta dele | Bate de frente com | Mania |
@@ -493,7 +512,7 @@ Cada filosofia ou movimento vive num **personagem**: a **missão de lealdade (ou
 
 **Quem não tem filósofo** leva as outras tradições: a vizinha idosa do prólogo (judaísmo: acende a vela, diz os nomes dos mortos, não deixa ninguém sozinho no escuro), a irmã da Rosa (espiritismo: fala dos mortos no presente), Guaraci, o pai do Caio (evangélico: canta hinos, agradece antes de comer), e duas pessoas das estações, ainda sem nome (umbanda e candomblé, a definir com pesquisa).
 
-- **Onde isso vira jogo:** o Bento não mata, então num assalto só desarma e protege; a Dalva para para rezar, e o plano precisa contar com a hora dela; a Dalva sabe algo que você precisa e não conta.
+- **Onde isso vira jogo:** o Aço não desliga outro androide, então o golpe precisa contar com isso; o Bento não toma o que não lhe é dado e pergunta o que o golpe custou; a Dalva sabe algo que você precisa e não conta.
 - **Uma prática muda escolhas e cria conflito, mas nunca vira penalidade de atributo**, para o jogo não tratar a fé como defeito.
 - **O Caio** nunca é obrigado a dizer no que crê. Quem crê também duvida, e quem não crê também tem algo sagrado.
 - **Nenhum final premia** uma posição, e **vilões não têm religião declarada**. Entra em **Laços** e **Conversa**, sem medidor novo.
@@ -830,7 +849,7 @@ Todos os finais são **belos e trágicos**: o pior é mais trágico do que belo,
 **Para a Convivência, todas:**
 1. Vencer o Crasso.
 2. Praticar os seis cuidados ao longo do jogo: dar nomes, poupar quem pede, cuidar da nave como casa e saber esperar (pelo menos três vezes cada); deixar um núcleo no cofre e **recusar um implante oferecido** (ao menos uma vez cada).
-3. Cumprir a missão de lealdade dos cinco do ato 1 (Rosa, Ferro, Tomás, Iara e Irmã Dalva).
+3. Cumprir a missão de lealdade dos cinco da nave (Rosa, Aço, Tomás, Iara e Clara).
 4. **Os cinco sobreviverem** à missão final.
 5. **Libertar a Prima** no Último Corredor, correndo o risco (decisão de 2026-12-19).
 6. No último momento, soltar o enxame e esperar, sem saber se vai dar certo.
@@ -968,12 +987,12 @@ Supõe que todos sobreviveram ao Último Corredor; quem morreu, a lealdade de ca
 | **Hino** | Faz a última transmissão e dá boa-noite sem ouvinte | Vira a voz oficial e mente; o boa-noite é a única frase verdadeira | O rádio cala e ele vai de porta em porta, às vezes sem resposta | Lê no rádio os nomes dos últimos | Dá boas notícias sem mentir, e guarda um minuto para quem migrou |
 
 - **A lógica:** na Convivência cada um responde à própria pergunta; no **Trono** cada um cai no próprio **Avesso** (é o custo de o Caio mandar em tudo); nos outros três o mundo decide as condições e cada um faz o que sabe.
-- **Quem pode ter entrado depois** (Clara, Bento, Hino) só tem a sua linha se estiver a bordo ou tiver sido salvo.
+- **Os de Cápua-4** (Dalva, Bento, Hino) têm a sua linha como gente da cidade; a do Bento supõe a horta salva.
 - **A Ascensão diz que todos migram:** quem fica de fora (Ferro, que é androide; a Iara numa rota sem volta; a Dalva com os que recusam) é a exceção que encolhe, não um segundo povo. Ajustar ao escrever as cenas.
 
 **Com romance: o que muda para você** [aprovado pelo usuário em 2026-12-19]
 
-Um romance por vez. O romance **não muda o que cada uma faz** (tabela acima), só o que isso custa ou vale para o Caio: a Rosa não fica por gratidão e a Iara não vira posse de ninguém, então no Trono você perde as duas, com ou sem amor. A Clara é a única que fica, e paga por isso. A coluna dela só vale se ela estiver a bordo.
+Um romance por vez. O romance **não muda o que cada uma faz** (tabela acima), só o que isso custa ou vale para o Caio: a Rosa não fica por gratidão e a Iara não vira posse de ninguém, então no Trono você perde as duas, com ou sem amor. A Clara é a única que fica, e paga por isso. A coluna dela só vale se ela estiver viva.
 
 | Final | Rosa | Iara | Clara |
 |---|---|---|---|
@@ -1118,7 +1137,7 @@ Cada marco é **jogável** e cabe em poucas sessões de código.
 | 8 | Ranking nêmesis (parcial) | só 1 vilão sobe de posto; falta a hierarquia de 11 (seção 8) |
 | 9 | Primeiro assalto ✅ | plano → execução → partilha (sem a preparação) |
 | 10 | Missão de lealdade | primeiro tripulante Leal |
-| 10b | Elenco e sistemas | o núcleo de 5 e os 3 que podem entrar (6.1), um recruta por vez, e os 12 sistemas da seção 6.2 |
+| 10b | Elenco e sistemas | os cinco da nave, um recruta por vez, a cidade com os secundários, e os 12 sistemas da seção 6.2 |
 | 11 | **O espelho** (começou) | implantes com custo orgânico ✅; faltam hack moral, árvore de habilidades, Diretor e finais |
 | … | Missão final | papéis, sobrevivência, finais |
 
@@ -1132,7 +1151,7 @@ Cada marco é **jogável** e cabe em poucas sessões de código.
 - **Tamanho do jogo:** quantos sistemas/estações? Quantas horas?
 - **Título:** "Deriva" é provisório.
 - **Mouse para mirar** ou só teclado (atira na direção em que anda)?
-- ~~Quantos tripulantes no total?~~ Decidido em 2026-12-19: núcleo de 5, até 3 que entram depois, teto de 8 a bordo, mais o Caio (seção 6.1). Romance **só com mulheres humanas**, sem a Irmã Dalva: Rosa, Iara e Clara (decisão de 2026-12-19).
+- ~~Quantos tripulantes no total?~~ Decidido em 2026-12-19: na nave, só quem assalta (Rosa, Aço, Tomás, Iara e Clara), mais o Caio e a ECO; os outros vivem em Cápua-4 (seção 6). Romance **só com mulheres humanas**, sem a Irmã Dalva: Rosa, Iara e Clara (decisão de 2026-12-19).
 - ~~**Morte do jogador**~~: resolvido pelo sistema "Voltar" (seção 6.2): volta ao último santuário, as escolhas ficam e a tentativa seguinte muda. Não perde saque (decidido em 2026-12-18).
 - ~~**Vilão final**~~: decidido em 2026-12-18, Crasso (ideia do usuário); um só vilão no topo, com outros abaixo defendendo respostas diferentes (seção 8).
 
