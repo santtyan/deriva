@@ -61,6 +61,35 @@ Referências (só tema e mecânica): *Detroit: Become Human* (androides que se p
 - **Mecânica que carrega isso:** o mapa de escolhas mostra, depois de cada missão, o que foi **decidido** (por quem) e o que foi **consequência**; a ECO, que pensa em escalas longas, é a voz que faz a distinção. O medidor da Halvard (se for adotado) usa décadas; o relógio do Sol aparece só como pano de fundo, nunca como desculpa.
 - **A pergunta que fica:** se o fim do universo é certo, por que isso importaria para quem vive em 40 anos? O jogo não responde, mas os personagens respondem de formas diferentes (o Ferro, a Rosa, a ECO, Kade, Velasco).
 
+**Escalas de tempo da vida real e o que refletem no jogo** [registrado em 2026-12-18; o usuário decidiu que tudo entra]
+
+As três escalas batem com a tese: as **décadas** são o que alguém decide, os **séculos** são as consequências que se acumulam e os **bilhões de anos** são o inevitável, que fica de pano de fundo e nunca vira desculpa. Números de memória: **conferir antes de virar texto do jogo**.
+
+| Escala | O que acontece na vida real | Reflexo no enredo | Mecânica (seção 6.2) |
+|---|---|---|---|
+| Décadas | IA e automação trocando trabalho; poder de computação concentrado | Androides substituindo mineiros; a Halvard dona da máquina e da energia | Greve e partilha (Tomás) |
+| Décadas | Aquecimento passando de 1,5 °C por volta do início dos anos 2030; a IA aumentando a demanda de energia | A Halvard cobra pela energia; as estações escurecem | Medidor da Halvard |
+| Décadas | Desinformação, vídeos falsos, "provar que é humano" na internet | "Quem é gente?" vale também para mensagens | **Provar que é humano nas mensagens**; hiperstição |
+| Décadas | Melhorias do corpo (interfaces neurais, edição genética, tratamentos contra o envelhecimento) só para quem paga | O implante que custa créditos e "orgânico" | Corpo: árvore e desigualdade |
+| Décadas | População envelhecendo; pico perto de 10,3 bilhões por volta de 2085 (projeção da ONU); natalidade caindo | Estações de idosos cuidados por androides; crianças como sinal de futuro | Cuidar (Tomás); final Herança |
+| Décadas | Lixo em órbita: colisões que geram outras colisões | Destruir uma nave em órbita fecha uma rota por um tempo | **Lixo em órbita** |
+| Décadas | Debate sobre IA ter interesses próprios | O espelho | `S.postura` |
+| Séculos | Humanidade hoje perto de 0,73 na escala de Kardashev; com 2% de crescimento ao ano, tipo I em cerca de 300 anos | A Halvard já está em 1,1: o jogo se passa depois dessa corrida | Medidor da Halvard |
+| Séculos | **Limite do calor:** crescendo nesse ritmo, em poucos séculos a Terra esquentaria só com o calor que sobra | Por isso a Halvard precisa do Sol inteiro (o enxame); o crescimento é escolha, o limite é física | **Limite do calor**, argumento contra o Kade |
+| Séculos | Atraso da luz: 3 a 22 minutos até Marte, horas até as colônias distantes | Colônias que se afastam e se revoltam; notícias velhas | **Notícias atrasadas pela luz** |
+| Milhares de anos | Estudos sobre como avisar o futuro distante (lixo nuclear, 10 mil anos) | O arquivo da Cisão | "O que vai para o arquivo"; final Herança |
+| Milhares de anos | Próxima era glacial adiada em dezenas de milhares de anos pelo CO₂ já emitido | O que se decide hoje mexe em escala geológica | Mapa de escolhas |
+| Milhares de anos | Asteroides grandes são raros; em 2022 um teste desviou um asteroide | O perigo e o que salva juntos (Hölderlin) | Evento possível do ato 3 |
+| Bilhões de anos | O Sol fica ~10% mais brilhante por bilhão de anos; oceanos da Terra evaporam em ~1 bilhão | O "tudo acaba" do Kade | Pano de fundo |
+| Bilhões de anos | Gigante vermelha em ~5 bilhões; a zona habitável se muda para fora (Titã pode ficar temperada por um tempo) | Mudar de casa; epílogo possível | **Epílogo em escalas** |
+| Bilhões de anos | A Lua se afasta ~3,8 cm por ano; o último eclipse total em ~600 milhões de anos | Uma fala do Hino; o último eclipse como imagem | Rádio do Hino |
+| Bilhões de anos | **A colisão com Andrômeda, antes "certa", foi rebaixada para ~50% em 10 bilhões de anos (estudo de 2025)** | Até o inevitável da física é revisto | Argumento contra o Kade |
+| Universo | Fim por frio: estrelas param de nascer em ~100 trilhões de anos; buracos negros evaporam em até 10¹⁰⁰ anos | A física por trás do "tudo acaba" | Pano de fundo |
+| Universo | **Medições de 2024 e 2025 sugerem que a energia escura pode estar enfraquecendo** (em aberto) | O inevitável também é incerto | Argumento contra o Kade |
+| Universo | O vácuo pode ser instável, em prazos muito além de 10¹⁰⁰ anos | Metáfora do Fundo: pode irromper sem aviso | O Fundo |
+
+**As duas respostas da ciência ao Kade:** (1) o inevitável está longe demais para justificar o que se decide agora; (2) até o inevitável é revisto (Andrômeda, energia escura). Quem age como se o futuro estivesse fechado está escolhendo, não constatando.
+
 **Cuidados**
 - **Calibrar, não alarmar:** o aviso é sobre decisões e poder, sem prever data nem apontar um culpado único; o fim da humanidade no jogo é uma possibilidade e não uma sentença.
 - **Dar saída:** pelo menos um final em que as escolhas do jogador fazem diferença real, para o aviso não virar fatalismo. Princípio (lente de Hölderlin, ver 1.4): **onde há perigo, cresce também o que salva**; o aviso e a saída aparecem juntos, nunca só o aviso.
@@ -130,9 +159,29 @@ Cada entrada diz o que a corrente pensa sobre o "fim", como usar no jogo e **o q
   - **Corporações** — donas dos Corredores, das colônias, da segurança privada e dos androides (que são propriedade). Alvos principais dos assaltos.
   - **Sindicatos** — trabalhadores humanos de estações e minas; aliados ou clientes.
   - **IAs Livres** — redes de IAs fugitivas; ajudam com hacking, desconfiam de humanos.
+  - **Colônias** — mundos abandonados ou explorados pelas corporações; a revolta das colônias é o arco do Doutor Cassiano.
   - **A Hierarquia** — braço armado de uma corporação (ex.: **Halvard Segurança**), de onde vêm os vilões nêmesis.
 - **Tom:** calor e humor (personagens carismáticos, diálogos leves) com um fundo melancólico (dívidas, IAs sem direitos, colônias abandonadas).
 - **Você:** capitão(ã) da **Vagalume**, uma nave velha e endividada. Personagem customizável (nome, aparência simples).
+
+### 2.1 Enredo: peças escolhidas pelo usuário [2026-12-18]
+
+A **espinha em atos ainda não está escrita** (falta: o que dá a partida, o que o Kai quer, o plano do Kade, o segredo do arquivo da Cisão, o que é o Último Corredor). Estas são as peças que o usuário escolheu para ela, tiradas de **Attack on Titan** e **Game of Thrones** (só estrutura e tema).
+
+| Ideia (origem) | Como fica em Deriva | O que resolve |
+|---|---|---|
+| **A virada de ponto de vista** (Attack on Titan): o "inimigo" é gente com motivos, e uma parte da história é contada do lado dele | No ato 3, uma missão jogada do lado da Halvard, como um guarda, um tenente ou um androide de contenção. Junta o "vilão tem argumento" com a troca de personagem que já existe | O vilão com argumento |
+| **Facções com motivos plausíveis, alianças e traições** (Game of Thrones) | Corporações, Sindicatos, IAs Livres, **colônias** e a Halvard, cada uma com um líder, um desejo e um preço. As alianças viram contratos e as traições têm consequência | Como os recrutas entram na história |
+| **A ameaça maior que todos ignoram enquanto brigam entre si** (Game of Thrones) | O enxame e o Fundo: enquanto as facções disputam créditos e postos, o Sol escurece. É o aviso da vida real (seção 1.2) em forma de história | A espinha e o aviso |
+| **A hospitalidade violada** (Game of Thrones): a traição mais grave é atacar quem foi recebido em paz | O mecanismo de hospitalidade (Kant, seção 6.3) vira um momento do enredo. Uma reunião de paz, talvez o tratado da Iolanda, é traída, e quem traiu paga por isso o resto do jogo | Liga com a Iolanda |
+| **A honra pode matar** (Game of Thrones): quem nunca mente perde num mundo que mente | O contrato "Age assim" da Iolanda ("nunca mente") pode custar a vida dela, e o jogador decide se tenta salvá-la mentindo no lugar dela | O "Age assim" com peso |
+| **Ninguém está a salvo, mas cada morte é consequência e não susto** (Game of Thrones) | Tripulantes podem morrer no meio da história, não só no final, e sempre por uma escolha anterior. Sem morte aleatória | A missão final com perdas |
+| **Informação é poder** (Game of Thrones: espiões, informantes) | Os nêmesis poupados que viram informantes e a rede sem centro da Vela | O sistema nêmesis |
+| **Sucessão** (Game of Thrones): quando quem manda cai, todos disputam o lugar | Se o Velasco cair, os capitães brigam pelo posto, e você pode apoiar um deles | As promoções do nêmesis (seção 8) |
+
+**Não copiar:** gigantes, muralhas como símbolo central, nomes de casas, tronos, dragões, frases conhecidas, cenas específicas (a traição na reunião de paz é um mecanismo, não a cena da obra) e a trama de extermínio do final de Attack on Titan. **Sem alegoria étnica:** a fronteira em Deriva é humano, androide e IA, nunca etnia. **Lição dos dois finais, que dividiram o público:** o fim precisa crescer do que foi plantado e das escolhas do jogador.
+
+**Propostas que ficaram de fora por enquanto** (Attack on Titan; o usuário pode pedir depois): o arquivo da Cisão como o segredo que reescreve o mundo no meio do jogo; as previsões do Kade como "liberdade contra destino"; o que o Kai quer começando como liberdade, com um final em que ele vira outro Kade; memória herdada; o ciclo de ódio passado adiante.
 
 ---
 
@@ -311,6 +360,7 @@ O usuário decidiu que **todas as mecânicas propostas até aqui entram no jogo*
 - ○ **Pedir para não ser desligado** (Detroit, só tema): atender, ignorar ou desligar.
 - ○ **A raiva é justa** (Srinivasan): a raiva do androide desperto não é defeito a punir.
 - ○ **Caçada de desertores** (Blade Runner, só mecânica): trabalho de recompensa em que você decide o que fazer com quem acha.
+- ○ **Provar que é humano nas mensagens** (vida real: vídeos falsos; seção 1.2): mensagens e chamadas também podem ser de androide ou IA se passando por gente; a verificação vale para elas, e a propaganda do Kade usa isso.
 
 **6. Corpo (o espelho)**
 - ✅ **Implantes com custo orgânico** e reações da tripulação.
@@ -341,9 +391,12 @@ O usuário decidiu que **todas as mecânicas propostas até aqui entram no jogo*
 - ○ **Cada decisão refaz o que vem depois** (Ibn Arabi, ECO): o mundo não é fixo, é refeito pelas escolhas.
 - ○ **Rádio que muda com o mundo** (Hölderlin, Hino): a rádio pirata narra entre os atos o que mudou; quem sobra de pé fica mais forte (virada).
 - ○ **Trabalho invisível** (feministas): o drone e os androides que mantêm a nave e as estações aparecem e têm fala.
+- ○ **Notícias atrasadas pela luz** (vida real, seção 1.2): o que acontece longe chega horas depois; você decide com informação velha, e o Kade se aproveita do atraso.
+- ○ **Lixo em órbita** (vida real, seção 1.2): destruir uma nave em órbita espalha detritos que fecham uma rota por um tempo.
 
 **10. A Halvard: medidor, nêmesis e propaganda**: um medidor só com várias entradas.
 - ○ **Medidor da Halvard** (escala de Kardashev, seção 1.2): sobe com os assaltos que falham, com as promoções do nêmesis, com a **propaganda que ninguém desmente** (hiperstição, Kade) e com as **escolhas sombrias acumuladas** (Schelling, o Fundo, que irrompem em eventos); desce com assaltos bem-sucedidos e com o **rádio do Hino desmentindo** a propaganda.
+- ○ **Limite do calor** (vida real, seção 1.2): o crescimento de energia num planeta esbarra no calor que sobra; é o motivo físico do enxame e o argumento técnico para discordar do Kade (o crescimento é escolha, o limite é física).
 - ○ **O enxame de Dyson** visível na janela da ponte e a **sombra** que escurece as estações; cada assalto mostra quem paga o custo.
 - ○ **A escala da Vagalume:** a nave sobe seus próprios passos pequenos (energia, sistemas), em contraste com a Halvard. (O usuário decidiu que entram as duas: o medidor e a escala da nave.)
 - ✅ **Nêmesis com memória** do último encontro.
@@ -351,6 +404,7 @@ O usuário decidiu que **todas as mecânicas propostas até aqui entram no jogo*
 
 **11. Finais**
 - ○ Por **combinação** de: medidor da Halvard, % orgânico, `S.postura`, confiança e lealdade, e quanto você soltou. Rascunho: **Ascensão**, **Apagão**, **Herança**, **Convivência** (seção 1.2).
+- ○ **Epílogo em escalas** (vida real, seção 1.2): o final mostra as consequências em 10 anos, mil anos e um bilhão de anos, uma "visão do alto" no tempo.
 - ○ **Missão final "O Último Corredor"** com papéis (Plotino, Clara), perdas possíveis e a chance de salvar todos.
 
 **12. Mundo e ritmo**

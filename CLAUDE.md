@@ -30,7 +30,7 @@ RPG de ação espacial em primeira pessoa, retrô, em HTML + Canvas + JavaScript
 
 ## Regras de conteúdo
 - **Sem cenas sexuais explícitas.** Romance vai até o corte de cena (fade to black) e a manhã seguinte; pode ser intenso e sensual, não explícito. O usuário pode escrever a parte explícita por conta própria, em módulo separado.
-- Usar só **mecânicas e atmosfera** das referências (Detroit: Become Human, Mass Effect 2, GTA V, Dark Souls, Shadow of Mordor, Cowboy Bebop, Duna, Cyberpunk 2077, Blade Runner). Nunca nomes, personagens, história, termos ou arte delas (ex.: nada de "ciberpsicose"). Chrono Trigger: só referência; Skyrim: em aberto.
+- Usar só **mecânicas e atmosfera** das referências (Detroit: Become Human, Mass Effect 2, GTA V, Dark Souls, Shadow of Mordor, Cowboy Bebop, Duna, Cyberpunk 2077, Blade Runner; Attack on Titan e Game of Thrones só para estrutura do enredo, GDD 2.1). Nunca nomes, personagens, história, termos ou arte delas (ex.: nada de "ciberpsicose"). Chrono Trigger: só referência; Skyrim: em aberto.
 - **Detroit: Become Human é referência principal** (tema: androides têm consciência ou são só IA num corpo?). O jogo não responde a pergunta. Não copiar: luz na têmpora, sangue azul, braçadeira, códigos de modelo, a palavra "divergente".
 - **O espelho é o dilema central** (androides questionam a consciência, humanos viram máquina): o jogo não responde nem premia um lado; as reações da tripulação são espelho, não punição.
 - **Androide x robô:** tudo que é feito para parecer gente é **androide** (Sentinelas, Ferro, nêmesis não humano). **Robô** só para máquinas que não imitam gente (drones). No código, `tipo: "robo"` do nêmesis continua por compatibilidade com saves; o texto visível diz "androide".
