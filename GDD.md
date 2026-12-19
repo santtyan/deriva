@@ -636,6 +636,22 @@ Alguns mecanismos nasceram de um personagem, mas valem para **todo mundo**. O us
 
 A ordem entre Apagão e Herança pode ser trocada; o Apagão ficou abaixo porque tem sofrimento e colapso, e a Herança termina com cuidado.
 
+**Belos e trágicos** [decisão do usuário em 2026-12-19]
+
+Todos os finais são **belos e trágicos**: o pior é mais trágico do que belo, o melhor é mais belo do que trágico. Esta é a régua das cenas; "o ruim" e "o bom" da tabela acima dizem o conteúdo, e cada final tem **uma imagem que é as duas coisas ao mesmo tempo**.
+
+| Final | Peso | A imagem |
+|---|---|---|
+| 1. Ascensão | quase só trágico | Cápua-4 com todas as luzes acesas e ninguém andando. O seu nome continua riscado na parede, sem ninguém para ler |
+| 2. Trono | mais trágico que belo | Da ponte, você vê as mil luzes que espalhou pelo céu, e nenhuma delas quer falar com você |
+| 3. Apagão | meio a meio | Com as luzes apagadas, uma criança vê estrelas pela primeira vez, da janela de uma enfermaria lotada |
+| 4. Herança | mais belo que trágico | O último humano adormece ouvindo um androide contar uma história, e o androide termina de contar mesmo assim |
+| 5. Convivência | quase só belo | Jantar na Vagalume, com as luzes de volta, e alguém põe um prato a mais para quem migrou |
+
+- **Nenhum final é puro:** até o pior tem uma coisa que dá vontade de guardar, e até o melhor deixa algo que não se conserta.
+- **A tragédia vem de uma escolha**, do jogador ou de alguém, e não de um castigo.
+- **Mostrar, sem explicar:** ninguém na cena diz o que sentir.
+
 **A escada de exigências: quanto melhor o final, mais difícil** [decisão do usuário em 2026-12-19]
 
 | Final | O que exige | Dificuldade |
