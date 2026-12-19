@@ -815,6 +815,42 @@ A frase "só um deus ainda pode nos salvar" (Heidegger, entrevista à *Der Spieg
 | Soltar e esperar, sem o preparo | Ninguém vem: os androides assumem (**Herança**) se o Ferro for leal; senão o enxame para (**Apagão**) |
 
   "Preparo completo" é tudo o que a escada de exigências pede. A **Ascensão** fica para quem não chega a esse momento vencendo: o Crasso vence.
+
+**A clareira como *Ereignis*** [decisão do usuário em 2026-12-19]
+
+Leitura pelo Heidegger tardio (*Contribuições à Filosofia*, 1936 a 1938; *Tempo e Ser*, 1962): o *Ereignis*, **acontecimento apropriador**, é o acontecer em que o ser humano e o ser passam a pertencer um ao outro; ninguém o provoca, só se prepara e se espera. Nem a palavra nem o autor aparecem no jogo; as referências são de memória, a conferir.
+
+| Traço | O que quer dizer | No jogo |
+|---|---|---|
+| Apropriação | Passar a pertencer um ao outro | Ninguém é dono da luz, e todos cuidam dela |
+| Desapropriação (*Enteignis*) | O que se dá também se retira | O jogador perde o controle no instante em que tudo se abre |
+| Dá-se (*es gibt*) | Acontece sem autor por trás | "Quem abriu?" "Abriu." |
+
+- **O enxame vira, não é destruído:** a técnica é como o negativo fotográfico do *Ereignis* (as duas ligam o humano ao mundo, uma tratando tudo como estoque, a outra como pertencimento).
+- **Cuidado em conjunto:** depois da clareira, o enxame é mantido pela federação, por humanos e androides, e **nenhum lado consegue operá-lo sozinho**.
+- **O preparo nunca aparece como causa:** a regra fica no código; ninguém diz "conseguimos porque fizemos tudo", e os personagens discordam sobre o que houve.
+
+**A cena, passo a passo**
+1. O Crasso cai. A tela oferece **pegar** ou **travar** o enxame; os dois pedem **segurar** a tecla por 3 segundos.
+2. O jogador não aperta nada. **Esperar não é um botão.**
+3. A interface some peça por peça: a mira, a vida, a troca de personagem e, por último, o **contador de ar**, a primeira coisa que apareceu quando o Caio ganhou o controle, aos 9 anos.
+4. Silêncio longo, sem música. A tripulação está ali e ninguém fala.
+5. A luz entra devagar pela parede de Cápua-4 e ilumina o nome riscado.
+6. O controle volta, diferente: dá para andar e olhar, mas **não há arma**.
+
+**A espera literal, com segunda chance**
+
+| O que o jogador faz | O que acontece |
+|---|---|
+| Não toca em nada por uns 40 segundos | A clareira vem |
+| Segura pegar ou travar | Trono ou Apagão |
+| Toca em algo pela primeira vez | A interface volta por um instante, quem tem mais confiança no Caio **senta ao lado dele**, sem falar, e a contagem recomeça |
+| Toca pela segunda vez | A clareira se fecha, e restam pegar ou travar |
+
+- **Olhar em volta não conta** como tocar (mouse ou dedo); andar, atirar e apertar teclas contam.
+- **Pausar ou sair da janela** congela a contagem.
+- **Sem o preparo**, nada vem depois da espera, e o jogo segue para a Herança ou o Apagão.
+- Se quem senta for o Aço, que conta os próprios passos, ele para de contar.
 - **O que prepara a abertura** (não é sorte nem milagre de última hora): dar nomes, poupar quem pede, cuidar da nave como casa (habitar), saber esperar, saber deixar um núcleo no cofre e saber recusar um implante (quanto de cada: escada de exigências, acima). **Sem preparação o momento não vem**, a Convivência não se abre e o final cai nos outros caminhos. Se a regra da memória da Prima (candidata) for aprovada, ela entra como **parte** da preparação, não como a chave sozinha.
 - **Ninguém desempata:** Dalva diz que foi Deus; Iara, que foi acaso e o acaso basta; Bento não diz nada e volta para a horta; o Hino dá a notícia sem explicar. Como na pergunta sobre o androide, o jogo não responde.
 - **A perda continua:** a clareira **não traz de volta quem migrou**. E a escolha de libertar ou manter a Prima presa (tabela acima) segue com o jogador.
@@ -869,18 +905,28 @@ O peso de cada final (belo e trágico) se mantém no tempo, mas a dor muda de ti
 |---|---|---|
 | Ascensão | Uma horta é mantida como reserva, perfeita, e floresce para ninguém | O enxame aguenta o Sol mais forte. Nada se perdeu, e não há quem lembre |
 | Trono | Mil povos livres, e em quase todas as línguas o seu nome é o de um tirano | Luzes por toda parte, sem centro. Ninguém sabe se você salvou a espécie |
-| Apagão | Cada mensagem entre colônias leva anos, e mesmo assim alguém responde | A Terra seca entre as ruínas do enxame. Alguns partiram a tempo, ninguém sabe quantos |
+| Apagão | Sem a energia do enxame, cada viagem entre colônias leva anos; as cartas vão junto, e mesmo assim alguém responde | A Terra seca entre as ruínas do enxame. Alguns partiram a tempo, ninguém sabe quantos |
 | Herança | Androides perguntam se os humanos eram conscientes de verdade, e guardam as nossas canções por via das dúvidas | Eles se afastam do Sol levando o arquivo, onde está o seu nome |
 | Convivência | O arquivo é lido nas escolas, e já ninguém lembra o rosto de quem migrou | A partida é votada em conjunto. A Terra fica para trás, numa nave chamada Vagalume |
 
 - **O nome na parede** é o fio da infância ao fim: o nome riscado no prólogo fica ilegível na Ascensão, maldito no Trono, guardado na Herança.
+
+**As cenas do longo prazo** [decisão do usuário em 2026-12-19]: aos mil anos, um trecho do arquivo; a um bilhão, sem voz, só a imagem e uma linha de texto.
+
+| Final | Mil anos (trecho) | Um bilhão (imagem e linha) | O nome na parede |
+|---|---|---|---|
+| Ascensão | "Horta em temperatura ideal. Colheita não realizada. Colheita não realizada." | O enxame inteiro, perfeito, sobre uma Terra sem mar. "Tudo foi guardado." | Um drone de manutenção, que só cumpre ordens, limpa a parede até ele sumir |
+| Trono | "Houve um tirano que nos espalhou para que ninguém mandasse em nós. Não sabemos se devemos agradecer." | Pontos de luz por toda parte, sem centro. "Nenhum sabe dos outros." | Em algumas línguas virou xingamento |
+| Apagão | "A sua carta levou sete anos. A menina de que você falou já deve ser avó. Respondo assim mesmo." | A Terra seca, ruínas em volta. "Alguns saíram a tempo. Não sabemos quantos." | Alguém o lê à luz de vela, sem saber de quem era |
+| Herança | "Os humanos davam boa-noite a quem não estava ouvindo. Ainda fazemos isso. Não sabemos por quê." | Uma nave se afasta do Sol mais quente, levando o arquivo. "Levamos vocês." | Um androide o copia, letra por letra, para o arquivo |
+| Convivência | "Professora, o que era a Vigília?" | Uma nave chamada Vagalume parte, com humanos e androides. "Decidiram ir juntos." | Outra criança risca o dela ao lado |
 
 **Rascunho das cenas** (ajustar ao escrever)
 | Final | 10 anos | Mil anos | Um bilhão de anos |
 |---|---|---|---|
 | Ascensão | Estações com as luzes acesas e ninguém andando; quem migrou fala e parece feliz; a última transmissão do Hino | A Vigília espalhada pelo Sistema Solar; talvez uma horta como a do Bento, como reserva; tem alguém ali dentro? | O enxame adaptado ao Sol mais forte; sobreviveu, mas não se sabe se é "alguém" |
 | Trono | O Caio no centro, sozinho na ponte de uma Vagalume que virou sede; a tripulação espalhada ou calada; ordem, luz racionada com justiça e ninguém para discordar | Com pouco orgânico, **ainda é você** governando, como uma das inteligências do enxame, e espalhando a humanidade pelos Corredores em mil centros; com muito orgânico, um sucessor treinado no seu modelo faz isso, e o arquivo da ECO guarda quem você era antes | O mesmo enquadramento do começo, com luzes espalhadas por toda parte e nenhum centro; ninguém sabe dizer se foi você que salvou a espécie ou se ela se salvou apesar de você |
-| Apagão | Estações escuras, racionamento, colônias se fechando; herói para uns, culpado para outros | Civilização menor, poucas rotas, colônias afastadas pelo atraso da luz; estrelas visíveis de novo | A Terra secando, ruínas do enxame; os descendentes saíram a tempo? |
+| Apagão | Estações escuras, racionamento, colônias se fechando; herói para uns, culpado para outros | Civilização menor, poucas rotas, colônias afastadas por viagens de anos; estrelas visíveis de novo | A Terra secando, ruínas do enxame; os descendentes saíram a tempo? |
 | Herança | Androides despertos tocam as estações; a escola do Ferro virou cidade; humanos envelhecem cuidados por eles | Civilização androide que conta as histórias humanas como seu passado e pergunta "os humanos eram conscientes de verdade?" (o espelho virado) | Eles seguem a zona habitável para fora, levando o arquivo |
 | Convivência | As luzes de Cápua-4 voltam; festa na estação; a irmã da Rosa livre, a estação do Tomás salva, a escola do Ferro mista; o Ferro vivo (com as peças) ou morto em paz; jantar da tripulação na Vagalume, dívida paga; o Hino dá boas notícias, sem mentir | Estações cheias de gente de todos os tipos; o arquivo lido nas escolas; "Vigília" virou palavra de livro; os migrados, do outro lado, sem contato | Casa nova (Titã), partida votada em conjunto; uma nave chamada Vagalume; "Decidiram ir juntos." |
 
