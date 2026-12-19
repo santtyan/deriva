@@ -717,7 +717,17 @@ Androides e humanos usam o mesmo corpo na missão (sprite 16×40); o androide s�
 - **Ferro, 3ª conversa** (depois de 2 assaltos): a vida útil e o número que ele tinha na Halvard; você diz se "Ferro" é o nome dele, se é dele escolher ou se é um apelido (`S.ferroNome`).
 - **Bancada:** dá para desligar e religar um implante; o efeito some, o % orgânico não volta.
 - **Quadro da Halvard:** escala de Kardashev da Halvard (começa em 1,10; −0,01 por sucesso, +0,02 por falha, +0,01 por promoção do nêmesis).
-- **Ainda não feito dos quick wins filosóficos:** "deixar o núcleo no cofre" (renúncia).
+
+**Segunda leva (2026-12-19, "aplicar todos"):**
+- **Androide que pede para não ser desligado** (Detroit, referência principal): ao receber o golpe final, a Sentinela para de atacar, fica com 1 de vida e pede (“por favor, não me desligue”). Perto dela, **E poupa** (postura +1); **atirar de novo desliga** (postura −1, a ECO guarda o áudio). Tem 1 s de carência para o dedo no gatilho não decidir por você, e quem pede sai da mira automática. Na tela de resultado, **"Quem você poupou"**: dá para chamar o androide por um de três nomes ou deixar o código de lote; o Ferro e a ECO lembram (`S.poupados`, `S.desligouQuemPediu`). Alimenta `S.postura`, o nome do Ferro e, no futuro, o Lume.
+- **Poupar ou render inimigo** (Schopenhauer + Kant): novo inimigo **guarda humano** (hp 14, sem escudo, sem faíscas). Rende-se no golpe final; poupar não alerta e **conta a fraqueza do nêmesis** (`S.nem.conhecida`); atirar mesmo assim fica na consequência.
+- **Deixar o núcleo no cofre** (Eckhart): com o cofre aberto, perto da escotilha, **E: sair sem o núcleo**. Sem saque e sem partilha; Rosa −1; o nêmesis fica "intrigado" (fala nova); a escala da Halvard não muda; a ECO avisa uma vez que ninguém disse que você precisa levar (`S.nucleoDeixado`).
+- **Perspectivismo** (Nietzsche tardio): a visão do alto ganha **"Como cada um viu"**, com a mesma missão contada pela Rosa, pelo nêmesis e pelo Ferro; muda conforme o desfecho. Nenhuma versão é a certa.
+- **Kade prevê você** (Nick Land tardio): a partir do 2º assalto, o quadro mostra uma previsão assinada “???” (a última abordagem). Acertar acelera a escala da Halvard (+0,01), errar atrasa (−0,01) (`S.kadeAcertos`, `S.kadeErros`).
+- **Verdade ou versão útil** (Hino, sem o personagem ainda): um **diário de bordo** antes do "faria de novo?": a verdade custa 60 cr e atrasa a Halvard; a versão que ajuda dá 60 cr e é **desmentida** na missão seguinte (escala +0,02); ou não contar nada.
+- **Dar nome ao drone** (Heidegger tardio): E no drone de manutenção abre uma conversa ao vivo; três nomes ou deixar sem nome (`S.droneNome`). A ECO e o corredor passam a usar o nome.
+- **Esperar** (Heidegger/Bento): na conversa da Rosa, **ficar em silêncio ao lado dela** é uma resposta (+2); ela valoriza o silêncio sincero (`S.silencioRosa`).
+- **Ainda não feito:** o Schelling na demo (em discussão), o Lume (o nome dos poupados ainda não tem destino além do Ferro e da ECO), Esc e pausa.
 
 **Troca de personagem (Q):** no assalto você controla Kai, Rosa ou Ferro, cada um com vida, velocidade, tiro e habilidade próprios. A equipe começa dividida (Kai no noroeste, Rosa vigiando o nordeste, Ferro na escotilha de fuga). Quem fica parado segura a posição e só atira em inimigo já alertado; os inimigos alertados vão no membro mais próximo; quem cai fica fora, e se os três caem o assalto falha.
 

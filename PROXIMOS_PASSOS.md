@@ -49,7 +49,7 @@ Referências escolhidas (só mecânica e tema, nunca nomes ou arte): **Detroit: 
 - **Artefato público** atualizado em 2026-12-19 (versão `1797650526-2f89`, commit `047116f`); qualquer mudança nova da demo o deixa velho, atualizar só se o usuário pedir.
 - **Playtest humano continua sem acontecer.**
 
-**Quick wins levados para a demo em 2026-12-19 (FEITOS, verificados por simulação e fotos; falta jogar):** a Rosa decide pelo que valoriza e a ECO lembra; "visão do alto" e "faria tudo de novo?" na tela de resultado; Ferro e a 3ª conversa (nome contra número); desligar implante na bancada; medidor da Halvard no quadro. Do roteiro filosófico da revisão 3, ficam feitos os itens 1, 2, 4 e 5; **fica o 3, "deixar o núcleo no cofre"**.
+**Quick wins levados para a demo em 2026-12-19 (FEITOS, verificados por simulação e fotos; falta jogar):** a Rosa decide pelo que valoriza e a ECO lembra; "visão do alto" e "faria tudo de novo?" na tela de resultado; Ferro e a 3ª conversa (nome contra número); desligar implante na bancada; medidor da Halvard no quadro. Do roteiro filosófico da revisão 3, ficam feitos os itens 1, 2, 4 e 5; **o 3, "deixar o núcleo no cofre", saiu na 2ª leva (mesmo dia)**. A 2ª leva também trouxe: androide que pede para não ser desligado, guarda humano que se rende, perspectivismo, Kade prevê, diário de bordo (verdade ou versão útil), nome do drone e silêncio com a Rosa (GDD seção 12).
 
 ## Esquecemos de algo? Revisão 4: fusão do elenco e sistemas unificados (2026-12-18)
 
@@ -80,7 +80,7 @@ Esta parte da sessão foi **só de design** (GDD, sem mexer no código). A ordem
 **Quick wins filosóficos** (cada um mexe em algo que já existe na demo):
 1. ✅ (feito em 2026-12-19) **Rosa pode recusar o romance** mesmo com confiança alta, sem parecer erro do jogador (Srinivasan; hoje `rConf >= 8` sempre libera). **Decidido em 2026-12-18:** "ainda não" antes da missão de lealdade; depois, ela decide pelo que valoriza; recusar não baixa confiança, insistir baixa (GDD 6).
 2. ✅ (feito em 2026-12-19) **A ECO lembra o que você fez** (Whitehead): a fala da ECO cita uma escolha passada (abordagem, nêmesis poupado ou morto, resposta ao Ferro).
-3. (**falta**) **Deixar o núcleo no cofre** (Eckhart, renúncia): opção rara no assalto, com consequência (menos créditos, a Halvard reage diferente).
+3. ✅ (feito em 2026-12-19, 2ª leva) **Deixar o núcleo no cofre** (Eckhart, renúncia): E perto da escotilha com o cofre aberto; sem saque, Rosa −1, nêmesis intrigado.
 4. ✅ (feito em 2026-12-19) **"Visão do alto" na tela de resultado** (estoicos tardios): o mapa do assalto visto de cima, com o que foi decidido e o que foi consequência.
 5. ✅ (feito em 2026-12-19) **Terceira conversa do Ferro** sobre a vida útil (Heidegger), preparando a missão de lealdade.
 

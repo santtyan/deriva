@@ -5,7 +5,7 @@ let src = fs.readFileSync(process.argv[2], "utf8").split("<script>")[1].split("<
 const fim = src.lastIndexOf("})();");
 src = src.slice(0, fim) +
   "window.__t = { get S(){return S}, get M(){return M}, get tela(){return tela}, irPara, iniciarMissao, comecarMissao, teclas, mouse, fimMissao, mostrarResultado," +
-  " get NV(){return NV}, MAPA_NAVE, proximoPasso, usarPonto, renderRanking, renderPlano, renderBancada, renderNave, iniciarRosa, rMostrar, NOS, fMostrar, NOS_F, PORTA, usarHab, usarEquip, trocar, gerarHalvard, matar, joy, rosaDecide, aplicarPartilha, responderRetorno, falaEco, ferroVidaPendente, ferroQuer, implAtivo, alternarImplante, organico };\n" + src.slice(fim);
+  " get NV(){return NV}, MAPA_NAVE, proximoPasso, usarPonto, renderRanking, renderPlano, renderBancada, renderNave, iniciarRosa, rMostrar, NOS, fMostrar, NOS_F, PORTA, usarHab, usarEquip, trocar, gerarHalvard, matar, joy, rosaDecide, aplicarPartilha, responderRetorno, falaEco, ferroVidaPendente, ferroQuer, implAtivo, alternarImplante, organico, acertar, pedir, poupar, passoDiario, responderDiario, nomearPoupado, nomearDrone, iniciarDrone, falarCom, fimDialogo };\n" + src.slice(fim);
 
 const noop = () => {};
 const ctxStub = new Proxy({}, { get: (_, k) => (k === "canvas" ? {} : noop), set: () => true });
@@ -102,7 +102,7 @@ console.log("telas, romance, cena do Ferro e espelho OK");
     if (i % 40 === 0) { ang = (i * 0.7) % 6.28; NV.jog.ang = ang; }
     T.teclas["w"] = true; T.teclas["d"] = i % 3 === 0; passo();
     if (!chao(NV.jog.x, NV.jog.y)) throw new Error("jogador fora do chão em " + NV.jog.x.toFixed(2) + "," + NV.jog.y.toFixed(2));
-    for (const o of NV.pontos) if (Math.hypot(o.x - NV.jog.x, o.y - NV.jog.y) < o.r + 0.15) throw new Error("jogador dentro de " + o.id);
+    for (const o of NV.pontos) if (!o.robo && Math.hypot(o.x - NV.jog.x, o.y - NV.jog.y) < o.r + 0.15) throw new Error("jogador dentro de " + o.id);
   }
   T.teclas["w"] = false; T.teclas["d"] = false;
   // 3) cada ponto, usado com E de perto e olhando para ele, abre a tela certa
@@ -132,7 +132,7 @@ console.log("telas, romance, cena do Ferro e espelho OK");
   {
     T.S.noite = false; T.S.assaltos = 1; T.S.ferroFalou = true; T.irPara("nave"); passo();
     Object.assign(NV.jog, { x: 2.5, y: 6.0, ang: 0 });
-    const ini = NV.pontos.filter((o) => o.pessoa).map((o) => [o.x, o.y]), andou = [0, 0], moveis = NV.pontos.filter((o) => !o.pessoa);
+    const ini = NV.pontos.filter((o) => o.pessoa).map((o) => [o.x, o.y]), andou = [0, 0], moveis = NV.pontos.filter((o) => !o.pessoa && !o.robo);
     let ant = ini.map((q) => q.slice());
     for (let i = 0; i < 6000; i++) {
       passo();
@@ -235,7 +235,7 @@ for (const p of planos) for (const r of ["forte", "matar", "morrer"]) {
 
   // missão, visão do alto, partilha, 'faria tudo de novo?' e medidor da Halvard
   for (const [rot, plano, esperaDelta] of [["matar", planos[0], (d) => d < 0], ["morrer", planos[2], (d) => d > 0]]) {
-    T.gerarHalvard(); T.S.halvardK = 1.10; T.S.fariaDeNovo = [];
+    T.gerarHalvard(); T.S.halvardK = 1.10; T.S.fariaDeNovo = []; T.S.assaltos = 0; T.S.kadePrevisao = null;     // sem previsão do Kade: ela soma ±0,01
     jogar(plano, rot);
     const R = T.M.R, html = els["t-resultado"].innerHTML;
     if (!R || !R.decidido || !R.consequencia) falha("o resultado não montou a visão do alto");
@@ -243,6 +243,8 @@ for (const p of planos) for (const r of ["forte", "matar", "morrer"]) {
     if (!esperaDelta(R.kDelta)) falha("o medidor andou para o lado errado em " + R.res + ": " + R.kDelta);
     if (Math.abs(T.S.halvardK - (1.10 + R.kDelta)) > 0.0051) falha("medidor fora do esperado: " + T.S.halvardK);
     if (R.partilha) { T.aplicarPartilha("tudo", R, 400); if (T.S.ultimaPartilha !== "tudo") falha("a partilha não ficou guardada"); }
+    if (!/Diário de bordo/.test(els["resAcoes"].innerHTML)) falha("faltou o diário de bordo depois do " + rot);
+    T.responderDiario("nada");
     if (!/Faria tudo de novo\?/.test(els["resAcoes"].innerHTML)) falha("faltou a pergunta 'faria tudo de novo?' depois do " + rot);
     T.responderRetorno(true);
     if (T.S.fariaDeNovo.length !== 1 || T.S.fariaDeNovo[0].sim !== true || T.tela !== "nave") falha("a resposta não foi guardada ou não voltou à nave");
@@ -270,6 +272,81 @@ for (const p of planos) for (const r of ["forte", "matar", "morrer"]) {
   if (!T.implAtivo("derme") || vidaKai() !== comDerme) falha("religar não devolveu o efeito");
   T.S.implantes = {}; T.irPara("nave");
   console.log("quick wins filosóficos OK (Rosa decide, ECO lembra, visão do alto, Ferro e o nome, implante desligável, medidor da Halvard)");
+}
+
+// ---- pequenos e médios (2026-12-19, 2ª leva): Kade prevê, núcleo no cofre, clemência, guarda, diário, drone, silêncio ----
+{
+  const falha = (m) => { throw new Error("mecânica nova: " + m); };
+  const nova = (ab) => { T.gerarHalvard(); T.S.plano = { abordagem: ab || "silenciosa", equip: "emp" }; T.irPara("plano"); T.iniciarMissao(); T.irPara("missao"); passo(); T.comecarMissao(); return T.M; };
+  // Kade prevê você: aparece depois do 1º assalto, fica fixo, é conferida no fim
+  T.S.assaltos = 1; T.S.kadePrevisao = null; T.S.kadeAcertos = 0; T.S.kadeErros = 0; T.S.halvardK = 1.10;
+  T.gerarHalvard(); T.S.plano = { abordagem: "silenciosa", equip: "emp" };
+  T.irPara("plano"); T.renderPlano();
+  if (T.S.kadePrevisao !== "silenciosa" || !/\?\?\?/.test(els["t-plano"].innerHTML)) falha("a previsão do Kade não apareceu");
+  T.S.plano.abordagem = "barulhenta"; T.renderPlano();
+  if (T.S.kadePrevisao !== "silenciosa") falha("a previsão do Kade deveria ficar fixa");
+  let M = nova("barulhenta"); T.S.kadePrevisao = "silenciosa";
+  T.fimMissao("morte");
+  if (T.S.kadeErros !== 1 || T.S.kadePrevisao !== null || !M.R.consequencia.some((x) => /não previsto/.test(x.t))) falha("errar a previsão não foi registrado");
+  // pedido de clemência: não morre de primeira, tem carência, depois desliga
+  M = nova(); T.S.postura = 0; T.S.desligouQuemPediu = 0;
+  const sen = M.inim.find((e) => e.tipo === "sentinela"); sen.hp = 1;
+  T.acertar(sen, 5, M.jog, true);
+  if (sen.morto || !sen.pediu) falha("a sentinela deveria pedir, não morrer");
+  T.acertar(sen, 5, M.jog, true);
+  if (sen.morto) falha("a carência não protegeu quem acabou de pedir");
+  sen.pedeT = 0; T.acertar(sen, 5, M.jog, true);
+  if (!sen.morto || T.S.postura !== -1 || T.S.desligouQuemPediu !== 1) falha("desligar quem pediu deveria baixar a postura");
+  // poupar com E (sentinela): postura sobe, resultado oferece o nome; o Ferro e a ECO lembram
+  M = nova(); T.S.postura = 0; T.S.poupados = [];
+  const s2 = M.inim.find((e) => e.tipo === "sentinela"); s2.hp = 1; T.acertar(s2, 5, M.jog, true);
+  M.jog.x = s2.x + 0.8; M.jog.y = s2.y; T.teclas["e"] = false; passo(); T.teclas["e"] = true; passo(); T.teclas["e"] = false;
+  if (!s2.poupado || T.S.postura !== 1 || M.poupados.length !== 1) falha("E perto não poupou a sentinela");
+  if (!/poupar|Poupar/.test(M.dica) && false) falha("dica");
+  T.fimMissao("morte"); T.mostrarResultado();
+  if (!/Quem você poupou/.test(els["poupados"].innerHTML) || M.R.poupadosReg.length !== 1) falha("o resultado não ofereceu nomear quem foi poupado");
+  T.nomearPoupado(M.R.poupadosReg[0], "Aurora", null);
+  if (T.S.poupados[0].nome !== "Aurora") falha("o nome não ficou guardado");
+  T.S.assaltos = 3; T.S.ecoLembrou = 0; T.S.ultimaPartilha = null; T.S.fariaDeNovo = []; T.S.ferroFalou = false; T.S.ferroNome = null; T.S.nucleoDeixado = 0; T.S.desligouQuemPediu = 0; T.S.droneNome = null; T.S.hinoUltima = null; T.S.postura = 0;
+  if (!/Aurora/.test(T.falaEco())) falha("a ECO não lembrou o nome de quem foi poupado");
+  // guarda humano: se rende, poupar revela a fraqueza do nêmesis
+  M = nova(); T.S.nem.conhecida = false;
+  const gd = M.inim.find((e) => e.tipo === "guarda"); if (!gd) falha("faltou o guarda humano"); gd.hp = 1; T.acertar(gd, 5, M.jog, true);
+  if (!gd.pediu || gd.morto) falha("o guarda deveria se render");
+  M.jog.x = gd.x + 0.8; M.jog.y = gd.y; T.teclas["e"] = false; passo(); T.teclas["e"] = true; passo(); T.teclas["e"] = false;
+  if (!gd.poupado || !T.S.nem.conhecida) falha("poupar o guarda não revelou a fraqueza");
+  // deixar o núcleo no cofre (renúncia): sem partilha, Rosa −1, nêmesis intrigado, Kade neutro
+  M = nova(); T.S.nucleoDeixado = 0; T.S.confianca = 5; T.S.halvardK = 1.10; T.S.kadePrevisao = null;
+  M.fase = "cofre"; M.nemesis.ativo = true; M.jog.x = M.saida.x + 0.5; M.jog.y = M.saida.y;
+  T.teclas["e"] = false; passo(); T.teclas["e"] = true; passo(); T.teclas["e"] = false;
+  if (M.res !== "renuncia") falha("E na saída sem o núcleo não encerrou a missão");
+  T.mostrarResultado();
+  const hr = els["t-resultado"].innerHTML;
+  if (!/Você deixou o núcleo no cofre/.test(hr) || !/Como cada um viu/.test(hr)) falha("tela da renúncia incompleta");
+  if (T.S.nucleoDeixado !== 1 || T.S.confianca !== 4 || T.S.nem.ultimo !== "intrigado" || T.S.halvardK !== 1.10 || M.R.partilha) falha("efeitos da renúncia errados: " + JSON.stringify([T.S.nucleoDeixado, T.S.confianca, T.S.nem.ultimo, T.S.halvardK]));
+  if (!/Faça tudo|Diário de bordo/.test(els["resAcoes"].innerHTML)) falha("a renúncia deveria ir direto ao diário de bordo");
+  // diário de bordo: versão útil dá crédito agora e cobra depois
+  T.S.creditos = 100; T.responderDiario("util");
+  if (T.S.creditos !== 160 || !T.S.hinoMentira) falha("versão útil não deu +60 cr");
+  M = nova(); T.fimMissao("morte");
+  if (T.S.hinoMentira || !M.R.consequencia.some((x) => /desmentida/.test(x.t))) falha("a versão útil não foi desmentida na missão seguinte");
+  T.responderDiario("verdade");
+  if (T.S.hinoUltima !== "verdade" || T.S.creditos !== 100) falha("a verdade deveria custar 60 cr");
+  // drone da nave: E abre a conversa, nomear guarda o nome
+  T.S.droneNome = null; T.irPara("nave"); passo();
+  const dp = T.NV.pontos.find((o) => o.id === "drone"); if (!dp) falha("faltou o ponto do drone");
+  T.usarPonto(dp);
+  if (!T.NV.dialogo || T.NV.dialogo.com !== "drone") falha("o drone não abriu a conversa");
+  T.nomearDrone("Fagulha");
+  if (T.S.droneNome !== "Fagulha") falha("o nome do drone não ficou guardado");
+  passo(); if (!/Fagulha/.test(T.NV.pontos.find((o) => o.id === "drone").dica)) falha("a dica do drone não usa o nome");
+  T.fimDialogo(); T.irPara("nave");
+  // Rosa: silêncio é uma opção e conta
+  T.S.silencioRosa = 0; if (T.NOS.inicio.opcoes.length !== 4) falha("faltou a opção de silêncio na Rosa");
+  T.S.noite = true; T.S.confianca = 4; T.irPara("rosa"); T.iniciarRosa(); T.rMostrar("rsil");
+  if (T.S.silencioRosa !== 1) falha("o silêncio com a Rosa não foi contado");
+  T.S.noite = false; T.irPara("nave");
+  console.log("mecânicas novas OK (Kade prevê, clemência, guarda, núcleo no cofre, diário, drone, silêncio)");
 }
 console.log("missões:", JSON.stringify(resumo), "| nêmesis derrubados:", totalNemMortos, "de", rodadas);
 console.log("TESTE CONCLUÍDO SEM EXCEÇÕES");

@@ -155,3 +155,12 @@ Sessão de 2026-12-18: do "Hello, World" à demo jogável.
 - **Artefato público:** ao atualizar, `publish_files` exige `shared_live: "public"` e `artifact_title`, e `list_files` antes.
 - **O espelho como mecânica:** custo orgânico por implante (−10 a −14%) e reações por nível do corpo (por quantidade de implantes), sem punição: a tripulação reage, não pontua.
 
+
+## Resultados da demo (2026-12-19, 2ª leva): clemência, guarda, núcleo, Kade, diário, drone, silêncio
+
+- **Decisão da escolha como estado, não como tela:** quem pede clemência continua no mundo (`e.pediu`); poupar é E perto, desligar é atirar de novo. Duas travas evitam decidir por acidente: 1 s de carência (`pedeT`) e a mira automática do celular ignorar quem pede.
+- **Fluxo da tela de resultado:** partilha → diário de bordo → "faria tudo de novo?". Cada passo troca o conteúdo de `#resAcoes`; o teste precisa percorrer o fluxo inteiro (o teste antigo do "faria de novo" quebrou até ser atualizado).
+- **Previsão do Kade e testes:** qualquer teste que mexe na escala da Halvard precisa zerar `S.assaltos` e `S.kadePrevisao`, senão a previsão soma ±0,01 e o resultado vira ruído.
+- **Drone como ponto:** transformar o drone em `NV.pontos` simplificou o alvo do E, mas exigiu excluí-lo (`robo`) do bloqueio de movimento, do caminho das pessoas e do teste de "jogador dentro de móvel".
+- **Foto pega o instante:** o clarão de rendição apareceu como retângulo enorme na primeira foto; efeitos de um quadro precisam ser pequenos e curtos ou a cena de foto precisa limpá-los (`M.fx.length = 0`).
+- **Ainda não testado por humano:** o equilíbrio do guarda (hp 14) e se a carência de 1 s basta no dedo.

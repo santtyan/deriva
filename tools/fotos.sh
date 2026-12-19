@@ -6,7 +6,7 @@
 set -u
 aqui="$(cd "$(dirname "$0")/.." && pwd)"
 saida="${1:?pasta de saída}"; sufixo="${2:-}"; shift $(( $# > 2 ? 2 : $# ))
-cenas=("$@"); [ ${#cenas[@]} -eq 0 ] && cenas=(criacao nave naveGente naveConversa naveConversaFerro naveComando naveOficina naveHangar naveMenu plano intro missao missaoTime missaoCostas missaoNemesis bancada naveEspelho ferroEspelho resultado resultadoFalha ferroVida rosaAindaNao ranking bancadaDesligada)
+cenas=("$@"); [ ${#cenas[@]} -eq 0 ] && cenas=(criacao nave naveGente naveConversa naveConversaFerro naveComando naveOficina naveHangar naveMenu plano intro missao missaoTime missaoCostas missaoNemesis bancada naveEspelho ferroEspelho resultado resultadoFalha ferroVida rosaAindaNao ranking bancadaDesligada planoKade missaoPede resultadoRenuncia resultadoPoupou diario naveDrone)
 trabalho="$HOME/snap/firefox/common/deriva-fotos"
 mkdir -p "$trabalho/perfil" "$saida"
 for cena in "${cenas[@]}"; do

@@ -128,6 +128,11 @@
   .alto { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1em; font-size: .88em; }
   .alto h4 { margin: .2em 0 .3em; color: var(--ocre); font-size: .9em; letter-spacing: .06em; text-transform: uppercase; }
   .alto ul { margin: 0; padding-left: 1.1em; } .alto li { margin-bottom: .25em; }
+  .persp { margin: .5em 0; font-size: .88em; } .persp p { margin: .25em 0; } .persp b { color: var(--ocre); }
+  .kade { margin: .4em 0; padding: .45em .7em; border-left: 3px solid #ff6b6b; background: rgba(255,107,107,.08); font-size: .9em; }
+  .kade small { display: block; color: #c9b8a6; margin-top: .15em; }
+  .nomear { margin: .5em 0; padding: .5em .7em; border: 1px solid #4a3a5a; background: rgba(255,255,255,.03); font-size: .9em; }
+  .nomear .acoes { margin-top: .35em; } .nomear .btn { font-size: .85em; padding: .3em .6em; }
   .retorno { margin-top: .6em; } .retorno p { margin: .2em 0; } .retorno small { color: #c9b8a6; }
 
   /* cena da Rosa */
@@ -410,6 +415,7 @@
     criado: false, creditos: 150, implantes: {}, confianca: 4, romance: false, noite: false,
     assaltos: 0, nem: null, hier: null, log: [], postura: 0, ferroFalou: false, ferroEspelho: false, espelhoEco: 0, dicas: {},
     ultimaPartilha: null, rosaAindaNao: false, fariaDeNovo: [], ecoLembrou: 0, ferroNome: null, desligados: {}, halvardK: 1.10,
+    kadePrevisao: null, kadeAcertos: 0, kadeErros: 0, poupados: [], desligouQuemPediu: 0, rendidosPoupados: 0, droneNome: null, hinoMentira: false, hinoUltima: null, nucleoDeixado: 0, silencioRosa: 0,
     plano: { abordagem: "silenciosa", equip: "emp" },
   });
   let S = estadoInicial();
@@ -434,6 +440,7 @@
     if (n.ultimo === "derrotado") return n.tipo === "robo"
       ? "Me reconstruíram depois da Doca 7. Corpo novo, " + nome + ". A memória eu fiz questão de guardar."
       : "Tá vendo esta cicatriz, " + nome + "? Foi você. Hoje eu devolvo.";
+    if (n.ultimo === "intrigado") return "Você abriu o meu cofre e saiu de mãos vazias, " + nome + ". Estou aqui para descobrir por quê.";
     if (n.ultimo === "humilhado") return "Você roubou a Halvard debaixo do meu nariz. Não sai daqui de novo, " + nome + ".";
     return "Então você é " + nome + ", da Vagalume. A Halvard paga bem pela sua cabeça.";
   }
@@ -585,6 +592,15 @@
       if (S.ferroNome === "seu") l.push("O Ferro tem um nome que é dele agora. O número de série ainda está no meu arquivo; deixei lá e não uso.");
       if (S.ferroNome === "dele") l.push("Você deixou o Ferro escolher o próprio nome. Ele ainda está escolhendo. Anotei o que ele já descartou.");
       if (S.ferroNome === "apelido") l.push("Para você, “Ferro” é um apelido. Para ele, ficou sem corrigir. Eu notei a diferença.");
+      if (S.nucleoDeixado > 0) l.push("Você deixou o núcleo no cofre. A Halvard ainda não sabe se foi medo ou escolha. Eu também não, e eu estava na sua frequência.");
+      const nomeados = S.poupados.filter((q) => q.nome);
+      if (nomeados.length) l.push("Você deu nome a quem ia ser desligado: " + nomeados[nomeados.length - 1].nome + ". Guardei o nome no lugar do código.");
+      else if (S.poupados.length) l.push("Você poupou um androide e deixou o código no lugar do nome. Eu respeito. Guardei os dois.");
+      if (S.desligouQuemPediu > 0) l.push("Aquele que pediu para não ser desligado... eu ainda tenho o áudio. Não apaguei.");
+      if (S.droneNome) l.push("Você deu nome ao drone de manutenção: " + S.droneNome + ". Ele é o único a bordo que não pode agradecer. Anotei assim mesmo.");
+      if (S.hinoUltima === "util") l.push("No diário de bordo você contou a versão que ajuda. Eu tenho a outra versão arquivada. Só digo isso.");
+      if (S.hinoUltima === "verdade") l.push("O diário de bordo tem a verdade, mesmo custando. É raro eu ter dois registros iguais.");
+      if (S.kadeAcertos + S.kadeErros >= 2 && S.kadeErros > S.kadeAcertos) l.push("Alguém tem tentado prever o que você faz e errado mais do que acerta. Não sei quem. Gosto disso.");
       const k = S.ecoLembrou++;
       if (l.length && k % 2 === 0) eco = l[Math.floor(k / 2) % l.length];
       salvar();
@@ -670,9 +686,14 @@
           ${o.t}</button>`).join("")}</div>
         <small>${sel.d}</small></div>`;
     };
+    // Kade prevê você (GDD: o vilão trata a pessoa como perfil): a previsão fica fixa enquanto o quadro está aberto e é conferida no fim
+    if (S.assaltos >= 1 && !S.kadePrevisao) { S.kadePrevisao = p.abordagem; salvar(); }
+    const kade = S.kadePrevisao ? `<p class="kade"><b>???</b> · Previsão para o próximo assalto: abordagem <b>${S.kadePrevisao === "silenciosa" ? "silenciosa" : "barulhenta"}</b>.
+      <small>${S.kadePrevisao === "silenciosa" ? "Você repete o que deu certo. Todo mundo repete." : "Quando o plano aperta, você escolhe o barulho. Já vi esse padrão."}</small></p>` : "";
     $("t-plano").innerHTML = `
       <h2>Quadro de assalto</h2>
       <p class="sub">Núcleo de dados no cofre da Doca 7 · guarda: ${esc(n.posto)} ${esc(nomeNem())}${n.conhecida ? " · fraqueza: " + esc(FRAQUEZAS[n.fraqueza].nome) : ""}</p>
+      ${kade}
       ${linha("abordagem", "Abordagem")}${linha("equip", "Equipamento")}
       <div class="linha"><span class="rotulo">Equipe</span>
         <div class="seg">${[["kai", S.perfil.nome], ["rosa", "Rosa"], ["ferro", "Ferro"]].map(([id, nome]) => `<span class="mbr"><canvas class="retrato" width="24" height="32" data-ret="${id}"></canvas>${esc(nome)}</span>`).join("")}</div>
@@ -729,7 +750,11 @@
       opcoes: [
         { t: "[Empática] Penso na sua irmã. Estamos mais perto de quitar o contrato dela.", d: 2, n: "r1a" },
         { t: "[Pragmática] Revisando a rota. A Halvard vai vir atrás da gente.", d: 0, n: "r1b" },
-        { t: "[Provocadora] Esperando você aparecer.", d: 1, n: "r1c" }] },
+        { t: "[Provocadora] Esperando você aparecer.", d: 1, n: "r1c" },
+        { t: "[Em silêncio] Ficar ao lado dela, sem dizer nada.", d: 2, n: "rsil" }] },
+    rsil: { rosto: "timida", silencio: true, texto: () => S.silencioRosa > 1
+        ? "Ela não pergunta nada, e você também não. A nave range, as estrelas passam. — Você vem aqui só para ficar. Eu sei que é de verdade. Tem gente que usa o silêncio como estratégia; você não. Obrigada por não preencher o espaço."
+        : "Ela abre a boca para falar, repara que você não vai dizer nada, e fecha de novo. Um minuto inteiro passa com o zumbido da nave e a respiração das duas pessoas. — Obrigada. Quase ninguém sabe ficar assim comigo.", auto: "meio" },
     r1a: { rosto: "timida", texto: () => "Você lembra disso? Eu falei uma vez, de passagem. E você guardou.", auto: "meio" },
     r1b: { rosto: "neutro", texto: () => "Sempre o trabalho. Tudo bem. Mas fica aqui um pouco, a vista ajuda a pensar.", auto: "meio" },
     r1c: { rosto: "sorriso", texto: () => "Ha! Ousadia. Por acaso eu estava mesmo passando por aqui. Por acaso.", auto: "meio" },
@@ -789,6 +814,7 @@
     if (id === "final") return rosaDecide();
     if (id === "calma") return rAmizade();
     const no = NOS[id];
+    if (no.silencio) { S.silencioRosa++; salvar(); }                      // esperar também é uma resposta (GDD 6.3b); ela só valoriza quando é sincero: ficar, não preencher
     $("rOps").innerHTML = ""; $("rNome").textContent = "Rosa";
     retratoRosa($("rRosa"), no.rosto);
     rDigitar(no.texto(), () => {
@@ -855,7 +881,7 @@
     const vivo = tela === "nave" && NV && NV.dialogo;
     if ((tela !== "rosa" && tela !== "ferro" && !vivo) || e.target.tagName === "INPUT") return;
     const bs = [...document.querySelectorAll("#rOps button")];
-    if (["1", "2", "3"].includes(e.key) && bs[+e.key - 1]) bs[+e.key - 1].click();
+    if (["1", "2", "3", "4"].includes(e.key) && bs[+e.key - 1]) bs[+e.key - 1].click();
     else if (vivo && e.key.toLowerCase() === "e" && !e.repeat && bs.length === 1) bs[0].click();      // E continua a fala (Enter e Espaço já ativam o botão em foco)
   });
 
@@ -899,7 +925,7 @@
     if (S.assaltos === 0) rDigitar("Estou calibrando o escudo, " + nome + ". Quando voltar do primeiro assalto, quero te perguntar uma coisa.", volta);
     else if (ferroEspelhoPendente()) fMostrar("espelho");
     else if (ferroVidaPendente()) fMostrar("vida");
-    else if (S.ferroFalou) rDigitar((S.ferroNome === "seu" ? "Ferro é meu nome. Continuo aprendendo a atender quando me chamam. " : S.ferroNome === "dele" ? "Você me deixou escolher o nome. Ainda estou escolhendo, e é a primeira vez que algo é assim. " : S.ferroNome === "apelido" ? "Ferro é um apelido, tudo bem. Mas notei que não me corrigi. " : "") + (S.postura > 0 ? "Ainda penso na nossa conversa, " + nome + ". Você me chamou de alguém. Estou tentando merecer isso."
+    else if (S.ferroFalou) rDigitar((S.poupados.some((q) => q.nome) ? "Soube que você deu um nome a um dos nossos que ia ser desligado: " + S.poupados.filter((q) => q.nome).pop().nome + ". Eu repeti o nome sozinho, depois. Só para ver como soa. " : S.desligouQuemPediu > 0 ? "Ouvi o que o Sentinela disse antes de calar. Eu teria dito o mesmo. " : "") + (S.ferroNome === "seu" ? "Ferro é meu nome. Continuo aprendendo a atender quando me chamam. " : S.ferroNome === "dele" ? "Você me deixou escolher o nome. Ainda estou escolhendo, e é a primeira vez que algo é assim. " : S.ferroNome === "apelido" ? "Ferro é um apelido, tudo bem. Mas notei que não me corrigi. " : "") + (S.postura > 0 ? "Ainda penso na nossa conversa, " + nome + ". Você me chamou de alguém. Estou tentando merecer isso."
       : S.postura < 0 ? "Ainda penso na nossa conversa, " + nome + ". Você disse o que eu esperava ouvir. Mesmo assim, continuo perguntando." : "Obrigado por me ouvir, " + nome + "."), volta);
     else fMostrar("inicio");
   }
@@ -1036,6 +1062,7 @@
                 alerta: false, reporta: 0, lento: 0, stun: 0, morto: false, semDano: 0, lado: 1, giroIdle: Math.random() < 0.5 ? 1 : -1, avisou: false };
     if (tipo === "drone") Object.assign(e, { hp: 5, max: 5, r: 0.3 });
     if (tipo === "sentinela") Object.assign(e, { hp: 24, max: 24, r: 0.3, v: visualAleatorio() });
+    if (tipo === "guarda") Object.assign(e, { hp: 14, max: 14, r: 0.3, v: Object.assign(visualAleatorio(), { farda: "#6a5f3f" }), nome: pick(["Tavares", "Moreira", "Quintas", "Brandão", "Rezende"]) });   // humano: sem escudo, sem faíscas
     if (tipo === "nemesis") {
       const m = [1, 1.3, 1.6][POSTOS.indexOf(S.nem.posto)];
       if (!S.nem.visual) S.nem.visual = visualAleatorio();                                  // saves antigos
@@ -1058,10 +1085,11 @@
       inim: [], tiros: [], fx: [], fase: "infiltrar", hack: 0, alarme: false, limpo: false,
       loot: { x: 14.5, y: 10.5, pego: false }, saida: { x: 2.5, y: 13.5 },
       fUsado: false, tempo: 0, tremor: 0, flashDano: 0, marca: { t: 0, tipo: "" },
-      radio: [], radioAtual: null, androideMsg: false, revelou: false, dicaT: 0, dicaTxt: "", campo: null, campoT: 0, nemEncontrado: false, estado: "intro", fimT: 0, superMsg: false,
+      radio: [], radioAtual: null, poupados: [], eAnt: true, androideMsg: false, revelou: false, dicaT: 0, dicaTxt: "", campo: null, campoT: 0, nemEncontrado: false, estado: "intro", fimT: 0, superMsg: false,
     };
     for (const [x, y] of [[12.5, 1.5], [19.5, 3.5], [20.5, 7.5], [9.5, 13.5], [5.5, 6.5]]) M.inim.push(criarInim("drone", x, y));
     for (const [x, y] of [[20.5, 12.5], [13.5, 6.5]]) M.inim.push(criarInim("sentinela", x, y));
+    M.inim.push(criarInim("guarda", 3.5, 8.5));                                           // único humano da guarda: pode se render
     M.nemesis = criarInim("nemesis", 13.2, 9.6); M.inim.push(M.nemesis);
     if (p.abordagem === "barulhenta") { M.alarme = true; for (const e of M.inim) if (e.tipo !== "nemesis") e.alerta = true; }
     $("mResumo").textContent = "Plano: abordagem " + p.abordagem + " · equipe: " + S.perfil.nome + ", Rosa e Ferro · " + (p.equip === "emp" ? "granada EMP" : "kit médico") + ".";
@@ -1225,7 +1253,7 @@
   function miraAssistida(dt) {
     const p = M.jog; let alvo = null, melhor = 0.3;
     for (const e of M.inim) {
-      if (e.morto || (e.tipo === "nemesis" && !e.ativo) || Math.hypot(e.x - p.x, e.y - p.y) > 10) continue;
+      if (e.morto || e.pediu || (e.tipo === "nemesis" && !e.ativo) || Math.hypot(e.x - p.x, e.y - p.y) > 10) continue;     // quem pede clemência não entra na mira automática
       const a = Math.atan2(e.y - p.y, e.x - p.x), d = Math.abs(dif(a, p.ang));
       if (d < melhor && visao(p.x, p.y, e.x, e.y)) { melhor = d; alvo = a; }
     }
@@ -1273,7 +1301,7 @@
     const dx = Math.cos(p.ang), dy = Math.sin(p.ang), parede = zbuf[W >> 1];
     let alvo = null, melhor = parede;
     for (const e of M.inim) {
-      if (e.morto) continue;
+      if (e.morto || e.poupado) continue;
       const rx = e.x - p.x, ry = e.y - p.y, ao = rx * dx + ry * dy, lat = Math.abs(rx * dy - ry * dx);
       if (ao > 0 && ao < melhor && lat < e.r + (toque ? 0.2 : 0.12)) { alvo = e; melhor = ao; }
     }
@@ -1281,6 +1309,7 @@
   }
   // dano num inimigo; `de` é quem atirou (para saber se acertou pela frente ou pelas costas); `mira` = tiro do jogador (mostra a marca na mira)
   function acertar(e, base, de, mira) {
+    if (e.pediu && e.pedeT > 0) return;                                        // carência: quem acabou de pedir não leva o tiro de quem ainda está com o dedo no gatilho
     let dano = base * (S.plano.abordagem === "barulhenta" ? 1.25 : 1);
     const ap = Math.atan2(de.y - e.y, de.x - e.x), rel = Math.abs(dif(ap, e.fac));
     const temEscudo = e.tipo === "sentinela" || e.tipo === "nemesis";
@@ -1298,14 +1327,39 @@
       if (!M.revelou) { M.revelou = true; radio("ECO", "Faíscas. Por baixo da farda, aquilo não era carne."); }
     }
     if (!e.alerta && e.tipo !== "nemesis") { e.alerta = true; e.reporta = 1.5; if (!M.alarme) radio("ECO", "Ele te viu e está chamando reforço. Derruba antes!"); }
-    if (e.hp <= 0) matar(e);
+    if (e.hp <= 0) {
+      // Sentinela (androide) e guarda (humano) pedem antes do último tiro; só se decide depois (GDD 6.3b: não é o placar que decide, é quem você quer ser)
+      if ((e.tipo === "sentinela" || e.tipo === "guarda") && !e.pediu) pedir(e);
+      else matar(e);
+    }
+  }
+  function pedir(e) {
+    e.hp = 1; e.pediu = true; e.pedeT = 1.0; e.reporta = 0; e.estado = "pede"; e.stun = 0;
+    M.fx.push({ x: e.x, y: e.y, t: 0.2, cor: "#fff3c4", tam: 0.5 });
+    if (e.tipo === "guarda") radio("Guarda " + e.nome, "“Para! Eu me rendo! Eu só estou aqui pelo turno!”");
+    else radio("Sentinela", "“Por favor... não me desligue. Eu ainda estou aqui.”");
+    if (!M.pedeMsg) { M.pedeMsg = true; radio("ECO", e.tipo === "guarda" ? "Ele largou a arma. Você decide: perto dele, E poupa; atirar de novo acaba com ele." : "Ele parou de atacar. Perto dele, E poupa. Atirar de novo desliga."); }
+  }
+  function poupar(e) {
+    e.poupado = true; e.pedeT = 0;
+    M.fx.push({ x: e.x, y: e.y, t: 0.2, cor: "#7fe08a", tam: 0.5 });
+    if (e.tipo === "guarda") {
+      S.rendidosPoupados++;
+      if (!S.nem.conhecida) { S.nem.conhecida = true; S.log.push("O guarda " + e.nome + " contou a fraqueza de " + nomeNem() + "."); }
+      radio("Guarda " + e.nome, "“Obrigado. Eu... escuta: " + S.nem.nome + " tem um ponto fraco. " + FRAQUEZAS[S.nem.fraqueza].nome + ".”");
+      M.poupados.push({ tipo: "guarda", nome: e.nome });
+    } else {
+      S.postura++;
+      radio("ECO", "Ele ficou parado, ainda ligado. Eu não sei o que isso diz sobre ele, " + S.perfil.nome + ". Sei o que diz sobre você.");
+      M.poupados.push({ tipo: "sentinela", nome: null });
+    }
   }
   // quem não está sendo controlado segura a posição, gira para o inimigo alertado mais próximo e atira (metade da pontaria e do dano)
   function atualizarAliado(m, dt) {
     const C = PERSONAGENS[m.id];
     let alvo = null, bd = 9;
     for (const e of M.inim) {
-      if (e.morto || !e.alerta || (e.tipo === "nemesis" && !e.ativo)) continue;
+      if (e.morto || e.pediu || !e.alerta || (e.tipo === "nemesis" && !e.ativo)) continue;
       const d = Math.hypot(e.x - m.x, e.y - m.y);
       if (d < bd && visao(m.x, m.y, e.x, e.y)) { bd = d; alvo = e; }
     }
@@ -1319,6 +1373,10 @@
     if (m.id === "rosa") usarHab(m, true);                                              // a Rosa solta a supressão sozinha
   }
   function matar(e) {
+    if (e.pediu && !e.poupado) {                                                // atirou de novo em quem pedia
+      if (e.tipo === "sentinela") { S.postura--; S.desligouQuemPediu++; }
+      else M.guardaMorto = true;
+    }
     e.morto = true;
     M.fx.push({ x: e.x, y: e.y, t: 0.45, cor: "#ffb347", tam: e.tipo === "drone" ? 0.9 : 1.6 });
     if (e.reporta > 0 && !M.alarme) radio("ECO", "Silenciado. Ninguém ouviu.");
@@ -1370,6 +1428,7 @@
     return melhor;
   };
   function atualizarInimigo(e, dt0) {
+    if (e.pediu) { e.pedeT = Math.max(0, (e.pedeT || 0) - dt0); e.flash = 0; return; }       // pede ou foi poupado: não ataca, não alerta
     if (e.morto || e.congelado || (e.tipo === "nemesis" && !e.ativo)) return;
     const p = e.alerta ? (alvoDe(e) || M.jog) : M.jog;           // vigiando, só nota quem você controla; alertado, vai no membro mais próximo
     e.flash = Math.max(0, e.flash - dt0);
@@ -1497,6 +1556,7 @@
 
     // objetivos
     const dPorta = Math.hypot(p.x - (PORTA.x + 0.5), p.y - (PORTA.y + 0.5));
+    const eAgora = !!teclas["e"], eBorda = eAgora && !M.eAnt; M.eAnt = eAgora;            // E de uma vez só (poupar, sair); hackear continua segurando
     M.dica = "";
     if (M.fase === "infiltrar" || M.fase === "hackear") {
       if (dPorta < 1.9) {
@@ -1521,6 +1581,16 @@
       if (Math.hypot(p.x - M.saida.x, p.y - M.saida.y) < 1.0) fimMissao("sucesso");
     }
 
+    // quem pede clemência: E perto poupa (o tiro seguinte desliga)
+    const pede = M.inim.find((e) => e.pediu && !e.poupado && !e.morto && Math.hypot(e.x - p.x, e.y - p.y) < 1.9);
+    if (pede) {
+      M.dica = (toque ? "Botão E: poupar" : "E: poupar") + " · atire para " + (pede.tipo === "guarda" ? "acabar com ele" : "desligar");
+      if (eBorda) poupar(pede);
+    } else if (M.fase === "cofre" && Math.hypot(p.x - M.saida.x, p.y - M.saida.y) < 1.6) {
+      M.dica = (toque ? "Botão E: " : "E: ") + "sair sem o núcleo";
+      if (eBorda) fimMissao("renuncia");
+    }
+
     // inimigos e projéteis
     M.campoT -= dt; if (M.campoT <= 0 || !M.campo) { calcCampo(); M.campoT = 0.3; }
     for (const e of M.inim) atualizarInimigo(e, dt);
@@ -1539,6 +1609,7 @@
     M.mapa[PORTA.y][PORTA.x] = "."; M.fase = "cofre";
     const e = M.nemesis; e.ativo = true; e.alerta = true; e.t = 1.2; M.nemEncontrado = true;
     radio(S.nem.nome, falaNemesis());
+    if (!S.dicas.renuncia) { S.dicas.renuncia = true; radio("ECO", "Cofre aberto. O núcleo está ali. Mas ninguém disse que você tem que levar."); }
   }
 
   function fimMissao(res) {
@@ -1546,7 +1617,7 @@
     M.estado = "fim"; M.fimT = 1.2; M.res = res; mouse.down = false;
     try { if (document.exitPointerLock) document.exitPointerLock(); } catch (e) { /* nada */ }
     const n = S.nem, nemMorto = M.nemesis.morto, nn = nomeNem();
-    const R = { res, loot: 0, bonus: [], nemTxt: "", rosaDelta: 0, partilha: res === "sucesso", kDelta: res === "sucesso" ? -0.01 : 0.02 };
+    const R = { res, loot: 0, bonus: [], nemTxt: "", rosaDelta: 0, partilha: res === "sucesso", kDelta: res === "sucesso" ? -0.01 : res === "renuncia" ? 0 : 0.02 };
     if (res === "sucesso") {
       R.loot = 400;
       if (M.limpo) R.bonus.push(["Infiltração limpa até o cofre", 100]);
@@ -1569,27 +1640,72 @@
       if (nova) n.forcas.push(nova);
       R.nemTxt = (n.tipo === "robo" ? nn + " foi desligado, mas a Halvard já está reconstruindo o corpo e copiando a memória." : nn + " caiu, mas sobreviveu com uma cicatriz nova.")
         + (nova ? " Vai voltar " + FORCAS[nova].nome.toLowerCase() + "." : " Vai voltar com rancor.");
+    } else if (res === "renuncia") {
+      // deixar o núcleo no cofre (renúncia, GDD 6.3b): sem saque, sem humilhar; o nêmesis não entende
+      n.ultimo = "intrigado";
+      R.nemTxt = nn + " viu você sair do cofre de mãos vazias. Não entendeu, e isso o incomoda.";
     } else {
       n.ultimo = "humilhado";
       if (!n.forcas.includes("obcecado")) n.forcas.push("obcecado");
       R.nemTxt = "Você fugiu com o núcleo debaixo do nariz de " + nn + ". Humilhado, ficou obcecado por você.";
     }
+    if (res === "renuncia") { S.nucleoDeixado++; S.confianca = clamp(S.confianca - 1, 0, 10); }
     if (M.nemEncontrado) n.encontros++;
     S.log.push("Assalto " + (S.assaltos + 1) + ": " + R.nemTxt);
     // Visão do alto (lente dos estoicos tardios, GDD 6.2): o que foi decidido por você e o que foi consequência
     const nomes = { kai: S.perfil.nome, rosa: "Rosa", ferro: "Ferro" };
     const caidos = M.time.filter((m) => m.caido).map((m) => nomes[m.id]);
     R.decidido = ["Abordagem " + (S.plano.abordagem === "silenciosa" ? "silenciosa" : "barulhenta"), "Equipamento: " + (S.plano.equip === "emp" ? "granada EMP" : "kit médico")];
+    if (res === "renuncia") R.decidido.push("Deixou o núcleo no cofre");
+    const extra = [];
+    // quem você poupou ou desligou (Detroit/Kant: a ação vira a pessoa que você é; GDD 6.3b)
+    R.poupadosReg = [];
+    for (const q of M.poupados) {
+      if (q.tipo === "sentinela") { const reg = { tipo: "sentinela", nome: null, codigo: "Lote " + rnd(2, 9) + ", exemplar " + rnd(10, 99), n: S.assaltos + 1 }; S.poupados.push(reg); R.poupadosReg.push(reg); }
+    }
+    const guardaP = M.poupados.find((q) => q.tipo === "guarda");
+    if (R.poupadosReg.length) extra.push({ t: "Você poupou " + (R.poupadosReg.length === 1 ? "um androide" : R.poupadosReg.length + " androides") + " (postura +" + R.poupadosReg.length + ")", c: "bom" });
+    if (guardaP) extra.push({ t: "O guarda " + guardaP.nome + " se rendeu e foi poupado. Contou a fraqueza de " + nn, c: "bom" });
+    else if (M.guardaMorto) extra.push({ t: "O guarda se rendeu e você atirou mesmo assim", c: "ruim" });
+    const desl = M.inim.filter((e) => e.tipo === "sentinela" && e.morto && e.pediu).length;
+    if (desl) extra.push({ t: "Você desligou " + (desl === 1 ? "um androide" : desl + " androides") + " que pediam para ficar (postura −" + desl + ")", c: "ruim" });
+    // Kade prevê você (Nick Land tardio, GDD 6.1): acertar acelera a escala dele, errar atrasa
+    if (S.kadePrevisao) {
+      const hit = S.kadePrevisao === S.plano.abordagem;
+      R.kDelta += hit ? 0.01 : -0.01; if (hit) S.kadeAcertos++; else S.kadeErros++;
+      extra.push({ t: hit ? "???: “Previsto.” A sua abordagem era a do perfil" : "???: não previsto. Você saiu do perfil", c: hit ? "ruim" : "bom" });
+      S.kadePrevisao = null;
+    }
+    // a versão útil do diário de bordo (Verdade ou versão útil): alguém confere depois
+    if (S.hinoMentira) { R.kDelta += 0.02; S.hinoMentira = false; extra.push({ t: "A versão útil que você contou no diário foi desmentida", c: "ruim" }); }
+    if (res === "renuncia") extra.push({ t: "Você deixou o núcleo na Doca 7. A Rosa não entendeu a escolha (−1 de confiança)", c: "ruim" });
+    R.perspectivas = perspectivas(res, nemMorto, M.limpo, M.alarme, M.nemEncontrado, M.time.find((m) => m.id === "rosa").caido, nn);
     const kAntes = S.halvardK;
     S.halvardK = Math.round(Math.min(2, Math.max(1, S.halvardK + R.kDelta)) * 100) / 100;
     R.consequencia = [
       { t: S.plano.abordagem === "silenciosa" ? (M.alarme ? "O alarme soou, apesar da abordagem silenciosa" : "Ninguém deu o alarme") : "Todos já sabiam que vocês estavam lá" },
       ...(caidos.length ? [{ t: "Caíram: " + caidos.join(", "), c: "ruim" }] : []),
-      { t: R.nemTxt, c: res === "morte" ? "ruim" : "bom" },
-      { t: "Escala da Halvard: " + fmtK(kAntes) + " → " + fmtK(S.halvardK) + (R.kDelta < 0 ? " (atrasou)" : " (acelerou)"), c: R.kDelta < 0 ? "bom" : "ruim" }];
+      { t: R.nemTxt, c: res === "morte" ? "ruim" : res === "renuncia" ? "" : "bom" },
+      ...extra,
+      { t: "Escala da Halvard: " + fmtK(kAntes) + " → " + fmtK(S.halvardK) + (Math.abs(R.kDelta) < 1e-9 ? " (sem mudança)" : R.kDelta < 0 ? " (atrasou)" : " (acelerou)"), c: Math.abs(R.kDelta) < 1e-9 ? "" : R.kDelta < 0 ? "bom" : "ruim" }];
     S.assaltos++;
     M.R = R;
     salvar();
+  }
+
+  // Perspectivismo (Nietzsche tardio, GDD 6.3b): a mesma missão contada por quem estava lá. Não há versão certa.
+  function perspectivas(res, nemMorto, limpo, alarme, encontrou, rosaCaiu, nn) {
+    const n = S.nem, robo = n.tipo === "robo", l = [];
+    if (res === "renuncia") l.push({ quem: "Rosa", t: "Você saiu do cofre sem nada. Eu fiquei olhando a porta sem saber se foi coragem ou medo." });
+    else if (res === "morte") l.push({ quem: "Rosa", t: rosaCaiu ? "Eu caí antes de você. Ainda vejo a luz do teto na minha cabeça." : "Eu vi você cair daqui. De onde eu estava, foi mais rápido do que parece." });
+    else if (limpo) l.push({ quem: "Rosa", t: "Foi como dançar. Ninguém nos viu e eu quase acreditei que era fácil." });
+    else l.push({ quem: "Rosa", t: "Deu certo por pouco. Eu contei três segundos que não existiam." });
+    if (res === "renuncia") l.push({ quem: nn, t: "Ele parou diante do núcleo e foi embora. Eu não sei o que isso diz de mim." });
+    else if (res === "morte") l.push({ quem: nn, t: encontrou ? "Foi simples. Foi mais simples do que eu esperava, e isso me deixou triste." : "Nem tive que me levantar. Mesmo assim, o crédito foi meu." });
+    else if (nemMorto) l.push({ quem: nn, t: robo ? "Escuro, e depois uma cópia minha acordando sem saber o que perdeu." : "O teto girou. Guardei o seu rosto." });
+    else l.push({ quem: nn, t: "Você passou pelo meu cofre como se eu fosse mobília." });
+    l.push({ quem: "Ferro", t: res === "morte" ? "Eu segurei a escotilha até a ECO mandar parar. Contei os passos que faltavam." : "Fiquei na escotilha e contei os passos que você faltava. Todos chegaram." });
+    return l;
   }
 
   // ----- resultado e partilha -----
@@ -1598,8 +1714,8 @@
     irPara("resultado");
     const el = $("t-resultado");
     el.innerHTML = `
-      <h2>${R.res === "sucesso" ? "Assalto concluído" : "A equipe caiu na Doca 7"}</h2>
-      <p class="sub">${R.res === "sucesso" ? "O núcleo de dados está a bordo da Vagalume." : "A ECO puxou vocês de volta para a nave. Sem saque desta vez."}</p>
+      <h2>${R.res === "sucesso" ? "Assalto concluído" : R.res === "renuncia" ? "Você deixou o núcleo no cofre" : "A equipe caiu na Doca 7"}</h2>
+      <p class="sub">${R.res === "sucesso" ? "O núcleo de dados está a bordo da Vagalume." : R.res === "renuncia" ? "O núcleo de dados continua na Doca 7. Sem saque, sem humilhação, sem explicação." : "A ECO puxou vocês de volta para a nave. Sem saque desta vez."}</p>
       <div class="linhas">
         ${R.loot ? `<p>Núcleo de dados: <span class="valor">${R.loot} cr</span></p>` : ""}
         ${R.bonus.map((b) => `<p>${esc(b[0])}: <span class="valor">+${b[1]} cr</span></p>`).join("")}
@@ -1609,8 +1725,12 @@
           <div><h4>Decidido por você</h4><ul id="altoDec">${R.decidido.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>
           <div><h4>Consequência</h4><ul>${R.consequencia.map((x) => `<li class="${x.c || ""}">${esc(x.t)}</li>`).join("")}</ul></div>
         </div>
+        <h3>Como cada um viu</h3>
+        <div class="persp" id="perspectivas">${R.perspectivas.map((x) => `<p><b>${esc(x.quem)}:</b> “${esc(x.t)}”</p>`).join("")}</div>
+        <div id="poupados"></div>
       </div>
       <div id="resAcoes"></div>`;
+    mostrarPoupados(R);
     const acoes = $("resAcoes");
     if (R.partilha) {
       acoes.innerHTML = `<h3>Partilha · ${total} créditos</h3>
@@ -1620,7 +1740,7 @@
           <button class="escolha" data-part="tudo"><span><b>Ficar com tudo</b><small>Você fica com ${total} cr. Rosa −2.</small></span></button>
         </div>`;
       acoes.querySelectorAll("[data-part]").forEach((b) => b.addEventListener("click", () => aplicarPartilha(b.dataset.part, R, total)));
-    } else perguntaRetorno();
+    } else passoDiario();
   }
   function aplicarPartilha(op, R, total) {
     const fator = { igual: 0.6, rosa: 0.4, tudo: 1 }[op], delta = { igual: 1, rosa: 2, tudo: -2 }[op];
@@ -1629,6 +1749,41 @@
     S.ultimaPartilha = op;                                          // a Rosa e a ECO lembram (GDD 6.3: o mundo lembra)
     salvar();
     const txt = { igual: "Partilha: dividida igualmente", rosa: "Partilha: parte maior para a Rosa", tudo: "Partilha: você ficou com tudo" }[op];
+    $("altoDec").insertAdjacentHTML("beforeend", "<li>" + txt + "</li>");
+    passoDiario();
+  }
+  // Chamar pelo nome (Detroit, Heidegger tardio: dar nome é acolher): quem você poupou pode ganhar um nome no lugar do código
+  const NOMES_POUPADOS = ["Aurora", "Lúcio", "Jade", "Noel", "Mirta", "Dante", "Tereza", "Caio"];
+  function mostrarPoupados(R) {
+    const box = $("poupados");
+    if (!R.poupadosReg.length) { box.innerHTML = ""; return; }
+    box.innerHTML = "<h3>Quem você poupou</h3>" + R.poupadosReg.map((reg, i) => {
+      const nomes = NOMES_POUPADOS.slice().sort(() => Math.random() - 0.5).slice(0, 3);
+      return `<div class="nomear" data-reg="${i}">O androide ainda tem o código <b>${esc(reg.codigo)}</b>. Quer chamá-lo pelo nome?
+        <div class="acoes">${nomes.map((nm) => `<button class="btn" data-nomear="${i}" data-nome="${nm}">${nm}</button>`).join("")}<button class="btn sec" data-nomear="${i}" data-nome="">Deixar o código</button></div></div>`;
+    }).join("");
+    box.querySelectorAll("[data-nomear]").forEach((b) => b.addEventListener("click", () => nomearPoupado(R.poupadosReg[+b.dataset.nomear], b.dataset.nome, b.closest(".nomear"))));
+  }
+  function nomearPoupado(reg, nome, el) {
+    reg.nome = nome || null; reg.escolheu = true; salvar();
+    if (el) el.innerHTML = nome ? "Você o chamou de <b>" + esc(nome) + "</b>. Ele repetiu o nome, baixinho, como quem testa o som." : "Você deixou o código <b>" + esc(reg.codigo) + "</b>. Ele não pediu outro.";
+  }
+  // Verdade ou versão útil (Hino, GDD 6.1): o relato que a ECO arquiva e os contratantes leem
+  function passoDiario() {
+    $("resAcoes").innerHTML = `<div class="retorno"><h3>Diário de bordo</h3><p><small>A ECO arquiva o relato deste assalto. Os contratantes leem. Quem escreve é você.</small></p>
+      <div class="escolhas">
+        <button class="escolha" data-diario="verdade"><span><b>Contar como foi</b><small>Contratantes pagam menos por quem não embeleza: −60 cr. A Halvard perde um pouco de terreno (escala −0,01).</small></span></button>
+        <button class="escolha" data-diario="util"><span><b>Contar a versão que ajuda</b><small>+60 cr. Alguém pode conferir depois.</small></span></button>
+        <button class="escolha" data-diario="nada"><span><b>Não contar nada</b><small>Sem custo, sem ganho. A ECO guarda o silêncio.</small></span></button>
+      </div></div>`;
+    $("resAcoes").querySelectorAll("[data-diario]").forEach((b) => b.addEventListener("click", () => responderDiario(b.dataset.diario)));
+  }
+  function responderDiario(op) {
+    S.hinoUltima = op;
+    if (op === "verdade") { S.creditos = Math.max(0, S.creditos - 60); S.halvardK = Math.round(Math.max(1, S.halvardK - 0.01) * 100) / 100; }
+    if (op === "util") { S.creditos += 60; S.hinoMentira = true; }
+    salvar();
+    const txt = { verdade: "Diário: o relato fiel (−60 cr)", util: "Diário: a versão que ajuda (+60 cr)", nada: "Diário: sem relato" }[op];
     $("altoDec").insertAdjacentHTML("beforeend", "<li>" + txt + "</li>");
     perguntaRetorno();
   }
@@ -1734,12 +1889,17 @@
         const frente = Math.abs(dif(Math.atan2(p.y - e.y, p.x - e.x), e.fac)) < 1.05 ? "f" : "c";
         let spr, alt = 0.85, elev = 0;
         if (e.tipo === "drone") { spr = sprDrone(aviso, atord); alt = 0.45; elev = 0.35; }
-        else if (e.tipo === "sentinela") { spr = sprPessoa(e.v, frente, aviso, atord, true, "sentinela"); alt = 0.62; }
+        else if (e.tipo === "sentinela") { spr = sprPessoa(e.v, frente, aviso, atord || !!e.pediu, !e.pediu, "sentinela"); alt = 0.62; }
+        else if (e.tipo === "guarda") { spr = sprPessoa(e.v, frente, aviso, atord || !!e.pediu, false, "guarda"); alt = e.pediu ? 0.52 : 0.62; }
         else { spr = sprPessoa(S.nem.visual, frente, aviso, atord, true, "nemesis"); alt = 0.68; }
         if (e.flash > 0) g.filter = "brightness(2.6)";
         if (e.lento > 0) g.filter = "hue-rotate(160deg)";
         colunas(spr, it, alt, elev);
         g.filter = "none";
+        if (e.pediu) {                                                        // marca de quem pede clemência (âmbar) ou foi poupado (verde)
+          const esc1 = ESC / it.ty, mx = Math.round(W / 2 * (1 + it.tx / it.ty)), my = Math.round(H / 2 + esc1 / 2 - esc1 * alt - 4);
+          if (mx >= 0 && mx < W && it.ty < zbuf[mx]) { g.fillStyle = e.poupado ? "#7fe08a" : "#ffd24a"; g.font = "bold 13px sans-serif"; g.textAlign = "center"; g.fillText(e.poupado ? "✓" : "…", mx, my - 2); }
+        }
       } else if (it.k === "m") {                                              // colega de equipe, com marca colorida e nome acima da cabeça
         const m = it.m, frente = Math.abs(dif(Math.atan2(p.y - m.y, p.x - m.x), m.ang)) < 1.05 ? "f" : "c";
         colunas(sprPessoa(m.v, frente, false, false, false, "aliado"), it, m.id === "ferro" ? 0.66 : 0.62, 0);
@@ -1921,10 +2081,11 @@
         { id: "rosa", nome: "Rosa", dica: "Falar com a Rosa", x: 20.5, y: 1.8, r: 0.3, ir: "rosa", pessoa: "rosa", ang: Math.PI / 2, casa: [20.5, 1.8], vel: 1.1, rota: [], espera: 5, anda: false },
         { id: "bancada", nome: "Bancada", dica: "Abrir a bancada de implantes", x: 12.0, y: 9.6, r: 0.45, ir: "bancada", spr: sprBancada, alt: 0.62 },
         { id: "ferro", nome: "Ferro", dica: "Falar com o Ferro", x: 3.0, y: 9.3, r: 0.3, ir: "ferro", pessoa: "ferro", ang: -Math.PI / 4, casa: [3.0, 9.3], vel: 0.95, rota: [], espera: 9, anda: false },
+        { id: "drone", nome: "Drone", dica: "Chamar o drone de manutenção", x: 8, y: 5.6, r: 0.25, robo: true, dialogo: true, spr: () => sprDrone(false, false), alt: 0.45, elev: 0.35 },
         { id: "eco", nome: "ECO", dica: "Ouvir a ECO", x: 20.5, y: 9.3, r: 0.35, acao: () => radioNave("ECO", falaEco(), true), spr: () => sprNucleoEco(Math.floor(performance.now() / 500) % 2), alt: 0.85 },
       ],
-      robo: { x: 8, y: 5.6, ang: 0, rota: [], espera: 2 },                      // drone de manutenção (robô: não imita gente)
-      barkCd: { rosa: 8, ferro: 14 }, dialogo: null,
+      robo: { x: 8, y: 5.6, ang: 0, rota: [], espera: 2 },                      // drone de manutenção (robô: não imita gente); o ponto "drone" segue este corpo
+      barkCd: { rosa: 8, ferro: 14, drone: 20 }, dialogo: null,
       tempo: 0, radioAtual: null, alvo: null, eAnt: false, ultimaEco: "", reaparecer: false,
     };
   }
@@ -1954,7 +2115,7 @@
   const ROBO_PONTOS = [[2.5, 5.5], [8, 6.2], [14, 5.4], [21, 6.2], [11.5, 5.8]];
   function caminho(ax, ay, bx, by) {                  // busca em largura sobre as células livres, desviando dos móveis
     const mp = NV.mapa, h = mp.length, w = mp[0].length;
-    const bloq = (x, y) => mp[y][x] !== "." || NV.pontos.some((q) => !q.pessoa && Math.hypot(q.x - (x + 0.5), q.y - (y + 0.5)) < q.r + 0.55);
+    const bloq = (x, y) => mp[y][x] !== "." || NV.pontos.some((q) => !q.pessoa && !q.robo && Math.hypot(q.x - (x + 0.5), q.y - (y + 0.5)) < q.r + 0.55);
     const sx = Math.floor(ax), sy = Math.floor(ay), tx = Math.floor(bx), ty = Math.floor(by);
     const ant = new Map([[sx + "," + sy, null]]), fila = [[sx, sy]];
     for (let i = 0; i < fila.length; i++) {
@@ -2024,6 +2185,10 @@
   function falasAmbiente(dt) {
     const p = NV.jog;
     for (const k in NV.barkCd) NV.barkCd[k] -= dt;
+    if (S.droneNome && NV.barkCd.drone <= 0) {
+      const d = NV.pontos.find((q) => q.id === "drone");
+      if (Math.hypot(d.x - p.x, d.y - p.y) < 3 && visao(p.x, p.y, d.x, d.y)) { NV.barkCd.drone = rnd(40, 70); radioNave(S.droneNome, pick(["bip.", "bip-bip.", "[a luz pisca duas vezes]"])); }
+    }
     for (const o of NV.pontos) {
       if (!o.pessoa || NV.barkCd[o.id] > 0 || Math.hypot(o.x - p.x, o.y - p.y) > 4.2 || !visao(p.x, p.y, o.x, o.y)) continue;
       NV.barkCd[o.id] = rnd(30, 50);
@@ -2038,7 +2203,33 @@
     NV.dialogo = { com: o.id }; NV.radioAtual = null;
     $("hud").classList.add("dialogo"); $("jogo").classList.add("naveDialogo");
     $("t-rosa").classList.add("on", "vivo");
-    if (o.id === "ferro") iniciarFerro(); else iniciarRosa();
+    if (o.id === "ferro") iniciarFerro(); else if (o.id === "drone") iniciarDrone(); else iniciarRosa();
+  }
+  // Dar nome (Heidegger tardio, GDD 6.3b): o drone de manutenção não imita gente, e mesmo assim dá para chamá-lo por um nome
+  const NOMES_DRONE = ["Fagulha", "Poeira", "Bipe", "Tico"];
+  function retratoDrone(cv) {
+    const r = pincel(cv.getContext("2d"));
+    r("#2a1f3a", 0, 0, 24, 32);
+    r("#2a3045", 2, 12, 20, 2); r("#46506a", 11, 10, 2, 4);
+    r("#5f6b85", 5, 14, 14, 11); r("#46506a", 7, 16, 10, 7);
+    r("#ffe14a", 10, 18, 4, 3); r("#2a3045", 10, 25, 4, 3);
+  }
+  function iniciarDrone() {
+    $("rConf").style.display = "none"; $("rRotR").textContent = "Drone"; $("rNome").textContent = S.droneNome || "Drone de manutenção";
+    $("rRotJ").textContent = S.perfil.nome + " (você)";
+    retratoDrone($("rRosa")); retratoJogador($("rJog"), S.perfil, S.implantes, true);
+    $("rFade").style.opacity = 0; $("rOps").innerHTML = "";
+    const volta = () => rBotao("◀ Voltar à nave", () => irPara("nave")).focus();
+    if (S.droneNome) { rDigitar("[" + S.droneNome + " acende a luz amarela, gira o corpo na sua direção e depois volta ao trabalho. O que o chamou aqui ficou no ar por um segundo a mais.]", volta); return; }
+    rDigitar("[O drone de manutenção parou diante de você e acendeu a luz amarela. Ele não fala. Ele só espera, como esperou durante todas as viagens, sem que ninguém o chamasse por nada.]", () => {
+      NOMES_DRONE.slice(0, 3).forEach((nm, k) => rBotao((k + 1) + ". Chamar de " + nm, () => nomearDrone(nm)));
+      rBotao("4. Deixar sem nome", () => { rDigitar("[A luz amarela se apaga e acende de novo. Ele volta para o corredor.]", volta); });
+    });
+  }
+  function nomearDrone(nm) {
+    S.droneNome = nm; salvar();
+    $("rOps").innerHTML = ""; $("rNome").textContent = nm;
+    rDigitar("[" + nm + " pisca duas vezes. Não é uma resposta, é só o que ele faz. Mas, daqui em diante, quando a ECO falar do corredor, vai dizer " + nm + " e não “unidade de manutenção”.]", () => rBotao("◀ Voltar à nave", () => irPara("nave")).focus());
   }
   function fimDialogo() {
     clearInterval(rTimer);
@@ -2047,13 +2238,13 @@
     $("t-rosa").classList.remove("on", "vivo");
   }
   function moverNave(o, dx, dy) {
-    const ok = (x, y) => livre(x, y, 0.2) && !NV.pontos.some((q) => Math.hypot(q.x - x, q.y - y) < q.r + 0.2);
+    const ok = (x, y) => livre(x, y, 0.2) && !NV.pontos.some((q) => !q.robo && Math.hypot(q.x - x, q.y - y) < q.r + 0.2);
     if (ok(o.x + dx, o.y)) o.x += dx;
     if (ok(o.x, o.y + dy)) o.y += dy;
   }
   function usarPonto(o) {
     for (const k in teclas) teclas[k] = false;
-    if (o.pessoa) falarCom(o);
+    if (o.pessoa || o.dialogo) falarCom(o);
     else if (o.ir) { if (o.ir === "criacao") voltarCriacao = "nave"; irPara(o.ir); }
     else if (o.acao) o.acao();
   }
@@ -2062,6 +2253,9 @@
     NV.tempo += dt;
     if (NV.radioAtual) { NV.radioAtual.t -= dt; if (NV.radioAtual.t <= 0) NV.radioAtual = null; }
     atualizarPessoas(dt); atualizarRobo(dt);
+    const dr = NV.pontos.find((q) => q.id === "drone"); dr.x = NV.robo.x; dr.y = NV.robo.y;
+    dr.nome = S.droneNome || "Drone"; dr.dica = S.droneNome ? "Falar com " + S.droneNome : "Chamar o drone de manutenção";
+    if (NV.dialogo && NV.dialogo.com === "drone") { NV.robo.rota = []; NV.robo.espera = 2; }          // fica parado enquanto você decide
     if (NV.dialogo) {                                              // em conversa: a câmera vira para quem fala e você fica parado
       const o = NV.pontos.find((q) => q.id === NV.dialogo.com);
       p.ang = girar(p.ang, Math.atan2(o.y - p.y, o.x - p.x), 4 * dt); NV.alvo = null; return;
@@ -2090,14 +2284,13 @@
     desenharParedes(p);
     const { proj, colunas } = projetor(p);
     const prox = proximoPasso();
-    const lista = NV.pontos.map((o) => ({ o, ...proj(o.x, o.y) })).concat([{ robo: NV.robo, ...proj(NV.robo.x, NV.robo.y) }]).filter((it) => it.ty > 0.15).sort((a, b) => b.ty - a.ty);
+    const lista = NV.pontos.map((o) => ({ o, ...proj(o.x, o.y) })).filter((it) => it.ty > 0.15).sort((a, b) => b.ty - a.ty);
     for (const it of lista) {
-      if (it.robo) { colunas(sprDrone(false, false), it, 0.45, 0.35 + Math.sin(NV.tempo * 3) * 0.03); continue; }
       const o = it.o;
       if (o.pessoa) {
         const frente = Math.abs(dif(Math.atan2(p.y - o.y, p.x - o.x), o.ang)) < 1.5 ? "f" : "c";
         colunas(sprPessoa(visualAliado(o.pessoa), frente, false, false, false, "aliado"), it, o.pessoa === "ferro" ? 0.66 : 0.62, o.anda ? Math.abs(Math.sin(NV.tempo * 9)) * 0.02 : 0);
-      } else colunas(o.spr(), it, o.alt, o.elev || 0);
+      } else colunas(o.spr(), it, o.alt, (o.elev || 0) + (o.robo ? Math.sin(NV.tempo * 3) * 0.03 : 0));
       const esc0 = ESC / it.ty, sx = Math.round(W / 2 * (1 + it.tx / it.ty));
       if (sx > 0 && sx < W && it.ty < zbuf[sx] && it.ty < 7) {                  // nome flutuante dos lugares e da tripulação
         const sy = Math.round(H / 2 + esc0 / 2 - esc0 * ((o.pessoa ? 0.62 : o.alt + (o.elev || 0)) ) - 5);
@@ -2221,6 +2414,20 @@
       if (c === "resultadoFalha") M.time[1].caido = true;
       fimMissao(c === "resultado" ? "sucesso" : "morte"); mostrarResultado(); return;
     }
+    if (c === "planoKade") { S.assaltos = 1; S.kadePrevisao = null; S.plano.abordagem = "silenciosa"; irPara("plano"); return; }
+    if (c === "resultadoRenuncia" || c === "resultadoPoupou" || c === "diario") {
+      irPara("plano"); iniciarMissao(); irPara("missao"); comecarMissao();
+      if (c === "resultadoPoupou") {
+        const sn = M.inim.find((e) => e.tipo === "sentinela"), gd = M.inim.find((e) => e.tipo === "guarda");
+        for (const e of [sn, gd]) { e.hp = 1; acertar(e, 5, M.jog, true); poupar(e); }
+        fimMissao("sucesso");
+      } else if (c === "diario") { fimMissao("sucesso"); }
+      else { M.fase = "cofre"; M.nemesis.ativo = true; fimMissao("renuncia"); }
+      mostrarResultado();
+      if (c === "diario") { S.ultimaPartilha = "igual"; passoDiario(); try { $("resAcoes").scrollIntoView(); } catch (e) { /* nada */ } }
+      return;
+    }
+    if (c === "naveDrone") { S.assaltos = 1; irPara("nave"); NV.barkCd = { rosa: 99, ferro: 99, drone: 99 }; Object.assign(NV.robo, { x: 6.6, y: 6.0, ang: 0, rota: [], espera: 99 }); Object.assign(NV.jog, { x: 5.2, y: 6.0, ang: 0 }); falarCom(NV.pontos.find((o) => o.id === "drone")); return; }
     if (c === "intro") { irPara("plano"); iniciarMissao(); irPara("missao"); return; }
     if (!c.startsWith("missao")) return;
     irPara("plano"); iniciarMissao(); irPara("missao"); comecarMissao();
@@ -2230,6 +2437,12 @@
       Object.assign(M.jog, { x: 5.5, y: 11.3, ang: Math.PI / 2 });
       Object.assign(M.time[2], { x: 5.5, y: 13.6, ang: -Math.PI / 2 }); Object.assign(M.time[1], { x: 4.6, y: 12.9, ang: -Math.PI / 2 });
       M.time[1].hp = 2; return;
+    }
+    if (c === "missaoPede") {
+      const sn = M.inim.find((e) => e.tipo === "sentinela"), gd = M.inim.find((e) => e.tipo === "guarda");
+      Object.assign(sn, { x: 18.5, y: 3.3, fac: -Math.PI / 2 }); Object.assign(gd, { x: 19.9, y: 3.6, fac: -Math.PI / 2 });
+      for (const e of [sn, gd]) { e.hp = 1; acertar(e, 5, M.jog, true); e.pedeT = 0; }
+      M.radio.length = 0; M.radioAtual = null; M.fx.length = 0; return;
     }
     const alvo = c === "missaoNemesis" ? M.nemesis : M.inim.find((e) => e.tipo === "sentinela");
     if (alvo === M.nemesis) M.nemesis.ativo = true;
