@@ -4,7 +4,7 @@ let src = fs.readFileSync(process.argv[2], "utf8").split("<script>")[1].split("<
 // expõe internos numa cópia temporária
 const fim = src.lastIndexOf("})();");
 src = src.slice(0, fim) +
-  "window.__t = { get S(){return S}, get M(){return M}, get tela(){return tela}, irPara, iniciarMissao, comecarMissao, teclas, mouse, fimMissao, mostrarResultado," +
+  "window.__t = { get S(){return S}, get M(){return M}, get tela(){return tela}, trocar, chamarRosa, irPara, iniciarMissao, comecarMissao, teclas, mouse, fimMissao, mostrarResultado," +
   " get NV(){return NV}, MAPA_NAVE, proximoPasso, usarPonto, renderRanking, renderPlano, renderBancada, renderNave, iniciarRosa, rMostrar, NOS, fMostrar, NOS_F, PORTA, usarHab, usarEquip, trocar, gerarHalvard, matar, joy, rosaDecide, aplicarPartilha, responderRetorno, falaEco, ferroVidaPendente, ferroQuer, implAtivo, alternarImplante, organico, acertar, pedir, poupar, passoDiario, responderDiario, nomearPoupado, nomearDrone, iniciarDrone, falarCom, fimDialogo };\n" + src.slice(fim);
 
 const noop = () => {};
@@ -347,6 +347,30 @@ for (const p of planos) for (const r of ["forte", "matar", "morrer"]) {
   if (T.S.silencioRosa !== 1) falha("o silêncio com a Rosa não foi contado");
   T.S.noite = false; T.irPara("nave");
   console.log("mecânicas novas OK (Crasso prevê, clemência, guarda, núcleo no cofre, diário, drone, silêncio)");
+}
+{
+  const nova = () => { T.gerarHalvard(); T.irPara("plano"); T.iniciarMissao(); T.irPara("missao"); passo(); T.comecarMissao(); return T.M; };
+  const rosaDe = (M) => M.time.find((m) => m.id === "rosa");
+  const abrir = (M) => { Object.assign(M.jog, { x: 14.5, y: 8.0, ang: Math.PI / 2 }); T.teclas.e = true; for (let i = 0; i < 400 && M.fase !== "cofre"; i++) { M.jog.hp = M.jog.max; passo(); } T.teclas.e = false; };
+  T.S.assaltos = 1; T.S.avesso = {}; T.S.confianca = 6; T.S.ultimaPartilha = "igual"; T.S.kadePrevisao = null; T.S.desligouQuemPediu = 0;
+  let M = nova(); abrir(M);
+  if (rosaDe(M).avesso) falha("com partilha justa a Rosa não deveria irromper");
+  T.S.ultimaPartilha = "tudo"; T.S.avesso = {}; M = nova(); abrir(M);
+  const r = rosaDe(M); if (!r.avesso) falha("o avesso da Rosa não irrompeu");
+  const d0 = Math.hypot(M.nemesis.x - r.x, M.nemesis.y - r.y);
+  for (let i = 0; i < 60; i++) { M.jog.hp = M.jog.max; r.hp = r.max; passo(); }
+  if (!(Math.hypot(M.nemesis.x - r.x, M.nemesis.y - r.y) < d0)) falha("a Rosa não foi atrás do nêmesis");
+  T.trocar(1); if (M.jog === r) falha("não deveria dar para controlar quem está no avesso");
+  T.chamarRosa(r); if (r.avesso || !T.S.avesso.rosa.voltou) falha("com confiança 6 a Rosa deveria voltar");
+  T.fimMissao("morte");
+  if (!M.R.consequencia.some((x) => /saiu do plano/.test(x.t))) falha("o resultado não conta o avesso da Rosa");
+  M = nova(); abrir(M); if (rosaDe(M).avesso) falha("o avesso da Rosa só irrompe uma vez");
+  T.S.avesso = {}; T.S.confianca = 2; M = nova(); abrir(M); T.chamarRosa(rosaDe(M)); if (!rosaDe(M).avesso) falha("com confiança 2 ela não deveria voltar");
+  T.S.avesso = {}; M = nova(); const f = M.time.find((m) => m.id === "ferro"); f.hp = 2; passo();
+  if (!f.avesso || !T.S.avesso.ferro) falha("o avesso do Ferro não irrompeu");
+  T.S.confianca = 5; T.S.rosaExplicar = true; T.S.noite = false; T.irPara("rosa"); T.iniciarRosa();
+  console.log("avesso e a pessoa decide OK");
+  T.S.rosaExplicar = false; T.S.ultimaPartilha = null; T.irPara("nave");
 }
 console.log("missões:", JSON.stringify(resumo), "| nêmesis derrubados:", totalNemMortos, "de", rodadas);
 console.log("TESTE CONCLUÍDO SEM EXCEÇÕES");

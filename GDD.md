@@ -579,6 +579,8 @@ O homem que cuida da própria gente fazendo coisas que não consegue contar a el
 - **A mãe:** está viva e liga. O amor dela é a única dívida que ele não consegue pagar.
 - **"Faço isso por vocês":** a frase que leva ao Trono.
 
+**Avesso e "a pessoa decide" em todos os companheiros** [decisão do usuário em 2026-12-19]: todo companheiro tem os dois, com **mais profundidade nos romanceáveis** (Rosa, Iara e Clara): gatilho próprio, aviso antes, cena depois e uma resposta que muda a relação. Os outros têm o gatilho e um pedido que podem recusar.
+
 **Famílias e segredos** [decisão do usuário em 2026-12-19]
 
 Profissão, fé e filosofia estão nas tabelas acima; aqui fica **quem espera** cada um e **o que esconde**.
@@ -1251,6 +1253,7 @@ Androides e humanos usam o mesmo corpo na missão (sprite 16×40); o androide s�
 **Segunda leva (2026-12-19, "aplicar todos"):**
 - **Androide que pede para não ser desligado** (Detroit, referência principal): ao receber o golpe final, a Sentinela para de atacar, fica com 1 de vida e pede (“por favor, não me desligue”). Perto dela, **E poupa** (postura +1); **atirar de novo desliga** (postura −1, a ECO guarda o áudio). Tem 1 s de carência para o dedo no gatilho não decidir por você, e quem pede sai da mira automática. Na tela de resultado, **"Quem você poupou"**: dá para chamar o androide por um de três nomes ou deixar o código de lote; o Ferro e a ECO lembram (`S.poupados`, `S.desligouQuemPediu`). Alimenta `S.postura`, o nome do Ferro e, no futuro, a escola do Ferro.
 - **Poupar ou render inimigo** (Schopenhauer + Kant): novo inimigo **guarda humano** (hp 14, sem escudo, sem faíscas). Rende-se no golpe final; poupar não alerta e **conta a fraqueza do nêmesis** (`S.nem.conhecida`); atirar mesmo assim fica na consequência.
+- **Avesso** (Schelling) e **a pessoa decide** (Srinivasan) na missão, cada avesso uma vez por jogo salvo (`S.avesso`): a **Rosa**, se você ficou com tudo na partilha ou a confiança é 3 ou menos, avisa no começo e, quando o nêmesis aparece, larga o plano para atacá-lo (o alarme soa, não dá para controlá-la; **E** perto a chama, e ela volta só com confiança 4 ou mais); depois conversa sobre a raiva (`S.rosaExplicar`). O **Ferro**, com 2 de vida e sem ser o controlado, corre para a escotilha e usa o kit em si; e não atira em androide se você desligou quem pediu.
 - **Deixar o núcleo no cofre** (Eckhart): com o cofre aberto, perto da escotilha, **E: sair sem o núcleo**. Sem saque e sem partilha; Rosa −1; o nêmesis fica "intrigado" (fala nova); a escala da Vigília não muda; a ECO avisa uma vez que ninguém disse que você precisa levar (`S.nucleoDeixado`).
 - **Perspectivismo** (Nietzsche tardio): a visão do alto ganha **"Como cada um viu"**, com a mesma missão contada pela Rosa, pelo nêmesis e pelo Ferro; muda conforme o desfecho. Nenhuma versão é a certa.
 - **Crasso prevê você** (Nick Land tardio): a partir do 2º assalto, o quadro mostra uma previsão assinada “???” (a última abordagem). Acertar acelera a escala da Vigília (+0,01), errar atrasa (−0,01) (`S.kadeAcertos`, `S.kadeErros`).

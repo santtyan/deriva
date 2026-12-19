@@ -415,7 +415,7 @@
     criado: false, creditos: 150, implantes: {}, confianca: 4, romance: false, noite: false,
     assaltos: 0, nem: null, hier: null, log: [], postura: 0, ferroFalou: false, ferroEspelho: false, espelhoEco: 0, dicas: {},
     ultimaPartilha: null, rosaAindaNao: false, fariaDeNovo: [], ecoLembrou: 0, ferroNome: null, desligados: {}, halvardK: 1.10,
-    kadePrevisao: null, kadeAcertos: 0, kadeErros: 0, poupados: [], desligouQuemPediu: 0, rendidosPoupados: 0, droneNome: null, hinoMentira: false, hinoUltima: null, nucleoDeixado: 0, silencioRosa: 0,
+    kadePrevisao: null, kadeAcertos: 0, kadeErros: 0, poupados: [], desligouQuemPediu: 0, rendidosPoupados: 0, droneNome: null, hinoMentira: false, hinoUltima: null, nucleoDeixado: 0, silencioRosa: 0, avesso: {}, rosaExplicar: false,
     plano: { abordagem: "silenciosa", equip: "emp" },
   });
   let S = estadoInicial();
@@ -799,6 +799,15 @@
     retratoJogador($("rJog"), S.perfil, S.implantes, true);
     $("rFade").style.opacity = 0; $("rOps").innerHTML = ""; $("rNome").textContent = "Rosa";
     const nome = S.perfil.nome;
+    if (S.rosaExplicar) {
+      retratoRosa($("rRosa"), "neutro");
+      const responder = (d, fala) => { S.confianca = clamp(S.confianca + d, 0, 10); rConf = S.confianca; rSetConf(); $("rOps").innerHTML = ""; rDigitar(fala, () => rBotao("Continuar ▶", iniciarRosa).focus()); S.rosaExplicar = false; salvar(); };
+      rDigitar("Rosa não desvia o olhar. — Não vou pedir desculpa pela raiva, " + nome + ". Ela é justa. Vou pedir por ter deixado vocês sem cobertura.", () => {
+        rBotao("1. A raiva é sua. Só me avisa antes.", () => responder(1, "Rosa demora um pouco. — Isso eu posso prometer. Avisar. Não ficar quieta."));
+        rBotao("2. Da próxima vez, você obedece.", () => responder(-1, "Rosa cruza os braços. — Não prometo. Você é o capitão, não é o dono da minha raiva."));
+      });
+      return;
+    }
     if (!S.noite) {                                    // conversa curta
       retratoRosa($("rRosa"), S.romance ? "timida" : "sorriso");
       const t = S.assaltos === 0
@@ -1107,6 +1116,53 @@
     radio("ECO", S.plano.abordagem === "silenciosa"
       ? "Câmeras desligadas. Eles não sabem que estamos aqui. Se alguém te vir, derruba antes que ele chame reforço."
       : "Entrada barulhenta, então. Todo mundo já sabe que você chegou. O cofre fica no centro da doca.");
+    if (rosaNoLimite()) radio("Rosa", "Eu vim. Mas se eu vir quem manda aqui, não garanto que fico onde você me deixou.");
+    if (S.desligouQuemPediu > 0) radio("Ferro", "Não vou atirar em androide, " + S.perfil.nome + ". Eu vi o que você fez com quem pediu.");
+  }
+  // ----- Avesso (ética de Schelling, GDD 6.3): uma vez, com gatilho fixo, a vontade própria toma conta -----
+  const rosaNoLimite = () => !S.avesso.rosa && (S.ultimaPartilha === "tudo" || S.confianca <= 3);
+  function irAte(m, tx, ty, vel, dt) {                       // anda pelo mapa até perto de (tx, ty), contornando paredes
+    const ini = Math.floor(ty) * MW + Math.floor(tx), meu = Math.floor(m.y) * MW + Math.floor(m.x);
+    let x = tx, y = ty;
+    if (ini !== meu) {
+      const d = new Int16Array(MW * MH).fill(-1), q = [ini]; d[ini] = 0;
+      for (let i = 0; i < q.length; i++) for (const k of [q[i] + 1, q[i] - 1, q[i] + MW, q[i] - MW]) {
+        if (k < 0 || k >= MW * MH || d[k] !== -1 || M.mapa[Math.floor(k / MW)][k % MW] !== ".") continue;
+        d[k] = d[q[i]] + 1; q.push(k);
+      }
+      for (const k of [meu + 1, meu - 1, meu + MW, meu - MW]) if (d[k] >= 0 && d[k] < d[meu]) { x = k % MW + 0.5; y = Math.floor(k / MW) + 0.5; break; }
+    }
+    const a = Math.atan2(y - m.y, x - m.x);
+    m.ang = girar(m.ang, a, 8 * dt);
+    mover(m, Math.cos(a) * vel * dt, Math.sin(a) * vel * dt, 0.2);
+  }
+  function irromperRosa() {
+    const r = M.time.find((m) => m.id === "rosa");
+    if (!rosaNoLimite() || r.caido) return;
+    r.avesso = { t: 12, chamada: false }; M.avessoRosa = true;
+    S.avesso.rosa = { voltou: false }; S.rosaExplicar = true; salvar();
+    if (M.jog === r) trocar();
+    radio("Rosa", "Foi gente desse uniforme que levou a minha irmã. Não me segura.");
+    disparaAlarme("A Rosa saiu do plano! Eles sabem onde vocês estão!");
+  }
+  function chamarRosa(r) {                                    // a pessoa decide: você pede, ela responde
+    r.avesso.chamada = true;
+    if (S.confianca >= 4) { r.avesso = null; S.avesso.rosa.voltou = true; salvar(); radio("Rosa", "...Tá. Eu volto. Não é por você mandar, é porque vocês estão sem cobertura."); }
+    else radio("Rosa", "Agora não. Você teve a sua vez de me ouvir.");
+  }
+  function avessoRosa(m, dt) {
+    const e = M.nemesis;
+    m.avesso.t -= dt;
+    if (m.avesso.t <= 0 || e.morto) { m.avesso = null; return; }
+    if (Math.hypot(e.x - m.x, e.y - m.y) < 5 && visao(m.x, m.y, e.x, e.y)) {
+      m.ang = girar(m.ang, Math.atan2(e.y - m.y, e.x - m.x), 8 * dt);
+      if (m.cd <= 0) { m.cd = PERSONAGENS.rosa.cad * 1.3; m.recuo = 1; acertar(e, PERSONAGENS.rosa.dano * 0.6, m, false); M.fx.push({ x: e.x, y: e.y, t: 0.12, cor: "#ff8a5c", tam: 0.3 }); }
+    } else irAte(m, e.x, e.y, 2.4, dt);
+  }
+  function irromperFerro(m) {
+    m.avesso = { t: 7 }; M.avessoFerro = true; S.avesso.ferro = true; salvar();
+    radio("Ferro", "Não. Ainda não. Eu não vou parar aqui.");
+    if (S.plano.equip === "med" && !M.fUsado) { M.fUsado = true; m.hp = m.max; radio("ECO", "O Ferro usou o kit médico do time em si mesmo."); }
   }
   $("mComecar").addEventListener("click", comecarMissao);
 
@@ -1143,8 +1199,12 @@
   function trocar(alvo) {
     if (!M || M.estado !== "jogando") return;
     let i = M.ativo;
-    if (typeof alvo === "number") { if (alvo === M.ativo || !M.time[alvo] || M.time[alvo].caido) return; i = alvo; }
-    else for (let k = 1; k <= M.time.length; k++) { const j = (M.ativo + k) % M.time.length; if (!M.time[j].caido) { i = j; break; } }
+    if (M.time.every((m) => m.caido || m.avesso)) for (const m of M.time) m.avesso = null;       // ninguém mais de pé: volta ao time
+    if (typeof alvo === "number") {
+      if (alvo === M.ativo || !M.time[alvo] || M.time[alvo].caido) return;
+      if (M.time[alvo].avesso) { radio(PERSONAGENS[M.time[alvo].id].nome(), "Agora não."); return; }
+      i = alvo;
+    } else for (let k = 1; k <= M.time.length; k++) { const j = (M.ativo + k) % M.time.length; if (!M.time[j].caido && !M.time[j].avesso) { i = j; break; } }
     if (i === M.ativo && !M.jog.caido) return;
     M.ativo = i; M.jog = M.time[i]; M.jog.dashT = 0;
     M.troca = { t: 0.35, nome: PERSONAGENS[M.jog.id].nome() };
@@ -1357,9 +1417,17 @@
   // quem não está sendo controlado segura a posição, gira para o inimigo alertado mais próximo e atira (metade da pontaria e do dano)
   function atualizarAliado(m, dt) {
     const C = PERSONAGENS[m.id];
+    if (m.id === "ferro" && !m.avesso && !S.avesso.ferro && m.hp <= 2) irromperFerro(m);
+    if (m.avesso) {
+      if (m.id === "rosa") return avessoRosa(m, dt);
+      m.avesso.t -= dt;                                       // o Ferro agarra a vida: larga a posição e corre para a saída
+      if (m.avesso.t <= 0) m.avesso = null; else if (Math.hypot(m.x - M.saida.x, m.y - M.saida.y) > 0.6) irAte(m, M.saida.x, M.saida.y, 2.6, dt);
+      return;
+    }
     let alvo = null, bd = 9;
     for (const e of M.inim) {
       if (e.morto || e.pediu || !e.alerta || (e.tipo === "nemesis" && !e.ativo)) continue;
+      if (m.id === "ferro" && e.tipo === "sentinela" && S.desligouQuemPediu > 0) continue;   // a pessoa decide: ele não atira em androide
       const d = Math.hypot(e.x - m.x, e.y - m.y);
       if (d < bd && visao(m.x, m.y, e.x, e.y)) { bd = d; alvo = e; }
     }
@@ -1586,6 +1654,9 @@
     if (pede) {
       M.dica = (toque ? "Botão E: poupar" : "E: poupar") + " · atire para " + (pede.tipo === "guarda" ? "acabar com ele" : "desligar");
       if (eBorda) poupar(pede);
+    } else if (M.time.some((m) => m.id === "rosa" && m.avesso && !m.avesso.chamada && Math.hypot(m.x - p.x, m.y - p.y) < 2.2)) {
+      M.dica = (toque ? "Botão E: " : "E: ") + "chamar a Rosa de volta";
+      if (eBorda) chamarRosa(M.time.find((m) => m.id === "rosa"));
     } else if (M.fase === "cofre" && Math.hypot(p.x - M.saida.x, p.y - M.saida.y) < 1.6) {
       M.dica = (toque ? "Botão E: " : "E: ") + "sair sem o núcleo";
       if (eBorda) fimMissao("renuncia");
@@ -1609,6 +1680,7 @@
     M.mapa[PORTA.y][PORTA.x] = "."; M.fase = "cofre";
     const e = M.nemesis; e.ativo = true; e.alerta = true; e.t = 1.2; M.nemEncontrado = true;
     radio(S.nem.nome, falaNemesis());
+    irromperRosa();
     if (!S.dicas.renuncia) { S.dicas.renuncia = true; radio("ECO", "Cofre aberto. O núcleo está ali. Mas ninguém disse que você tem que levar."); }
   }
 
@@ -1680,6 +1752,12 @@
     if (S.hinoMentira) { R.kDelta += 0.02; S.hinoMentira = false; extra.push({ t: "A versão útil que você contou no diário foi desmentida", c: "ruim" }); }
     if (res === "renuncia") extra.push({ t: "Você deixou o núcleo na Doca 7. A Rosa não entendeu a escolha (−1 de confiança)", c: "ruim" });
     R.perspectivas = perspectivas(res, nemMorto, M.limpo, M.alarme, M.nemEncontrado, M.time.find((m) => m.id === "rosa").caido, nn);
+    if (M.avessoRosa) {
+      extra.push({ t: "A Rosa saiu do plano para ferir a Vigília" + (S.avesso.rosa.voltou ? " e voltou quando você chamou" : ""), c: "ruim" });
+      const v = R.perspectivas.find((x) => x.quem === "Rosa");
+      if (v) v.t = "Eu vi o uniforme e não vi mais nada. Não me arrependo da raiva. Me arrependo de ter deixado vocês.";
+    }
+    if (M.avessoFerro) extra.push({ t: "O Ferro largou a posição para se salvar", c: "ruim" });
     const kAntes = S.halvardK;
     S.halvardK = Math.round(Math.min(2, Math.max(1, S.halvardK + R.kDelta)) * 100) / 100;
     R.consequencia = [
@@ -2414,6 +2492,7 @@
     if (c === "ranking") { S.assaltos = 2; S.halvardK = 1.07; irPara("ranking"); return; }
     if (c === "bancadaDesligada") { S.assaltos = 1; S.implantes = { derme: true, otica: true }; S.desligados = { otica: true }; irPara("bancada"); return; }
     if (c === "ferroVida") { S.assaltos = 2; S.ferroFalou = true; S.ferroEspelho = true; irPara("ferro"); return; }
+    if (c === "avessoRosa") { S.assaltos = 1; S.ultimaPartilha = "tudo"; gerarHalvard(); irPara("plano"); iniciarMissao(); irPara("missao"); comecarMissao(); Object.assign(M.jog, { x: 14.5, y: 6.5, ang: Math.PI / 2 }); abrirCofre(); return; }
     if (c === "rosaAindaNao") { S.assaltos = 1; S.noite = true; S.confianca = 9; S.ultimaPartilha = "tudo"; irPara("rosa"); rMostrar("final"); return; }
     if (c === "resultado" || c === "resultadoFalha") {
       irPara("plano"); iniciarMissao(); irPara("missao"); comecarMissao();
