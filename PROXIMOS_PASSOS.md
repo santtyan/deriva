@@ -36,6 +36,21 @@ Referências escolhidas (só mecânica e tema, nunca nomes ou arte): **Detroit: 
 18. [ ] **Soltar: renúncia e compaixão** (Eckhart e Schopenhauer, a Silêncio; GDD 6.2): **não pegar** (deixar o núcleo, recusar um implante, abrir mão da vingança) e **poupar quem sofre** (inimigo ferido conta algo ou baixa o alarme); contam juntos no mapa de escolhas e pesam no final Convivência. Depende do item 8.
 15. [ ] **Som e trilha sonora:** tiros, hack, alarme; jazz e blues com sintetizadores lentos.
 
+## Esquecemos de algo? Revisão 5: depois das lentes tardias e do Nietzsche (2026-12-19)
+
+**Feito nesta parte (documentos):** Heidegger tardio aplicado a personagens, momentos de jogo e finais (GDD 6.3b); **Nietzsche tardio** com o mesmo protocolo (universais, personagens, finais, cuidados); **romance só com humanos** (Rosa e Vela; ECO e Ferro saíram); lente de Nietzsche no banco (1.4).
+
+**Buracos:**
+- **O design cresceu muito mais rápido que a demo:** são dezenas de universais e nenhum playtest. **Definir um núcleo mínimo do motor de reações** (poucas etiquetas e 3 personagens: Rosa, Ferro, ECO) antes de ampliar, para saber se o "Age assim" funciona jogando.
+- **Sobreposições novas para juntar:** "nada se desfaz" (Voltar) e o eterno retorno (juntados: a pergunta "faria de novo?" é a tela dessa face); a "virada" do Hino e "o que não me mata me fortalece"; "você vira o que repete" (Aristóteles) e o motor de reações; "esperar" (Heidegger) e "vencer sem lutar" (juntados).
+- **GDD com ~700 linhas:** separar `ELENCO.md` (6.1 a 6.4) e `FILOSOFIA.md` (1.3, 1.4) quando o usuário quiser.
+- **Fontes a conferir cresceram:** Heidegger (*A Coisa*, *Serenidade*), Deleuze (*Post-scriptum*), Espinosa (*Tratado Político*), Kant (*Conflito das Faculdades*), Aquino (a "palha"), Nietzsche (*Gaia Ciência* §341) e as de Platão e Plotino.
+- **Romance só com humanos:** o "espelho no romance" passa a vir das reações da Rosa e da Vela ao seu corpo e ao que você faz com androides. Em aberto: se Clara, Cassiano ou Bento têm romance.
+- **Artefato público velho** (versão `3c97f27`): qualquer quick win novo da demo o deixa para trás; atualizar só se o usuário pedir.
+- **Playtest humano continua sem acontecer.**
+
+**Quick wins levados para a demo em 2026-12-19** (escolhidos pelo usuário; detalhes no plano): a Rosa decide pelo que valoriza e a ECO lembra; "visão do alto" e "faria tudo de novo?" na tela de resultado; Ferro e a 3ª conversa (nome contra número); desligar implante na bancada; medidor da Halvard no quadro. Do roteiro filosófico da revisão 3, ficam feitos os itens 1, 2, 4 e 5; **fica o 3, "deixar o núcleo no cofre"**.
+
 ## Esquecemos de algo? Revisão 4: fusão do elenco e sistemas unificados (2026-12-18)
 
 **Feito nesta parte (só documentos, sem código):**
@@ -48,7 +63,7 @@ Referências escolhidas (só mecânica e tema, nunca nomes ou arte): **Detroit: 
 **Aguardando o sim do usuário:**
 - ~~**Kade como vilão principal e final, e como o Diretor**~~ e ~~**a fusão do elenco**~~: **confirmados pelo usuário em 2026-12-18.** A lente de Hegel ficou no Arconte Velasco, junto com Proclo.
 - ~~**Sugestões novas**~~: **todas aceitas pelo usuário em 2026-12-18** (tabela no fim do GDD 6.2): Kade prevê você, promessas, greve, o que vai para o arquivo, sonhos na nave, contar a verdade ou a versão útil.
-- ~~Continuam em aberto~~: **decididos pelo usuário em 2026-12-18** (GDD 6, 6.2 e 1.4): a Rosa diz "ainda não" antes da missão de lealdade e depois decide pelo que valoriza (recusar não baixa confiança, insistir baixa); têm romance Rosa, ECO, Ferro e Vela; morrer não tira saque; o Ubuntu entra como terceira lente do Lume.
+- ~~Continuam em aberto~~: **decididos pelo usuário em 2026-12-18** (GDD 6, 6.2 e 1.4): a Rosa diz "ainda não" antes da missão de lealdade e depois decide pelo que valoriza (recusar não baixa confiança, insistir baixa); o romance é **só com humanos: Rosa e Vela** (decidido em 2026-12-19; a versão com ECO e Ferro foi trocada); morrer não tira saque; o Ubuntu entra como terceira lente do Lume.
 - **Mecanismos universais** (GDD 6.3, aprovados em 2026-12-18): "a pessoa decide", o "Age assim" como motor de reações, o mundo lembra, soltar, o espelho para todos, ânimo dos inimigos, promessas, hiperstição, hospitalidade, partilha e visão do alto. Ficam restritos: a 4ª resposta, as previsões do Kade, as cenas de romance e os santuários.
 
 **Buracos que ainda existem:**

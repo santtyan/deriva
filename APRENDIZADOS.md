@@ -49,6 +49,19 @@ Sessão de 2026-12-18: do "Hello, World" à demo jogável.
 - **Publicado:** artefato do claude.ai atualizado (versão anterior ao espelho) e repositório no GitHub (commit `2fb0e32`, depois o do espelho e da documentação).
 - **Ainda sem teste humano:** equilíbrio entre os personagens, sensação da troca, celular de verdade, texto do espelho.
 
+## Resultados da sessão (2026-12-19, parte 7: Heidegger aplicado, Nietzsche e romance só humanos)
+
+- Heidegger tardio aplicado em 13 personagens, 7 momentos de jogo e nos finais; Nietzsche tardio com o protocolo completo; romance restrito a humanos (Rosa e Vela); lente de Nietzsche no banco 1.4.
+- Quick wins filosóficos escolhidos para a demo: Rosa decide, ECO lembra, visão do alto, "faria tudo de novo?", Ferro e o nome, desligar implante, medidor da Halvard.
+
+## Aprendizados do processo (protocolo de universalizar)
+
+- **O protocolo "o que dá para universalizar" virou rotina:** para cada filósofo, (1) o que ele pensa na fase tardia, (2) o que já está no GDD, (3) universais novos, (4) como aparece em personagens, mecânicas e finais, (5) cuidados. Fazer sempre nessa ordem evita repetir.
+- **Cada filósofo novo pede uma passada de sobreposição:** o Nietzsche repetia o "nada se desfaz" do Voltar; juntar na hora (a pergunta "faria de novo?" é a tela dessa face) em vez de criar mecânica nova.
+- **O usuário se lembra de lentes que faltam no meio da conversa** ("esqueci de Nietzsche"): perguntar "quem mais?" ao fechar uma leva de filósofos.
+- **Decisão nova pode substituir uma anterior** (romance com ECO e Ferro virou só humanos): marcar a antiga como substituída e varrer o GDD, o `CLAUDE.md`, os próximos passos e a memória com `grep`.
+- **Design muito à frente do código:** a cada leva grande de design, escolher um recorte pequeno e levá-lo para a demo antes de seguir.
+
 ## Resultados da sessão (2026-12-18 e 19, parte 6: enredo, escalas, finais e lentes tardias)
 
 - Peças do enredo de Attack on Titan e Game of Thrones (GDD 2.1); escalas de tempo da vida real (1.2); finais em escada com bom e ruim em todos (6.4); a ética de Schelling em todo o jogo (coluna "Fundo"); as lentes tardias de dez filósofos universalizadas (6.3) e na estrutura do final (6.4); Aristóteles na Irmã Dalva.

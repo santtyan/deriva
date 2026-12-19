@@ -15,6 +15,7 @@ Um passo pequeno, jogável, que já roda no navegador. Prefira o primeiro item a
 - Para "E X?": diga o que X pensa (curto, com obras; período tardio quando fizer sentido), ligue ao jogo e proponha no formato do elenco. **Só registre com o "sim"**; candidatos à espera vão para `PROXIMOS_PASSOS.md`.
 - Sínteses de memória vêm marcadas "conferir"; não invente traço de personagem existente (leia a seção 6); a pergunta pode ser sobre a vida real e não sobre o jogo.
 - Personagem do elenco age estritamente segundo a filosofia: antes de escrever fala ou reação, ler a coluna "Age assim" do GDD 6.1. Mecânica nova: encaixar como face de um sistema do GDD 6.2; se duas lentes ou mecânicas dizem a mesma coisa, propor fundir.
+- **Universalizar (rotina):** para cada filósofo na fase tardia: o que pensa, o que já está no GDD, universais novos, aplicação em personagens, mecânicas e finais, cuidados; juntar sobreposições; registrar só com o sim. O Heidegger e o Nietzsche tardios já estão no GDD 6.3b.
 - Mudança de design que afeta a demo (ex.: a Rosa poder recusar) vira item em `PROXIMOS_PASSOS.md`, não mudança silenciosa no código.
 
 ## 2. Edite

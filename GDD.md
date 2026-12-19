@@ -150,6 +150,7 @@ Cada entrada diz o que a corrente pensa sobre o "fim", como usar no jogo e **o q
 | **Schelling** (*Investigações sobre a essência da liberdade humana*, 1809, na passagem para a fase tardia; *As Idades do Mundo*, rascunhos de 1811 a 1815; fase tardia: cursos de Munique e Berlim, 1827 a 1854, *Filosofia da Mitologia* e *Filosofia da Revelação*) | Ética (1809): todo ser tem um **fundo** escuro, a vontade própria, sem o qual nada seria real, nem o amor; o **mal é inversão** (a vontade própria acima do todo), uma força positiva e não falta; **liberdade é poder o bem e o mal**; o fundo não se elimina, se integra. Tardio: a **existência vem antes da razão**; a história é revelação livre | O Fundo (antagonista) e, universal, a coluna "Fundo" de cada personagem, a etiqueta "inversão" e a regra da opção escura que funciona (seção 6.3) | Conferir nas *Investigações* (1809) a relação entre fundo e existência e a definição do mal; a "existência antes da razão" nos cursos de Berlim (1841-42); a ida a Berlim contra o hegelianismo |
 | **Aristóteles** (obras maduras; a cronologia é incerta: *Ética a Nicômaco*, *Política*, *Metafísica* XII) | O cosmos é eterno, sem começo nem fim; o que importa é a **vida inteira** bem vivida (felicidade como atividade ao longo da vida) | Irmã Dalva (com Aquino): **você vira o que repete**, o **meio-termo**, **três amizades**; o julgamento da vida inteira no epílogo de 10 anos. **Cuidado:** a *Política* defende a "escravidão por natureza"; no jogo isso só pode ser o argumento da Halvard para tratar androides como propriedade, que o jogo mostra ruir, nunca endossado | *Ética a Nicômaco* II (virtude como hábito, meio-termo), I.10 (não chamar ninguém de feliz antes do fim), VIII-IX (amizade); *Política* I (escravidão: só como argumento do antagonista) |
 | **Fases tardias usadas no final** (2026-12-19) | Platão (*Leis*, *Timeu*, *Filebo*, *Político*); Plotino (tratados 46 a 54); Proclo (*Elementos de Teologia*); Aquino (*Suma*, parte III, inacabada; a "palha" de 1273, relatada pelos biógrafos); Deleuze (*Post-scriptum sobre as sociedades de controle*, 1990; *A imanência: uma vida*, 1995); Espinosa (*Ética* IV e V; *Tratado Político*, 1677); Kant (*À paz perpétua*, 1795; *O Conflito das Faculdades*, 1798); Schelling (cursos de Berlim); Heidegger (*Construir, habitar, pensar*, 1951; *A questão da técnica*, 1953; *Serenidade*, 1959) | Universais na seção 6.3; estrutura do final na seção 6.4 | **Cuidados:** Heidegger só pelas ideias sobre técnica e habitar; o nazismo e os *Cadernos Negros* (antissemitas) ficam fora. As *Leis* de Platão têm censura e punição religiosa: só como leitura do Velasco. Conferir: a frase da "palha" (biógrafos de Aquino), a "sociedade de controle" e a dívida no *Post-scriptum*, o "sinal histórico" no *Conflito*, 2ª parte |
+| **Nietzsche tardio** (1882–1888: *A Gaia Ciência* §341, *Zaratustra*, *Além do Bem e do Mal*, *Genealogia da Moral*, *Crepúsculo dos Ídolos*, *Ecce Homo*) | Eterno retorno (contra a "morte térmica": se houvesse estado final, já teria sido atingido); niilismo como colapso dos valores; **amor fati**; o "último homem" que só quer conforto | A Íris (antagonista) e, universal: "faria tudo de novo?", amor fati contra ressentimento, perspectivismo, torna-te quem tu és, o que não me mata me fortalece (seção 6.3b) | *Gaia Ciência* §341 e §125; *Genealogia* I.10 (ressentimento) e III.12 (perspectiva); *Zaratustra*, prólogo (o último homem). **Não citar *A Vontade de Poder*** (compilação póstuma da irmã); **fica fora** a apropriação nazista |
 | **Proclo + Hegel** (antagonista, Velasco) | Proclo: a hierarquia emana do topo; Hegel: a história tem sentido e "supera conservando". Funde os dois porque Hegel admirava Proclo como o auge do neoplatonismo | O nêmesis que aprende com você e os postos que herdam poderes | Conferir a admiração de Hegel nas *Lições sobre a História da Filosofia* |
 
 **Ubuntu** (entrou em 2026-12-18, decisão do usuário, como terceira lente do **Lume**): "uma pessoa é pessoa através das outras". Não trata do fim do universo; ser pessoa é algo que se realiza na relação. Concorda com o chamamento de Fichte (alguém se descobre "eu" quando outro o chama). "Tardio" não se aplica (tradição oral do sul da África, escrita por autores modernos). **Fontes a conferir:** John Mbiti (*African Religions and Philosophy*, 1969, a frase "sou porque somos"), Mogobe Ramose (*African Philosophy through Ubuntu*, 1999), Thaddeus Metz (artigos sobre ética do Ubuntu). Não pôr no Tomás (ver a tabela da fusão, 6.1).
@@ -255,7 +256,7 @@ As durações são estimativas de ritmo [proposta], para ajustar depois de testa
 - Em Confiança 6, libera a **missão de lealdade**. Completá-la torna o tripulante **Leal** (bônus em combate e assaltos, sobrevive mais fácil no final).
 - **Romance: a confiança abre a conversa, não garante o sim.** Na demo, a conversa da noite com a Rosa abre com confiança 8 e hoje sempre leva ao romance. A regra nova (lente de Srinivasan) é que **a pessoa decide pelo que ela quer** e pode recusar mesmo com confiança alta, sem que isso pareça erro do jogador nem punição. A regra vale para **todos os romances** e para todas as relações (seção 6.3). Um romance por vez. O limite continua: até o corte de cena, nunca explícito.
 - **Quando a Rosa recusa** (decisão do usuário, 2026-12-18): **antes da missão de lealdade, é "ainda não"**, por um motivo dela (não quer misturar as coisas enquanto o contrato da irmã não está quitado), e a conversa pode voltar depois. **Depois da missão, ela decide pelo que valoriza** ("Age assim": como você tratou um "não" antes, se foi cruel sem necessidade), não pela confiança. **Recusar nunca baixa a confiança; insistir baixa**, porque respeitar um "não" é algo que ela aprova. A demo já tem o caminho de amizade (`rAmizade`) para quem fica como amigo.
-- **Têm romance** (decisão do usuário, 2026-12-18): **Rosa** (humana), **ECO** (IA), **Ferro** (androide) e **Vela** (humana), um de cada tipo de ser, para o espelho entrar também no romance. Cada um ama pela própria lente: a Rosa decide o que quer, a ECO lembra, o Ferro ama sabendo que vai acabar, a Vela deseja sem possuir. O Lume fica de fora: recém-desperto, um romance com ele levantaria a questão de poder que a lente da Rosa critica.
+- **Têm romance: só humanos** (decisão do usuário, 2026-12-19, que **substitui** a de 2026-12-18 com ECO e Ferro): **Rosa** e **Vela**. Cada uma ama pela própria lente: a Rosa decide o que quer e recusa sem dever afeto; a Vela deseja sem possuir. ECO, Ferro, Lume e os outros androides e IAs **não têm romance** (a amizade e o cuidado com eles seguem). O espelho no romance vem das reações da Rosa e da Vela ao seu corpo (% orgânico) e ao que você faz com androides. Outros humanos (Clara, Cassiano, Bento): em aberto.
 - **Diálogos com 3 respostas** em geral (empática, pragmática, provocadora), sem certo/errado óbvio, e uma **4ª resposta rara** que dissolve a pergunta, só nas perguntas grandes (seção 6.2, "Conversa").
 - **Tamanho da equipe:** 10 tripulantes recrutáveis (seção 6.1) mais o Kai; até 2 acompanham cada missão.
 
@@ -263,9 +264,9 @@ As durações são estimativas de ritmo [proposta], para ajustar depois de testa
 | Nome | Quem é | Combate (habilidade) | Gosta de | Não gosta de | Missão de lealdade | Romance |
 |---|---|---|---|---|---|---|
 | **Rosa Ibarra** (humana) | Piloto, ex-funcionária corporativa, sarcástica | *Tiro de supressão* | ousadia, assaltos limpos, quem respeita um "não" | crueldade gratuita, quem cobra afeto por favor feito | quitar o contrato de servidão da irmã | sim, se ela quiser |
-| **ECO** (IA da nave) | A própria Vagalume; curiosa, quer entender humanos | *Hack remoto* | poupar androides, perguntas | tratar IAs como objeto, apagar registros | conseguir um corpo androide, ou decidir que não precisa | sim |
+| **ECO** (IA da nave) | A própria Vagalume; curiosa, quer entender humanos | *Hack remoto* | poupar androides, perguntas | tratar IAs como objeto, apagar registros | conseguir um corpo androide, ou decidir que não precisa | não |
 | **Tomás Akande** (humano) | Engenheiro do sindicato, coração mole, medroso | *Torreta portátil* | consertar, cuidar de quem caiu, partilha justa | violência contra trabalhadores, quem lucra com o trabalho dos outros | salvar sua estação natal de um despejo; greve das minas | não |
-| **Ferro** (androide) | Ex-androide de segurança da Halvard que desertou | *Escudo frontal* | disciplina, proteger a equipe | ser chamado de "máquina", quem foge do fim | encarar o nêmesis que o construiu (as peças da vida útil) | sim, se ele quiser |
+| **Ferro** (androide) | Ex-androide de segurança da Halvard que desertou | *Escudo frontal* | disciplina, proteger a equipe | ser chamado de "máquina", quem foge do fim | encarar o nêmesis que o construiu (as peças da vida útil) | não |
 
 ### 6.1 Elenco filosófico [aprovado pelo usuário em 2026-12-18; fusão e Kade como vilão final confirmados no mesmo dia]
 
@@ -490,10 +491,60 @@ Alguns mecanismos nasceram de um personagem, mas valem para **todo mundo**. O us
 **Ficam restritos** (perdem a força se aparecerem sempre):
 - **A 4ª resposta** (Nagarjuna): rara, só nas perguntas grandes.
 - **As previsões do Kade:** poucas, para assustar quando acertam.
-- **As cenas de romance:** a regra é universal, mas as cenas são de poucos personagens (Rosa, ECO, Ferro, Vela).
+- **As cenas de romance:** a regra é universal, mas as cenas são de poucos personagens, **só humanos** (Rosa e Vela).
 - **Os santuários:** lugares escolhidos, não espalhados.
 
 **No código:** os dois primeiros ("a pessoa decide" e "Age assim") viram **dados**: etiquetas nas ações e uma tabela de reações por personagem, no lugar das reações escritas à mão de hoje (`ECO_CORPO`, `ROSA_CORPO`, `NOS_F.espelho`). Personagem novo passa a ser uma linha de dados. Construir logo depois de quebrar `demo.html` em arquivos.
+
+### 6.3b Aplicação das lentes de Heidegger tardio e de Nietzsche tardio [decisão do usuário em 2026-12-19]
+
+**Heidegger tardio: nos personagens** (traços que se somam ao "Age assim"; a lente é a da técnica, da coisa e do habitar)
+| Personagem | Como o conceito aparece |
+|---|---|
+| **Ferro** | Na missão de lealdade descobre o **número de série** que tinha na Halvard; "Ferro" é o nome que a tripulação deu a ele (nomes contra códigos). Arco de encarar a morte a **habitar**: se busca as peças, vive e mora na nave; se aceita o fim, morre em casa |
+| **ECO** | Toda revelação esconde algo: entrega o arquivo da Cisão em partes e sabe que nunca terá tudo |
+| **Rosa** | Rápido não é perto: as conversas importantes com ela são **só em pessoa**, nunca pelo rádio; a coisa que a reúne pode ser algo da irmã, como uma carta |
+| **Tomás** | Coisas que reúnem: conserta em vez de comprar; a mesa da nave pode ser obra dele |
+| **Lume** | Nomes: a escola dele dá nome aos androides que despertam |
+| **Bento** | Esperar e pensar que medita; a horta é o jeito dele de habitar |
+| **Silêncio** | Esperar sem esperar nada. A palavra de Heidegger para serenidade (*Gelassenheit*) vem de Eckhart, outra lente dela |
+| **Vela** | Contraponto: nômade, não habita nem guarda coisas; o arco dela termina achando casa ou seguindo |
+| **Doutor Cassiano** | Pensar que medita: a verificação por empatia é o oposto do teste por números |
+| **Clara** | Pensar que calcula: o fundo dela (impor o plano) é o cálculo em excesso; o arco ensina a parar e perceber |
+| **Hino** | O rádio diz os **nomes** dos mortos, não os números |
+| **Kade** | A técnica feita pessoa: chama todo mundo por código e perfil; tudo é estoque. O fundo dele (o medo da morte) é o que a técnica esconde |
+| **Velasco** | Chama os subordinados pelo posto, nunca pelo nome |
+
+**Heidegger tardio: em momentos de jogo**
+- **Dar nome** ao libertar um androide (ou a um drone, ou à nave): quem tem nome volta na história e a tripulação reage a ele como alguém; a propaganda do Kade continua chamando-o pelo código.
+- **A estante da nave:** coisas trazidas das missões ficam na nave e a deixam mais viva; um presente feito à mão rende mais confiança do que um caro.
+- **Em pessoa contra rádio:** a mesma conversa rende mais confiança em pessoa.
+- **Esperar como escolha:** nas escolhas com tempo, deixar o tempo acabar em silêncio é uma resposta, às vezes a melhor; no assalto, esperar revela a rota de um guarda.
+- **Calcular contra meditar:** na verificação de androide, os números da Ótica não bastam; é preciso conversar e prestar atenção.
+- **Revelar esconde:** descobrir uma fraqueza do nêmesis mostra também uma força nova dele.
+- **Sim e não à técnica:** todo implante pode ser desligado, com custo e com ganho (o pedaço continua em você: o % orgânico não volta).
+
+**Heidegger tardio: nos finais**
+| Final | Como aparece |
+|---|---|
+| Ascensão | A técnica completa: nos mil anos as mentes são processos sem nome. **O bom:** os nomes que você deu sobrevivem nos créditos e no arquivo |
+| Apagão | Sem energia, o rádio cala e as pessoas voltam a se visitar: ficam mais pobres e mais perto. Esse é o bom |
+| Herança | Os androides que você nomeou carregam as histórias; a escola do Lume ensina a habitar |
+| Convivência | É **habitar**: no jantar dos 10 anos aparecem a estante de coisas e a mesa que reúne todos, e o Ferro está em casa |
+| Um bilhão de anos | A última imagem não mostra tudo, porque toda revelação esconde algo |
+
+**Nietzsche tardio** (obras de 1882 a 1888: *A Gaia Ciência* §341, o eterno retorno; *Assim Falou Zaratustra*; *Além do Bem e do Mal*; *Genealogia da Moral*; *Crepúsculo dos Ídolos*; *Ecce Homo*). Antes estava só na Íris e na face "nada se desfaz" do Voltar; agora é lente universal.
+| Mecanismo (obra) | Versão universal | Onde |
+|---|---|---|
+| **O eterno retorno como teste** (*A Gaia Ciência* §341) | Depois de cada momento grande, a pergunta **"Faria tudo de novo?"**: Sim ou Não, guardada, **sem nota** e sem efeito numérico; a ECO e o Hino a citam depois | Resultado do assalto, missões de lealdade, finais |
+| **Amor fati contra ressentimento** (*Genealogia da Moral*, *Ecce Homo*) | Etiqueta do motor de reações: **afirmar** o que aconteceu contra **reagir com rancor**. O nêmesis com rancor é ressentimento; a Íris nunca o tem; o Ferro vai de um ao outro | Motor de reações, nêmesis, Íris, Ferro |
+| **Perspectivismo** (*Genealogia da Moral*, III.12) | A visão do alto mostra a **mesma missão contada por personagens diferentes**; liga com a virada de ponto de vista do ato 3 | Resultado, ato 3 |
+| **Torna-te quem tu és** (*Ecce Homo*) | Os arcos e o Kai sem lente fixa: você se torna quem é pelas escolhas | Arcos, o Kai |
+| **O que não me mata me fortalece** (*Crepúsculo dos Ídolos*) | Quem sobrevive a um quase-fim ou à irrupção do próprio fundo ganha um traço; funde com a **virada** do Hino (quem sobra de pé fica mais forte) | Missão final, Hino |
+
+- **Personagens:** Íris (já: volta sempre e ama cada derrota); Vela (o Nietzsche lido por Deleuze: afirmar); Rosa (raiva justa que age contra ressentimento que só reage); Ferro (amor fati lido junto de Heidegger); Kade (o niilismo, em que nada vale nada).
+- **Finais:** **"Faria tudo de novo?"** nos créditos; na Ascensão o ruim ganha a imagem do **"último homem"** (conforto sem desejo, ninguém quer nada); a Convivência e a Herança **criam valores novos** em vez de herdar os da Halvard.
+- **Cuidados:** *A Vontade de Poder* é compilação póstuma montada pela irmã e **não** é citada como livro dele; a apropriação nazista e o "super-homem" racial ficam **fora**; o próprio Nietzsche rejeitava o antissemitismo; "Além do bem e do mal" não é "vale tudo", e o jogo não o lê assim. **Sobreposições resolvidas:** "nada se desfaz" (Voltar) e o eterno retorno são a mesma face: a pergunta "faria de novo?" é a tela dessa face.
 
 ### 6.4 Finais: bom e ruim em todos, em escada [decisão do usuário em 2026-12-18]
 
@@ -643,7 +694,7 @@ Cada marco é **jogável** e cabe em poucas sessões de código.
 - **Tamanho do jogo:** quantos sistemas/estações? Quantas horas?
 - **Título:** "Deriva" é provisório.
 - **Mouse para mirar** ou só teclado (atira na direção em que anda)?
-- ~~Quantos tripulantes no total?~~ Proposta de 2026-12-18: 10 mais o Kai (seção 6.1). Falta decidir quem, além da Rosa e da ECO, tem romance.
+- ~~Quantos tripulantes no total?~~ Proposta de 2026-12-18: 10 mais o Kai (seção 6.1). Romance **só com humanos**: Rosa e Vela (decisão de 2026-12-19).
 - ~~**Morte do jogador**~~: resolvido pelo sistema "Voltar" (seção 6.2): volta ao último santuário, as escolhas ficam e a tentativa seguinte muda. Não perde saque (decidido em 2026-12-18).
 - ~~**Vilão final**~~: decidido em 2026-12-18, Kade (ideia do usuário); um só vilão no topo, com outros abaixo defendendo respostas diferentes (seção 8).
 
