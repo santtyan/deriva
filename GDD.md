@@ -208,7 +208,7 @@ A **espinha em atos ainda não está escrita** (falta: o que dá a partida ao pr
    - **Ficar com a vizinha idosa e esperar** (esperar como resposta, Heidegger tardio e Bento). Ela é judia: **acende uma vela, reza e apaga para poupar o ar**, e os dois ficam juntos no escuro;
    - **Levar junto uma criança menor, ou um drone de manutenção que parou** (cuidar de alguém).
    A pergunta **"Faria tudo de novo?"** aparece pela primeira vez aqui.
-5. **A conta.** A Vigília cobra o resgate e o ar da família, que fica endividada. **Nasce o que o Caio quer: nunca mais dever nada a ninguém.** Corte para 20 anos depois, no espelho da Vagalume.
+5. **A conta.** A Vigília cobra o resgate e o ar da família, que fica endividada. **Nasce o que o Caio quer: nunca mais dever nada a ninguém.** Corte para o trecho da adolescência (2.3) e, dele, para o adulto, 20 anos depois do apagão, no espelho da Vagalume.
 
 **O pai do Caio se chama Guaraci** (decisão do usuário, 2026-12-19): o nome é o do Sol, e ele nunca viu o Sol inteiro em Cápua-4. A clareira do final (seção 6.4) é o primeiro Sol inteiro que a família vê.
 
@@ -223,6 +223,89 @@ A **espinha em atos ainda não está escrita** (falta: o que dá a partida ao pr
 - É o **Heidegger da fase inicial** (*Ser e Tempo*), não o tardio já usado no GDD; do autor fica só o conceito (regra das ideologias odiosas, seção 1.4).
 - **Criança em perigo:** perigo, frio e medo; **nenhuma morte de criança mostrada, nenhum ferimento explícito**.
 - **Demo:** prólogo curto; dá para fazer como um quarto escuro no motor de raycasting que já existe (próximos passos).
+
+### 2.3 As três eras [aprovado pelo usuário em 2026-12-19]
+
+**A ideia (do usuário):** a vida em fases, com as decisões pesando nas seguintes, como as fases de *Naruto*, *Naruto Shippuden* e *Boruto*. Daquela referência entra **só a estrutura** (aprendiz, salto no tempo, geração seguinte); nada de nomes, personagens ou história.
+
+| Era | Quem se joga | O que se sente |
+|---|---|---|
+| **1. Aprendiz** | Caio criança e adolescente em Cápua-4 (começa no prólogo, 2.2) | Aprender, formar os primeiros laços, escolher sem saber o peso |
+| **2. Depois do salto** | Caio adulto, o jogo principal | Reencontrar gente e lugares que mudaram pelo que você fez |
+| **3. Herdeira** | A herdeira (uns 25 a 30) e o Caio (uns 45 a 50) | Viver no mundo que o Caio fez, dos dois lados |
+
+**A adolescência é um trecho jogável curto** [decisão do usuário em 2026-12-19], entre o prólogo e o adulto: é o intervalo em que a dívida molda quem o Caio vira.
+
+**O salto no tempo:** o jogador não vê a consequência crescer. Volta anos depois e a encontra pronta (o amigo abandonado agora chefia uma quadrilha, por exemplo).
+
+**A herdeira é sempre uma mulher** [decisão do usuário em 2026-12-19], e **o jogador escolhe o nome dela quando ela o risca na parede**, repetindo o gesto do prólogo (nomes românicos ou brasileiros).
+
+**Romance da herdeira** [decisão do usuário em 2026-12-19]: **um só, com um homem humano** da geração dela, bem trabalhado. Valem as regras dos outros romances: o jogador pode não seguir com ele, ele decide e pode recusar, sem cena explícita. A regra de romance só com mulheres continua valendo **para o Caio**. Quem é o personagem ainda não foi decidido.
+
+**A herdeira não depende de romance** (o Caio pode ser recusado ou não ter nenhum). É **uma criança de Cápua-4 que cruza com o Caio na era 2**, parecida com ele aos 9 anos pelo que vive, não pela aparência. Ela existe em todos os caminhos; o jogador escolhe **como a trata**:
+
+| O que o Caio faz | Com o que ela começa a era 3 | O que continua em aberto |
+|---|---|---|
+| Acolhe na nave | Uma tripulação, um ofício e um sobrenome que pesa | Seguir o caminho ou romper |
+| Ajuda de longe (paga o ar) | Ar pago e uma dívida que ninguém cobrou | Pagar, ignorar ou descobrir o porquê |
+| Ignora | Nada dele, mas uma vida própria e outras pessoas | Procurar o Caio, enfrentar ou nem ligar |
+
+**Ela decide** [decisão do usuário em 2026-12-19]: o Caio influencia o ponto de partida, e o jogador, como a herdeira, decide quem ela vira.
+
+**Trecho com a herdeira criança** [decisão do usuário em 2026-12-19]: na era 2, o jogador **é ela por uns minutos**, aos 9 anos, vendo o Caio de baixo (ideia de cena: contar o ar enquanto a tripulação discute o que fazer com ela). Sem combate e sem violência, com os cuidados do prólogo (2.2). Serve para o jogador se importar com ela antes da era 3.
+
+- **O romance muda quem está em volta:** com Rosa, Iara ou Clara e a criança acolhida, a companheira participa da criação; sem romance, a tripulação faz esse papel.
+- **Caio ausente** (morto, partido ou dentro do enxame): a herdeira continua lá, e o que muda é o que contam a ela sobre o Caio (herói, ladrão ou tirano). No **Trono**, ela cresce sob esse poder e talvez precise enfrentá-lo.
+- **Ignorar não corta a era 3:** o jogador controla alguém que ele mesmo deixou para trás.
+- **Filhos do romance** não são a herdeira; além do epílogo (6.4), aparecem na era 3 (abaixo).
+
+**O filho biológico na era 3** [decisão do usuário em 2026-12-19]: se houve romance do Caio e os dois quiseram, ele aparece com **uns 12 anos**, com **muita influência da mãe**, para cada romance dar um filho diferente. Não é jogável, não entra em combate e valem os cuidados do prólogo (2.2). Sem filho, a era 3 funciona igual.
+
+| Mãe (proposta) | O que puxa dela | O que quer | Com a herdeira |
+|---|---|---|---|
+| Rosa | Mexe na nave, fala na lata, não deixa ninguém para trás | Todos em casa | Briga com ela e é o primeiro a defendê-la |
+| Iara | Não para quieto, detesta que decidam por ele | Conhecer o que há fora | Quer ir junto quando ela pensa em largar tudo |
+| Clara | Observa, desenha, pensa adiante | Que haja um plano | Desenha o futuro dela sem perguntar |
+
+**Na era 3 os dois são jogáveis** [decisão do usuário em 2026-12-19]: o Caio segue na ativa (assalta e luta) e o jogador troca entre ele e a herdeira, como a equipe já troca no assalto. A idade muda o **jeito de jogar**, não só enfraquece.
+
+| | Caio | Herdeira |
+|---|---|---|
+| **Na luta** | Menos fôlego, mas lê o inimigo, apara melhor e erra menos | Rápida e resistente, mas impulsiva |
+| **No assalto** | Contatos, fama e favores antigos da era 2 | Passa despercebido porque ninguém a conhece |
+| **O que quer** | Proteger o que construiu | Construir algo que seja dela |
+
+- **As decisões aparecem dos dois lados:** um contato que o Caio traiu pode cobrar da herdeira.
+- **Momento central:** um assalto em que os dois querem coisas diferentes, e o jogador, que controla ambos, escolhe de que lado fica.
+- **Exceções por final:** onde o Caio morre ou deixa de existir como pessoa, a herdeira joga sozinha; no **Trono**, o Caio segue ativo, do outro lado.
+
+**Se o Caio fugiu** [decisão do usuário em 2026-12-19] (aceitou o convite de Rosa, Iara ou Clara; a era 2 termina com o Aço, ou em Ascensão, ver 6):
+1. A herdeira cresce com a fama de um capitão que foi embora; se foi acolhida, ele a deixou duas vezes.
+2. Ela vai atrás dele, com o Aço, se ele for leal e estiver vivo.
+3. Ela o encontra **feliz**, nem destruído nem arrependido.
+4. O Caio volta a ser jogável e decide se vai com ela ou fica com a família; no fim, aceita ou resiste, como nos outros.
+- **Dois filhos com o romance**, em vez de um, sem serem jogáveis nem entrarem em combate: o mais velho com uns 12 anos, puxa à mãe e desconfia da herdeira; o mais novo com uns 6, puxa ao Caio (risca paredes) e gosta dela sem saber quem é.
+- **Ideia de cena:** a chegada a uma mesa posta, com barulho de criança e nomes riscados na parede; o dela não está lá.
+- **Amarra:** o encontro do Caio com a criança precisa vir **antes** de qualquer convite de fuga.
+
+**O Aço na era 3** [decisão do usuário em 2026-12-19]: **jogável quando estiver vivo**, junto com o Caio e a herdeira. Depende do relógio de vida útil na era 2:
+- **Pegou as peças:** está vivo, igual por fora enquanto todos envelheceram, e é o terceiro jogável.
+- **Aceitou o fim:** morreu em paz; a herdeira o conhece pelo que contam os alunos da escola dele.
+
+(Propostas: ele comanda a escola clandestina e, como lembra o Caio inteiro, escolhe o que contar e o que não contar à herdeira.)
+
+**O final da era 3** [decisão do usuário em 2026-12-19]
+1. **O final do Caio (6.4) fica valendo:** a herdeira não o troca.
+2. Ela encontra os mesmos **três gestos** (pegar, travar, soltar) com o que herdou dele.
+3. O Caio **aceita ou resiste** (onde ele não existe mais, ela faz o gesto sozinha).
+4. A última imagem é o **nome na parede**, e vem a pergunta **"Faria tudo de novo?"**.
+5. Depois, os saltos de **mil e um bilhão de anos** (6.4).
+
+**A decidir** (propostas, ainda sem o "sim")
+- **Um jogo ou uma série.** Proposta: a era 2 é o jogo, a era 1 é um prólogo maior e a era 3 um capítulo final curto, que pode crescer depois.
+- **O que se joga na adolescência** (ideia: aos 16 anos, o primeiro roubo, para pagar a dívida do ar, com uma escolha que volta na era 2).
+- **Os créditos e o epílogo de 10 anos** (6.4): proposta de os 10 anos virem antes da era 3 e os créditos no fim de tudo.
+- **A era 3 em cada final:** na Ascensão (nada nasce dentro do enxame) e na Herança (a última geração orgânica), e se a herdeira é a criança que risca o nome na Convivência.
 
 ---
 
@@ -293,7 +376,7 @@ As durações são estimativas de ritmo [proposta], para ajustar depois de testa
 - Em Confiança 6, libera a **missão de lealdade**. Completá-la torna o tripulante **Leal** (bônus em combate e assaltos, sobrevive mais fácil no final).
 - **Romance: a confiança abre a conversa, não garante o sim.** Na demo, a conversa da noite com a Rosa abre com confiança 8 e hoje sempre leva ao romance. A regra nova (lente de Srinivasan) é que **a pessoa decide pelo que ela quer** e pode recusar mesmo com confiança alta, sem que isso pareça erro do jogador nem punição. A regra vale para **todos os romances** e para todas as relações (seção 6.3). Um romance por vez. O limite continua: até o corte de cena, nunca explícito.
 - **Quando a Rosa recusa** (decisão do usuário, 2026-12-18): **antes da missão de lealdade, é "ainda não"**, por um motivo dela (não quer misturar as coisas enquanto o contrato da irmã não está quitado), e a conversa pode voltar depois. **Depois da missão, ela decide pelo que valoriza** ("Age assim": como você tratou um "não" antes, se foi cruel sem necessidade), não pela confiança. **Recusar nunca baixa a confiança; insistir baixa**, porque respeitar um "não" é algo que ela aprova. A demo já tem o caminho de amizade (`rAmizade`) para quem fica como amigo.
-- **Têm romance: só mulheres humanas, sem a Irmã Dalva** (decisão do usuário, 2026-12-19, que **substitui** a de 2026-12-18 com ECO e Ferro e a regra "só humanos" do mesmo dia): **Rosa**, **Iara** e **Clara**. Cada uma ama pela própria lente: a Rosa decide o que quer e recusa sem dever afeto; a Iara deseja sem possuir; a Clara ama sabendo que não está na mão dela guardar ninguém (o romance com ela só se abre perto do fim). ECO, Ferro, Lume e os outros androides e IAs **não têm romance** (a amizade e o cuidado com eles seguem). O espelho no romance vem das reações da Rosa e da Iara ao seu corpo (% orgânico) e ao que você faz com androides. Também não há romance com os homens (Tomás, Bento, Hino) nem com a Irmã Dalva.
+- **Têm romance com o Caio: só mulheres humanas, sem a Irmã Dalva** (decisão do usuário, 2026-12-19, que **substitui** a de 2026-12-18 com ECO e Ferro e a regra "só humanos" do mesmo dia): **Rosa**, **Iara** e **Clara**. Cada uma ama pela própria lente: a Rosa decide o que quer e recusa sem dever afeto; a Iara deseja sem possuir; a Clara ama sabendo que não está na mão dela guardar ninguém (o romance com ela só se abre perto do fim). ECO, Ferro, Lume e os outros androides e IAs **não têm romance** (a amizade e o cuidado com eles seguem). O espelho no romance vem das reações da Rosa e da Iara ao seu corpo (% orgânico) e ao que você faz com androides. Também não há romance com os homens (Tomás, Bento, Hino) nem com a Irmã Dalva.
 - **As três seguem a lente de Srinivasan** (decisão do usuário, 2026-12-19): ela governa **como** o romance acontece, e a filosofia de cada uma continua explicando **por que** diz sim ou não. Vale para Rosa, Iara e Clara:
   - A confiança abre a conversa e não garante o sim.
   - Ninguém deve desejo, nem por favor recebido: cumprir a missão de lealdade não compra o romance.
@@ -861,6 +944,8 @@ Alguns mecanismos nasceram de um personagem, mas valem para **todo mundo**. O us
 
 ### 6.4 Finais: bom e ruim em todos, em escada [decisão do usuário em 2026-12-18]
 
+> Estes são os finais do **Caio**, no fim da era 2. A era 3 vem depois deles e não os troca (seção 2.3).
+
 **Ideia do usuário:** todo final tem **algo bom e algo ruim**, em escada. O final do vilão é o pior, mas tem algo bom; o melhor final tem algo ruim. A escada mede **o que acontece com as pessoas** (luz, vidas, liberdade), não o estilo do jogador. Isso cumpre o "dar saída" da seção 1.2 sem virar utopia.
 
 | # | Final | O ruim | O bom |
@@ -1235,7 +1320,7 @@ Cada marco é **jogável** e cabe em poucas sessões de código.
 - **Tamanho do jogo:** quantos sistemas/estações? Quantas horas?
 - **Título:** "Deriva" é provisório.
 - **Mouse para mirar** ou só teclado (atira na direção em que anda)?
-- ~~Quantos tripulantes no total?~~ Decidido em 2026-12-19: na nave, só quem assalta (Rosa, Aço, Tomás, Iara e Clara), mais o Caio e a ECO; os outros vivem em Cápua-4 (seção 6). Romance **só com mulheres humanas**, sem a Irmã Dalva: Rosa, Iara e Clara (decisão de 2026-12-19).
+- ~~Quantos tripulantes no total?~~ Decidido em 2026-12-19: na nave, só quem assalta (Rosa, Aço, Tomás, Iara e Clara), mais o Caio e a ECO; os outros vivem em Cápua-4 (seção 6). Romance **só com mulheres humanas**, sem a Irmã Dalva: Rosa, Iara e Clara (decisão de 2026-12-19; vale para o Caio, o da herdeira está em 2.3).
 - ~~**Morte do jogador**~~: resolvido pelo sistema "Voltar" (seção 6.2): volta ao último santuário, as escolhas ficam e a tentativa seguinte muda. Não perde saque (decidido em 2026-12-18).
 - ~~**Vilão final**~~: decidido em 2026-12-18, Crasso (ideia do usuário); um só vilão no topo, com outros abaixo defendendo respostas diferentes (seção 8).
 

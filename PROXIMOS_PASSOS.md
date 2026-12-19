@@ -44,6 +44,11 @@ Referências escolhidas (só mecânica e tema, nunca nomes ou arte): **Detroit: 
 - **"Age assim" e avesso da Prima (candidatos):** nunca decide por outra pessoa, mostra o custo e espera; sem memória, decide por todos.
 - **Decidido depois:** Clara (estoicos, Kant, Edith Stein), Hino (Heidegger, Schürmann), Velasco (só Hegel). **A confirmar:** Nietzsche na Iara e na Íris. Pergunta, atrito e mania de Clara e Hino registrados (GDD 6.1).
 
+## As três eras (GDD 2.3, aprovado em 2026-12-19): o que falta
+- **Decidir:** um jogo ou uma série; o que se joga no trecho da adolescência (já aprovado, curto); onde ficam o epílogo de 10 anos e os créditos; a era 3 na Ascensão e na Herança.
+- **Candidatos, ainda sem o "sim":** um desejo da herdeira que não tem a ver com o Caio; nenhum gesto trancado (o passado muda o preço); uma cena e um conflito por final; o homem do romance dela como filho do parceiro do primeiro roubo; o que cada mãe passa ao filho.
+- **Teste barato (proposta):** uma escolha na infância e um eco dela na nave, antes de construir qualquer era.
+
 ## Esquecemos de algo? Revisão 6: nomes, Prima, Trono, prólogo e 2ª fusão (2026-12-19)
 
 **Feito nesta parte (só design, menos os nomes, que também mudaram a demo):** nomes só românicos e brasileiros (Caio, Crasso, Tomás Andrade, Vigília, Cápua-4); Damáscio na Clara (6.3c); a primeira IA virou **Prima** e a coluna do lado escuro virou **Avesso**; quinto final **"O Trono"** (estrutura do fim de Duna); **prólogo na infância** (apagão de Cápua-4, nome riscado na parede); **2ª fusão do elenco**: núcleo de 5 (Rosa, Ferro com o Lume, Tomás, Iara, Irmã Dalva com o Cassiano), a ECO e o drone, e até 3 que entram depois conforme as escolhas (Clara, Bento com a Silêncio, Hino); teto de 8.
