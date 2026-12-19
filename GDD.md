@@ -292,6 +292,19 @@ As durações são estimativas de ritmo [proposta], para ajustar depois de testa
 - **Romance: a confiança abre a conversa, não garante o sim.** Na demo, a conversa da noite com a Rosa abre com confiança 8 e hoje sempre leva ao romance. A regra nova (lente de Srinivasan) é que **a pessoa decide pelo que ela quer** e pode recusar mesmo com confiança alta, sem que isso pareça erro do jogador nem punição. A regra vale para **todos os romances** e para todas as relações (seção 6.3). Um romance por vez. O limite continua: até o corte de cena, nunca explícito.
 - **Quando a Rosa recusa** (decisão do usuário, 2026-12-18): **antes da missão de lealdade, é "ainda não"**, por um motivo dela (não quer misturar as coisas enquanto o contrato da irmã não está quitado), e a conversa pode voltar depois. **Depois da missão, ela decide pelo que valoriza** ("Age assim": como você tratou um "não" antes, se foi cruel sem necessidade), não pela confiança. **Recusar nunca baixa a confiança; insistir baixa**, porque respeitar um "não" é algo que ela aprova. A demo já tem o caminho de amizade (`rAmizade`) para quem fica como amigo.
 - **Têm romance: só mulheres humanas, sem a Irmã Dalva** (decisão do usuário, 2026-12-19, que **substitui** a de 2026-12-18 com ECO e Ferro e a regra "só humanos" do mesmo dia): **Rosa**, **Vela** e **Clara**. Cada uma ama pela própria lente: a Rosa decide o que quer e recusa sem dever afeto; a Vela deseja sem possuir; a Clara ama sabendo que não está na mão dela guardar ninguém (e, como entra no ato 2 ou 3, esse romance começa tarde). ECO, Ferro, Lume e os outros androides e IAs **não têm romance** (a amizade e o cuidado com eles seguem). O espelho no romance vem das reações da Rosa e da Vela ao seu corpo (% orgânico) e ao que você faz com androides. Também não há romance com os homens (Tomás, Bento, Hino) nem com a Irmã Dalva.
+- **As três seguem a lente de Srinivasan** (decisão do usuário, 2026-12-19): ela governa **como** o romance acontece, e a filosofia de cada uma continua explicando **por que** diz sim ou não. Vale para Rosa, Vela e Clara:
+  - A confiança abre a conversa e não garante o sim.
+  - Ninguém deve desejo, nem por favor recebido: cumprir a missão de lealdade não compra o romance.
+  - Recusar não baixa a confiança; insistir baixa.
+  - A raiva dela contra você pode ser justa, e não é defeito a consertar.
+  - Você é o capitão, então **recusar não custa o lugar a bordo, o pagamento nem a missão dela**. Sem isso, o "sim" não é livre.
+
+| Quem | Diz "ainda não" quando | Depois decide por |
+|---|---|---|
+| Rosa | O contrato da irmã não está quitado | Como você tratou um "não" antes |
+| Vela | Você tenta prendê-la: pede que fique ou decide por ela | Se você a deixou ir quando ela quis |
+| Clara | É você quem manda no plano que pode custar a vida dela | Se você tratou alguém só como peça |
+
 - **Diálogos com 3 respostas** em geral (empática, pragmática, provocadora), sem certo/errado óbvio, e uma **4ª resposta rara** que dissolve a pergunta, só nas perguntas grandes (seção 6.2, "Conversa").
 - **Tamanho da equipe** (decisão do usuário, 2026-12-19): núcleo de 5 no ato 1 (seção 6.1), mais a ECO e o drone; até 3 entram depois conforme as escolhas; teto de 8 a bordo, mais o Caio; até 2 acompanham cada missão.
 
