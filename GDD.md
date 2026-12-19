@@ -210,6 +210,8 @@ A **espinha em atos ainda não está escrita** (falta: o que dá a partida ao pr
    A pergunta **"Faria tudo de novo?"** aparece pela primeira vez aqui.
 5. **A conta.** A Vigília cobra o resgate e o ar da família, que fica endividada. **Nasce o que o Caio quer: nunca mais dever nada a ninguém.** Corte para 20 anos depois, no espelho da Vagalume.
 
+**O pai do Caio se chama Guaraci** (decisão do usuário, 2026-12-19): o nome é o do Sol, e ele nunca viu o Sol inteiro em Cápua-4. A clareira do final (seção 6.4) é o primeiro Sol inteiro que a família vê.
+
 **O que isso resolve e com o que liga**
 - **O que o Caio quer** (antes pendente na espinha): não dever nada a ninguém. Já traz o risco do final **"O Trono"** (seção 6.4): quem nunca quer dever nada pode acabar dono de tudo.
 - **O círculo de Cápua-4:** o jogo começa com as luzes de Cápua-4 apagando; o epílogo da Convivência tem "as luzes de Cápua-4 voltam", e o bilhão de anos volta ao mesmo enquadramento.
@@ -471,6 +473,29 @@ Cada filosofia ou movimento vive num **personagem**: a **missão de lealdade (ou
 | **Lume** (2ª fusão, 2026-12-19) | Abhinavagupta, Fichte tardio, Ubuntu | **Ferro** (o despertar, o chamamento e a escola). O avesso do Lume (desprezar quem não despertou) saiu; fica o do Ferro |
 | **Doutor Cassiano** (2ª fusão) | Fanon tardio, Husserl tardio | **Irmã Dalva** (dois médicos; a verificação por empatia, o hack e a revolta das colônias passam para ela) |
 | **Silêncio** (2ª fusão) | Eckhart, Schopenhauer tardio | **Bento** (a música, a renúncia e a compaixão). A IA Livre na tripulação some: a facção fala pela Prima ou por um contato da Iara. O avesso da Silêncio (desligar tudo) saiu; fica o do Bento |
+
+**Banco de nomes de origem indígena** [aprovado pelo usuário em 2026-12-19]
+
+Os sentidos são os mais citados e variam conforme a fonte: **conferir antes de o jogo dizer algum em voz alta**. Os lugares são sugestões, fora o Guaraci e os que já estão nas listas da demo.
+
+| Nome | Sentido mais citado | Onde caberia | Na demo |
+|---|---|---|---|
+| Guaraci | sol | Pai do Caio (decidido) | não |
+| Iara | mãe-d'água | A contrabandista (decidido) | não |
+| Jurema | uma árvore | Inimiga ou capitã | sorteada |
+| Cauã | gavião | Inimigo | sorteado |
+| Ubiratã | lança forte | Guarda que se rende | sorteado |
+| Ubirajara | senhor da lança | Capitão da Vigília | sorteado |
+| Jaci | lua | Quem pede clemência | sorteado |
+| Araci | aurora | Vizinha do Caio no prólogo | sorteado |
+| Potira | flor | Androide da escola ou planta do Bento | sorteado |
+| Tainá | estrela | A criança que vê estrelas no Apagão | não |
+| Moacir | filho da dor | Alguém de Cápua-4 | não |
+| Rudá | amor | Coadjuvante de uma missão de lealdade | não |
+| Iberê | rio que corre | Contato da Iara na rede | não |
+| Peri | junco | Androide que desperta na escola | não |
+| Apoena | o que enxerga longe (origem xavante, pelo que se costuma citar) | Vigia da rádio do Hino | não |
+| Maíra | herói criador (mitologia tupi) | Tripulação futura ou uma nave | não |
 
 ### 6.2 Sistemas do jogo: todas as mecânicas, unificadas [decisão do usuário em 2026-12-18: todas entram no jogo]
 
