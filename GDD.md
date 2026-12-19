@@ -205,7 +205,7 @@ A **espinha em atos ainda não está escrita** (falta: o que dá a partida ao pr
 3. **O nome riscado na parede** (decisão do usuário): o primeiro ato só dele é riscar o próprio nome na parede da ala. **É aqui que o jogador escolhe o nome do Caio**; o espelho da Vagalume, 20 anos depois, escolhe só a aparência do adulto.
 4. **A primeira escolha** (ninguém morre por causa dela, mas fica registrada para o motor de reações):
    - **Abrir a escotilha e ir sozinho para o escuro** (liberdade como não depender de ninguém);
-   - **Ficar com a vizinha idosa e esperar** (esperar como resposta, Heidegger tardio e Bento);
+   - **Ficar com a vizinha idosa e esperar** (esperar como resposta, Heidegger tardio e Bento). Ela é judia: **acende uma vela, reza e apaga para poupar o ar**, e os dois ficam juntos no escuro;
    - **Levar junto uma criança menor, ou um drone de manutenção que parou** (cuidar de alguém).
    A pergunta **"Faria tudo de novo?"** aparece pela primeira vez aqui.
 5. **A conta.** A Vigília cobra o resgate e o ar da família, que fica endividada. **Nasce o que o Caio quer: nunca mais dever nada a ninguém.** Corte para 20 anos depois, no espelho da Vagalume.
@@ -473,6 +473,31 @@ Cada filosofia ou movimento vive num **personagem**: a **missão de lealdade (ou
 | **Lume** (2ª fusão, 2026-12-19) | Abhinavagupta, Fichte tardio, Ubuntu | **Ferro** (o despertar, o chamamento e a escola). O avesso do Lume (desprezar quem não despertou) saiu; fica o do Ferro |
 | **Doutor Cassiano** (2ª fusão) | Fanon tardio, Husserl tardio | **Irmã Dalva** (dois médicos; a verificação por empatia, o hack e a revolta das colônias passam para ela) |
 | **Silêncio** (2ª fusão) | Eckhart, Schopenhauer tardio | **Bento** (a música, a renúncia e a compaixão). A IA Livre na tripulação some: a facção fala pela Prima ou por um contato da Iara. O avesso da Silêncio (desligar tudo) saiu; fica o do Bento |
+
+**Fé, dúvida e descrença** [decisão do usuário em 2026-12-19]
+
+Cada um tem uma posição, e cada tradição faz uma pergunta diferente sobre **quem migrou ainda ser alguém**. As perguntas são um resumo: dentro de cada religião há respostas diversas.
+
+| Posição | Quem | O que põe em dúvida na migração | Como aparece |
+|---|---|---|---|
+| Catolicismo (lê outras tradições) | Irmã Dalva | A pessoa é corpo e alma juntos: uma cópia é ela? | Chá e santuário |
+| Catolicismo popular | Rosa | E as promessas, quem cumpre? | Promessa: não corta o cabelo até a irmã sair |
+| Islã | Tomás | O espírito é assunto de Deus: dá para copiar? | A oração marca o ritmo do trabalho; conserta |
+| Hinduísmo | Clara | O eu mais fundo não é a mente copiada | Age sem se prender ao fruto (*Bhagavad Gita* 2.47) |
+| Budismo | Bento | Se não há um eu fixo, o que exatamente migra? | A horta em silêncio |
+| Umbanda | Hino | Quem vai continua podendo ser chamado? | O boa-noite no rádio, com um pedido de proteção |
+| Candomblé | Embaixadora Iolanda | O que acontece com o laço com os ancestrais sem corpo? | A definir com pesquisa |
+| Judaísmo | A vizinha idosa do prólogo | Quem vai lembrar e dizer os nomes? | A vela no apagão (seção 2.2) |
+| Espiritismo | A irmã da Rosa | Para onde vai o espírito quando a mente migra? | A definir com pesquisa |
+| Evangélico | Guaraci, pai do Caio | Isso é salvação ou só se parece com ela? | A definir com pesquisa |
+| Ateísmo | Iara | Acabou é acabou, copiado ou não | "O acaso basta" |
+| Agnosticismo | Aço (Ferro) e ECO | E se ninguém puder saber? | Ele quer saber se **pode** rezar; ela não sabe se quem votou na Cisão era ela |
+
+- **O Caio** nunca é obrigado a dizer: revela-se pelas escolhas.
+- **Quem crê também duvida**, e quem não crê também tem algo sagrado; a posição pode mudar no arco, sem que o jogo trate isso como vitória.
+- **Nenhum final premia** uma posição, e **vilões não têm religião declarada**.
+- A posição não vem do nome nem da origem da pessoa. Entra em **Laços** e **Conversa**, sem medidor novo.
+- **Pesquisar cada tradição antes de escrever cena.** Espiritualidades indígenas só entram ligadas a um povo específico, com pesquisa.
 
 **Banco de nomes de origem indígena** [aprovado pelo usuário em 2026-12-19]
 
