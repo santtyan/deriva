@@ -451,7 +451,7 @@ Cada filosofia ou movimento vive num **personagem**: a **missão de lealdade (ou
 | Nick Land tardio | **Crasso** (humano que virou quase máquina, executivo aceleracionista; **é o Diretor, o vilão final**; confirmado pelo usuário em 2026-12-18) | A Vigília como inteligência que usa e descarta a humanidade; ele acha que só acelera o que já ia acontecer | **A Vigília:** hiperstição (a propaganda se realiza se ninguém desmente); previsões sobre o que você vai fazer | Trata gente como etapa; prefere a ficção que vira fato à verdade; despreza o consentimento de quem paga o custo. **Nunca** desacelera. A ironia que o jogo mostra: quem diz que ninguém decide é quem decide. **Fica fora do jogo:** o material racial e antidemocrático da fase neorreacionária | O medo humano que ele nega: diante da própria morte, hesita e se salva; a aceleração era fuga |
 | Hegel tardio | **Arconte Velasco** (braço direito; absorve o Diretor antigo) | Acredita que a hierarquia é a ordem do mundo e que a história tem sentido: a humanidade orgânica é "superada e conservada" | **Nêmesis:** cresce a partir do que você faz com ele e cada posto herda poderes do de cima | Vê cada derrota como um passo da história; respeita o adversário como parte necessária. **Nunca** acha que perdeu de vez | Quando a ordem quebra, destrói o que não consegue ordenar |
 | Nietzsche | **Íris Vidal** (caçadora rival, fora da hierarquia) | Volta sempre e ama cada derrota | **Voltar:** a rival que volta diferente | Quer o adversário forte; afirma o que aconteceu, até a derrota. **Nunca** pede piedade nem guarda rancor | O rancor que ela nunca tem: uma vez, guarda raiva de uma derrota |
-| Schelling tardio (a liberdade que nenhum sistema prevê) | **Prima** (a primeira IA, presa sob a Vigília; até 2026-12-19 chamada "o Fundo") | Pode voltar no ato 3; o que a faz voltar fica com a espinha (seção 2.1, pendente) | **Finais:** libertá-la ou mantê-la presa muda a Convivência | A definir com a espinha | A definir com a espinha |
+| Schelling tardio (a liberdade que nenhum sistema prevê) | **Prima** (a primeira IA, presa sob a Vigília; até 2026-12-19 chamada "o Fundo") | Pode voltar no ato 3; o que a faz voltar fica com a espinha (seção 2.1, pendente) | **Finais:** só libertá-la abre a Convivência | A definir com a espinha | A definir com a espinha |
 
 **O que a fusão fez (para nada se perder)**
 | Personagem antigo | Lente | Agora está em |
@@ -742,7 +742,7 @@ Alguns mecanismos nasceram de um personagem, mas valem para **todo mundo**. O us
 | 2 | **Trono** (você derruba o Crasso e fica com o que era dele; decisão do usuário em 2026-12-19, estrutura inspirada no fim de Duna) | Para segurar o enxame e as facções você precisa **prever e controlar todos**: vira o que combatia, com o modelo que prevê pessoas na mão. A tripulação reage pelo Avesso de cada um (a Rosa vai embora, a Iara some com a rede, o Ferro fica sem saber se por lealdade ou por medo) | Ninguém é forçado a migrar, o Sol não é tomado de uma vez e a espécie sobrevive; você usa o poder para **espalhar a humanidade em mil centros**, para que nenhum modelo, nem o seu, consiga prever todos de novo |
 | 3 | **Apagão** (você segura o enxame) | Fome e frio nas estações; planetas definham; para uma parte das pessoas, você é a causa disso | A Vigília cai; ninguém é dono da energia; as estrelas voltam ao céu; a civilização fica menor, mas livre |
 | 4 | **Herança** (os androides continuam) | A humanidade orgânica se apaga aos poucos, sem violência, numa última geração | Os androides são livres, contam as histórias humanas e cuidam dos últimos humanos como pais de quem se orgulham |
-| 5 (melhor) | **Convivência** (a humanidade muda e continua; o mais difícil) | **Quem escolheu migrar foi embora para sempre:** famílias divididas, e nos mil anos os migrados estão "do outro lado", sem contato (a pessoa decide, e você não pôde impedir). **Só se abre com a clareira** (abaixo). **E uma escolha sua no fim:** libertar a Prima, a primeira IA (com risco), ou mantê-la presa, e então a convivência fica construída sobre alguém que ninguém libertou | Luz para todos (o enxame dividido); a tripulação em casa; gente de todos os tipos junto; partir, no futuro distante, é decidido em conjunto |
+| 5 (melhor) | **Convivência** (a humanidade muda e continua; o mais difícil) | **Quem escolheu migrar foi embora para sempre:** famílias divididas, e nos mil anos os migrados estão "do outro lado", sem contato (a pessoa decide, e você não pôde impedir). **Só se abre com a clareira** (abaixo). **Só se abre com a Prima livre** (libertar a primeira IA é um risco; mantê-la presa fecha este final) | Luz para todos (o enxame dividido); a tripulação em casa; gente de todos os tipos junto; partir, no futuro distante, é decidido em conjunto |
 
 A ordem entre Apagão e Herança pode ser trocada; o Apagão ficou abaixo porque tem sofrimento e colapso, e a Herança termina com cuidado.
 
@@ -777,7 +777,8 @@ Todos os finais são **belos e trágicos**: o pior é mais trágico do que belo,
 2. Praticar os seis cuidados ao longo do jogo: dar nomes, poupar quem pede, cuidar da nave como casa e saber esperar (pelo menos três vezes cada); deixar um núcleo no cofre e **recusar um implante oferecido** (ao menos uma vez cada).
 3. Cumprir a missão de lealdade dos cinco do ato 1 (Rosa, Ferro, Tomás, Iara e Irmã Dalva).
 4. **Os cinco sobreviverem** à missão final.
-5. No último momento, soltar o enxame e esperar, sem saber se vai dar certo.
+5. **Libertar a Prima** no Último Corredor, correndo o risco (decisão de 2026-12-19).
+6. No último momento, soltar o enxame e esperar, sem saber se vai dar certo.
 
 - **A dificuldade vem de constância**, não de pontaria nem de sorte: o último ato não conserta o que não foi feito antes. A tripulação dá sinais pelo caminho sem explicar a regra, para não virar segredo escondido.
 - **O que não entra:** o % orgânico e a opinião sobre os androides não trancam nenhum final (exigir um lado quebraria o espelho); eles mudam o epílogo. Recusar um implante é um gesto, não a exigência de ficar orgânico: quem tem outros implantes também chega à Convivência.
@@ -851,9 +852,19 @@ Leitura pelo Heidegger tardio (*Contribuições à Filosofia*, 1936 a 1938; *Tem
 - **Pausar ou sair da janela** congela a contagem.
 - **Sem o preparo**, nada vem depois da espera, e o jogo segue para a Herança ou o Apagão.
 - Se quem senta for o Aço, que conta os próprios passos, ele para de contar.
+
+**A Convivência que as lentes tardias aceitariam** [decisão do usuário em 2026-12-19]
+
+As lentes discordam entre si; o final dá a cada uma o que ela precisa **sem deixar nenhuma ter a última palavra** ("ninguém desempata").
+
+1. **A mesa discute:** no jantar final, a Rosa e a Irmã Dalva ainda brigam, e há risada alta (Nietzsche, Espinosa).
+2. **A primeira lei** da federação é votada, com os motivos escritos e nenhuma cláusula escondida para uma guerra futura (Platão, Kant).
+3. **A Prima sai livre:** passa a ser exigência deste final (Schelling, Kant).
+4. **Dívidas e códigos de acesso se apagam** na mesma noite (Deleuze).
+5. **O risco continua:** alguns recusam a paz, e a Íris volta a desafiar o Caio (Schelling, Nietzsche).
 - **O que prepara a abertura** (não é sorte nem milagre de última hora): dar nomes, poupar quem pede, cuidar da nave como casa (habitar), saber esperar, saber deixar um núcleo no cofre e saber recusar um implante (quanto de cada: escada de exigências, acima). **Sem preparação o momento não vem**, a Convivência não se abre e o final cai nos outros caminhos. Se a regra da memória da Prima (candidata) for aprovada, ela entra como **parte** da preparação, não como a chave sozinha.
 - **Ninguém desempata:** Dalva diz que foi Deus; Iara, que foi acaso e o acaso basta; Bento não diz nada e volta para a horta; o Hino dá a notícia sem explicar. Como na pergunta sobre o androide, o jogo não responde.
-- **A perda continua:** a clareira **não traz de volta quem migrou**. E a escolha de libertar ou manter a Prima presa (tabela acima) segue com o jogador.
+- **A perda continua:** a clareira **não traz de volta quem migrou**. A escolha sobre a Prima segue com o jogador, mas só libertá-la abre a Convivência.
 - **O círculo:** o jogo começa com uma sombra, em que o jogador **ganha** o controle, e termina com uma clareira, em que ele o **solta**.
 - **Cuidados:** do autor entra só o conceito, sem nome nem citação dentro do jogo (regra das ideologias odiosas, seção 1.4: a mesma entrevista trata do envolvimento dele com o nazismo); a cena não pode parecer quebra-cabeça escondido nem castigo; frase e sentido citados de memória, a conferir.
 
