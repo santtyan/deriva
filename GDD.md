@@ -305,6 +305,8 @@ As durações são estimativas de ritmo [proposta], para ajustar depois de testa
 | Vela | Você tenta prendê-la: pede que fique ou decide por ela | Se você a deixou ir quando ela quis |
 | Clara | É você quem manda no plano que pode custar a vida dela | Se você tratou alguém só como peça |
 
+- **Como o "ainda não" da Clara acaba** (decisão do usuário, 2026-12-19): o Caio é o capitão o jogo inteiro, então ele termina quando você deixa **a Clara escolher o próprio papel no Último Corredor**, mesmo que seja o mais perigoso. Só então a conversa abre, na véspera da missão, e ela decide.
+
 - **Diálogos com 3 respostas** em geral (empática, pragmática, provocadora), sem certo/errado óbvio, e uma **4ª resposta rara** que dissolve a pergunta, só nas perguntas grandes (seção 6.2, "Conversa").
 - **Tamanho da equipe** (decisão do usuário, 2026-12-19): núcleo de 5 no ato 1 (seção 6.1), mais a ECO e o drone; até 3 entram depois conforme as escolhas; teto de 8 a bordo, mais o Caio; até 2 acompanham cada missão.
 
