@@ -87,7 +87,7 @@ Referências escolhidas (só mecânica e tema, nunca nomes ou arte): **Detroit: 
 - **Sobreposições novas para juntar:** "nada se desfaz" (Voltar) e o eterno retorno (juntados: a pergunta "faria de novo?" é a tela dessa face); a "virada" do Hino e "o que não me mata me fortalece"; "você vira o que repete" (Aristóteles) e o motor de reações; "esperar" (Heidegger) e "vencer sem lutar" (juntados).
 - **GDD com ~700 linhas:** separar `ELENCO.md` (6.1 a 6.4) e `FILOSOFIA.md` (1.3, 1.4) quando o usuário quiser.
 - **Fontes a conferir cresceram:** Heidegger (*A Coisa*, *Serenidade*), Deleuze (*Post-scriptum*), Espinosa (*Tratado Político*), Kant (*Conflito das Faculdades*), Aquino (a "palha"), Nietzsche (*Gaia Ciência* §341) e as de Platão e Plotino.
-- **Romance só com humanos:** o "espelho no romance" passa a vir das reações da Rosa e da Vela ao seu corpo e ao que você faz com androides. Em aberto: se Clara, Cassiano ou Bento têm romance.
+- **Romance só com humanos:** o "espelho no romance" passa a vir das reações da Rosa e da Vela ao seu corpo e ao que você faz com androides. Desde a decisão seguinte do mesmo dia, o romance é **só com mulheres humanas, sem a Irmã Dalva**; em aberto, só a Clara.
 - **Artefato público** atualizado em 2026-12-19 (versão `1797652533-3300`, commit `9db4922`); qualquer mudança nova da demo o deixa velho, atualizar só se o usuário pedir.
 - **Playtest humano continua sem acontecer.**
 
@@ -105,7 +105,7 @@ Referências escolhidas (só mecânica e tema, nunca nomes ou arte): **Detroit: 
 **Aguardando o sim do usuário:**
 - ~~**Crasso como vilão principal e final, e como o Diretor**~~ e ~~**a fusão do elenco**~~: **confirmados pelo usuário em 2026-12-18.** A lente de Hegel ficou no Arconte Velasco, junto com Proclo.
 - ~~**Sugestões novas**~~: **todas aceitas pelo usuário em 2026-12-18** (tabela no fim do GDD 6.2): Crasso prevê você, promessas, greve, o que vai para o arquivo, sonhos na nave, contar a verdade ou a versão útil.
-- ~~Continuam em aberto~~: **decididos pelo usuário em 2026-12-18** (GDD 6, 6.2 e 1.4): a Rosa diz "ainda não" antes da missão de lealdade e depois decide pelo que valoriza (recusar não baixa confiança, insistir baixa); o romance é **só com humanos: Rosa e Vela** (decidido em 2026-12-19; a versão com ECO e Ferro foi trocada); morrer não tira saque; o Ubuntu entra como terceira lente do Lume.
+- ~~Continuam em aberto~~: **decididos pelo usuário em 2026-12-18** (GDD 6, 6.2 e 1.4): a Rosa diz "ainda não" antes da missão de lealdade e depois decide pelo que valoriza (recusar não baixa confiança, insistir baixa); o romance é **só com mulheres humanas, sem a Irmã Dalva: Rosa e Vela**, com a Clara em aberto (decidido em 2026-12-19; as versões anteriores foram trocadas); morrer não tira saque; o Ubuntu entra como terceira lente do Lume.
 - **Mecanismos universais** (GDD 6.3, aprovados em 2026-12-18): "a pessoa decide", o "Age assim" como motor de reações, o mundo lembra, soltar, o espelho para todos, ânimo dos inimigos, promessas, hiperstição, hospitalidade, partilha e visão do alto. Ficam restritos: a 4ª resposta, as previsões do Crasso, as cenas de romance e os santuários.
 
 **Buracos que ainda existem:**
