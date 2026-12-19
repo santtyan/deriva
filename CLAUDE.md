@@ -48,7 +48,7 @@ RPG de ação espacial em primeira pessoa, retrô, em HTML + Canvas + JavaScript
 ## Git e publicação
 - Repositório público: https://github.com/santtyan/deriva. **Nunca expor e-mail ou nome pessoal em commits.** Este repositório já tem `user.email` local de noreply do GitHub; conferir com `git log --format='%an <%ae>'` antes de enviar.
 - Commits terminam com o `Co-Authored-By` indicado na sessão. **Push só quando o usuário pedir** (ele pediu nas duas vezes até agora).
-- Artefato do claude.ai (cópia da demo, hoje **público**): slug `178352e8-07a2-48e3-b17d-46f6b26a3339`, link https://claude.ai/artifact/3uQKUCVoia1DrCnnuMQADe. Atualizar: `get_artifact` (versão), `list_files`, depois `publish_files` com `demo.html` como `index.html`, `base_version`, **`shared_live: "public"`** e `artifact_title: "Deriva — demo"`. Ele não acompanha o repositório: atualizar a cada versão que o usuário quiser mostrar, e avisar que está público.
+- Artefato do claude.ai (cópia da demo, **privado** até o usuário compartilhar): slug `6ea206ec-f28c-439d-92a8-eae0f7019a91`, link https://claude.ai/artifact/EfN2qTmiVTJRrdVtrMQZg4 (criado em 2026-12-19). Atualizar: `get_artifact` (versão e `read`), `list_files`, depois `publish_files` com `demo.html` como `index.html` e `base_version`; se `read` não for `owner`, passar `shared_live` com esse valor (e `artifact_title` se for `public`). Ele não acompanha o repositório: atualizar a cada versão que o usuário quiser mostrar. O artefato antigo (`178352e8-…`) é público, está velho e não é acessível pela conta atual.
 - Não incluir arquivos pessoais da pasta pai ("Nova pasta" tem PDFs pessoais). O repositório é só esta pasta.
 
 ## Armadilhas já vistas
