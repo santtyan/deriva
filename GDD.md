@@ -386,6 +386,30 @@ Recusar mantém os cinco finais abertos, e cada uma recebe o "não" do seu jeito
 - **O que liga a cidade aos golpes:** a Dalva quer os laudos que assinou, o Bento tem a horta ameaçada e o Hino precisa de provas para pôr no ar.
 - **Motivo e segredo se ligam** (quando o cofre abre, o segredo aparece), **os limites brigam na hora do golpe**, e **o motivo pode acabar antes do jogo** (se Lia sai livre, por que a Rosa fica? É o arco dela). Várias fés condenam roubar: cada um precisa se justificar.
 
+**O que cada um faz no assalto** [decisão do usuário em 2026-12-19: **todos jogáveis**, menos a ECO]
+
+| Quem | Habilidade (`R`) | O que só ele resolve |
+|---|---|---|
+| Caio | **Dar a ordem:** manda um colega a um ponto ou contra um alvo | Fala com quem se rende |
+| Rosa (na demo) | **Supressão:** segura os guardas | Traz de volta quem caiu |
+| Aço (na demo, como Ferro) | **Escudo** frontal | Conversa com androides, sem desligá-los |
+| Tomás | **Torreta** portátil | Conserta portas, elevadores e drones |
+| Iara | **Atalho:** abre um caminho que muda a cada vez | Arranja disfarce e rota de fuga |
+| Clara | **Planta:** mostra por alguns segundos as salas e as rondas através das paredes | Acha a saída que não está no mapa |
+
+Vão **três por missão** (o Caio e mais dois), com troca no `Q`; no Último Corredor entram os seis.
+
+**De ladrões a salvadores** [decisão do usuário em 2026-12-19]
+
+Ninguém ali quer salvar o mundo: querem salvar uma irmã, uma escola, uma estação e a própria pele, e tudo isso está trancado no mesmo lugar.
+1. **Roubam para pagar contas:** o contrato de Lia, a dívida do Caio, a greve do Tomás.
+2. **Levam o que não deviam:** num cofre vem junto a prova do que a Vigília faz, e passam a ser caçados.
+3. **Não têm para onde correr:** quem cobra as dívidas é quem está fechando o Sol. Pagar de verdade exige impedir o enxame.
+
+> **Rosa:** Eu vim pagar uma conta. Ninguém falou em Sol.
+
+O melhor final é **o primeiro golpe em que não levam nada**: aprenderam a arrombar qualquer cofre e, no maior de todos, soltam e esperam (deixar um núcleo para trás é o ensaio). Os três passos são o esboço dos atos, que seguem por aprovar (`PROXIMOS_PASSOS.md`).
+
 **O Ferro escolhe o próprio nome: Aço** [ideia do usuário, registrada em 2026-12-19]
 
 Na missão de lealdade dele, o Ferro escolhe como quer ser chamado. **Aço é ferro com um pouco de carbono**, e carbono é a base da vida: os humanos põem metal no corpo para virar outra coisa, e ele põe carbono no nome. É o espelho do jogo numa piada, e responde à pergunta dele (ser outra coisa sem deixar de ser o que era).
