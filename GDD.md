@@ -987,7 +987,7 @@ As lentes discordam entre si; o final dá a cada uma o que ela precisa **sem dei
 1. **A mesa discute:** no jantar final, a Rosa e a Irmã Dalva ainda brigam, e há risada alta (Nietzsche, Espinosa).
 2. **A primeira lei** da federação é votada, com os motivos escritos e nenhuma cláusula escondida para uma guerra futura (Platão, Kant).
 3. **A Prima sai livre:** passa a ser exigência deste final (Schelling, Kant).
-4. **Dívidas e códigos de acesso se apagam** na mesma noite (Deleuze).
+4. **Dívidas e códigos de acesso começam a se apagar** naquela noite e levam anos de disputa (Deleuze; ver "finais mais realistas").
 5. **O risco continua:** alguns recusam a paz, e a Íris volta a desafiar o Caio (Schelling, Nietzsche).
 
 **A Ascensão como o avesso da Convivência** [decisão do usuário em 2026-12-19]
@@ -1044,6 +1044,15 @@ Quem cuidou das pessoas, mas esqueceu algum cuidado, deixou a Prima presa ou per
 | Apagão | Nasce no frio, e é a primeira da família a crescer vendo estrelas |
 | Herança | Uma filha que pode ser **o último humano**: muitos anos depois, adormece ouvindo o **Peri** contar uma história |
 | Convivência | A criança que risca o nome ao lado do do Caio |
+
+**Finais mais realistas** [decisão do usuário em 2026-12-19; os cinco finais e os três gestos não mudam, só o que vem depois]
+
+1. **O gesto abre, não resolve:** aos 10 anos a Convivência ainda está em disputa (há greve, lei revogada e alguém querendo o enxame de volta).
+2. **Desigual:** cada final mostra três lugares (Cápua-4, a estação do Tomás e uma colônia distante), e um deles vai pior.
+3. **Lento:** nada muda na mesma noite; a dívida é perdoada depois de anos de briga.
+4. **Pode voltar atrás:** aos mil anos, uma frase mostra que alguém tentou refazer o enxame.
+5. **Tecnologia incerta:** o enxame está só em parte pronto e leva gerações, e nunca se confirma se quem migrou é alguém.
+6. **Os pequenos cuidados pesam:** o que o jogador fez várias vezes muda detalhes do epílogo, mesmo nos finais ruins.
 
 **O destino de cada companheiro em cada final** [aprovado pelo usuário em 2026-12-19]
 
