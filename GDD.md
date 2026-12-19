@@ -259,7 +259,15 @@ A **espinha em atos ainda não está escrita** (falta: o que dá a partida ao pr
 - **Ignorar não corta a era 3:** o jogador controla alguém que ele mesmo deixou para trás.
 - **Filhos do romance** não são a herdeira; além do epílogo (6.4), aparecem na era 3 (abaixo).
 
-**O filho biológico na era 3** [decisão do usuário em 2026-12-19]: se houve romance do Caio e os dois quiseram, ele aparece com **uns 12 anos**, com **muita influência da mãe**, para cada romance dar um filho diferente. Não é jogável, não entra em combate e valem os cuidados do prólogo (2.2). Sem filho, a era 3 funciona igual.
+**Os filhos do Caio na era 3** [decisão do usuário em 2026-12-19]: se houve romance e os dois quiseram, eles aparecem, **com muita influência da mãe**. **O número depende da mãe**, tendo o Caio fugido ou ficado. Não são jogáveis, não entram em combate e valem os cuidados do prólogo (2.2). Sem filhos, a era 3 funciona igual.
+
+| Mãe | Filhos | Por que | Como é a casa | Idades (proposta) |
+|---|---|---|---|---|
+| **Clara** | Três, um deles adotado | Outra criança ficou no lugar dela; cada filho é um jeito de passar esse lugar adiante, e aceitar o que não cabe no plano | Ordenada, com um lugar a mais sempre reservado | 12, 9 e 6 |
+| **Rosa** | Dois | Ninguém da família fica sozinho, como ela quis com a irmã | Barulhenta, todo mundo falando junto | 12 e 6 |
+| **Iara** | Um | Um companheiro de estrada | Não há casa fixa | 12 |
+
+A fé da Clara aparece nos gestos, sem ser nomeada, e não é o único motivo.
 
 | Mãe (proposta) | O que puxa dela | O que quer | Com a herdeira |
 |---|---|---|---|
@@ -284,7 +292,7 @@ A **espinha em atos ainda não está escrita** (falta: o que dá a partida ao pr
 2. Ela vai atrás dele, com o Aço, se ele for leal e estiver vivo.
 3. Ela o encontra **feliz**, nem destruído nem arrependido.
 4. O Caio volta a ser jogável e decide se vai com ela ou fica com a família; no fim, aceita ou resiste, como nos outros.
-- **Dois filhos com o romance**, em vez de um, sem serem jogáveis nem entrarem em combate: o mais velho com uns 12 anos, puxa à mãe e desconfia da herdeira; o mais novo com uns 6, puxa ao Caio (risca paredes) e gosta dela sem saber quem é.
+- **Os filhos**, no número de cada mãe (ver acima): na chegada, os mais velhos desconfiam da herdeira, e os mais novos puxam ao Caio (riscam paredes) e gostam dela sem saber quem é.
 - **Ideia de cena:** a chegada a uma mesa posta, com barulho de criança e nomes riscados na parede; o dela não está lá.
 - **Amarra:** o encontro do Caio com a criança precisa vir **antes** de qualquer convite de fuga.
 
@@ -1120,7 +1128,7 @@ Quem cuidou das pessoas, mas esqueceu algum cuidado, deixou a Prima presa ou per
 | Iara | Viajam juntos, cada vez mais devagar, até ela escolher um lugar para sentar | Ela viaja com ele enquanto pode; depois é ele quem sempre volta para ela |
 | Clara | Envelhecem na casa que ela desenhou | Ela muda a casa conforme o corpo pede, e ele carrega o que ela já não carrega |
 
-**Filhos** (**só existem se houve romance**; só no epílogo, sem mecânica, e por escolha dos dois: ela pode não querer). Sem romance, ou sem filhos, a criança da Convivência que risca o nome é outra, de Cápua-4, e o último humano da Herança é outra pessoa.
+**Filhos** (o número depende da mãe e eles voltam na era 3, ver 2.3; **só existem se houve romance**; só no epílogo, sem mecânica, e por escolha dos dois: ela pode não querer). Sem romance, ou sem filhos, a criança da Convivência que risca o nome é outra, de Cápua-4, e o último humano da Herança é outra pessoa.
 
 | Final | Filhos |
 |---|---|
