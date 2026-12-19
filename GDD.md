@@ -710,6 +710,15 @@ Androides e humanos usam o mesmo corpo na missão (sprite 16×40); o androide s�
 
 **O espelho (primeiro quick win):** cada um dos 4 implantes custa "orgânico" (Derme −12%, Reflexo −10%, Ótica −14%, Braço −12%); a bancada mostra o corpo e o nível (orgânico, com remendos, híbrido, mais de um terço máquina). A ECO comenta cada nível novo na nave, o Ferro ganha uma segunda conversa depois do primeiro implante e a Rosa fala do seu corpo no bate-papo.
 
+**Quick wins filosóficos (2026-12-19):**
+- **A Rosa decide** (`rosaDecide`): a confiança abre a conversa e ela recusa com um "ainda não" por motivo dela (partilha em que você ficou com tudo, ou ainda não sentir), sem mostrar número; recusar não baixa a confiança, insistir baixa 1.
+- **A ECO lembra** (`falaEco`): a cada duas falas, cita a partilha, a resposta ao Ferro, o "faria de novo?" ou o nome do Ferro.
+- **Tela de resultado:** "Visão do alto" (decidido por você x consequência) e a pergunta **"Faria tudo de novo?"**, guardada em `S.fariaDeNovo`, sem efeito numérico.
+- **Ferro, 3ª conversa** (depois de 2 assaltos): a vida útil e o número que ele tinha na Halvard; você diz se "Ferro" é o nome dele, se é dele escolher ou se é um apelido (`S.ferroNome`).
+- **Bancada:** dá para desligar e religar um implante; o efeito some, o % orgânico não volta.
+- **Quadro da Halvard:** escala de Kardashev da Halvard (começa em 1,10; −0,01 por sucesso, +0,02 por falha, +0,01 por promoção do nêmesis).
+- **Ainda não feito dos quick wins filosóficos:** "deixar o núcleo no cofre" (renúncia).
+
 **Troca de personagem (Q):** no assalto você controla Kai, Rosa ou Ferro, cada um com vida, velocidade, tiro e habilidade próprios. A equipe começa dividida (Kai no noroeste, Rosa vigiando o nordeste, Ferro na escotilha de fuga). Quem fica parado segura a posição e só atira em inimigo já alertado; os inimigos alertados vão no membro mais próximo; quem cai fica fora, e se os três caem o assalto falha.
 
 Já implementado: criação de personagem, nave como hub, quadro de assalto (abordagem, parceiro, equipamento), missão em primeira pessoa (drones, sentinelas, cofre, fuga), nêmesis com memória, bancada de implantes, partilha do lucro e cena de romance com a Rosa. Modo PC e celular.

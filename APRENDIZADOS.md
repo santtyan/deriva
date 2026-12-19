@@ -54,6 +54,12 @@ Sessão de 2026-12-18: do "Hello, World" à demo jogável.
 - Heidegger tardio aplicado em 13 personagens, 7 momentos de jogo e nos finais; Nietzsche tardio com o protocolo completo; romance restrito a humanos (Rosa e Vela); lente de Nietzsche no banco 1.4.
 - Quick wins filosóficos escolhidos para a demo: Rosa decide, ECO lembra, visão do alto, "faria tudo de novo?", Ferro e o nome, desligar implante, medidor da Halvard.
 
+## Resultados da demo (2026-12-19): quick wins filosóficos
+
+- Seis quick wins na demo: a Rosa decide, a ECO lembra, "visão do alto" e "faria tudo de novo?" no resultado, 3ª conversa do Ferro (o nome), implante desligável e medidor da Halvard. Verificados por simulação (`tools/testar-demo.js`, PC e celular) e fotos de 6 cenas novas; ninguém jogou ainda.
+- **Aprendizados técnicos:** o harness Node usa um DOM falso em Proxy, então só dá para testar o **estado e o HTML gerado** (`els["t-resultado"].innerHTML`), não cliques: por isso a lógica de botão foi separada em funções (`aplicarPartilha`, `responderRetorno`, `alternarImplante`) que o teste chama direto. Efeito de implante passa por `implAtivo(k)`; novo estado em `S` entra em `estadoInicial()` e saves antigos continuam carregando.
+- **Aprendizado de design:** trocar "confiança insuficiente (precisa de 8)" por um motivo dito pela Rosa tirou o número da cena sem tirar a regra; a recusa fica como personagem, não como erro do jogador.
+
 ## Aprendizados do processo (protocolo de universalizar)
 
 - **O protocolo "o que dá para universalizar" virou rotina:** para cada filósofo, (1) o que ele pensa na fase tardia, (2) o que já está no GDD, (3) universais novos, (4) como aparece em personagens, mecânicas e finais, (5) cuidados. Fazer sempre nessa ordem evita repetir.

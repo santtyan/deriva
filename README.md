@@ -63,7 +63,7 @@ tools/fotos.sh <pasta de saída> <sufixo> [cenas...]            # PC
 EXTRA=toque=1 LARGURA=844 ALTURA=390 tools/fotos.sh <pasta> toque missao   # celular
 ```
 
-Abre `demo.html?cena=…` (`criacao`, `nave`, `naveGente`, `naveConversa`, `naveConversaFerro`, `naveComando`, `naveOficina`, `naveHangar`, `naveMenu`, `plano`, `intro`, `missao`, `missaoTime`, `missaoCostas`, `missaoNemesis`, `bancada`, `naveEspelho`, `ferroEspelho`) no Firefox sem janela e salva PNGs. As cenas de foto não mexem no seu progresso.
+Abre `demo.html?cena=…` (`criacao`, `nave`, `naveGente`, `naveConversa`, `naveConversaFerro`, `naveComando`, `naveOficina`, `naveHangar`, `naveMenu`, `plano`, `intro`, `missao`, `missaoTime`, `missaoCostas`, `missaoNemesis`, `bancada`, `naveEspelho`, `ferroEspelho`, `resultado`, `resultadoFalha`, `ferroVida`, `rosaAindaNao`, `ranking`, `bancadaDesligada`) no Firefox sem janela e salva PNGs. As cenas de foto não mexem no seu progresso.
 
 ## Notas
 

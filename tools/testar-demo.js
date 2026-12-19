@@ -5,7 +5,7 @@ let src = fs.readFileSync(process.argv[2], "utf8").split("<script>")[1].split("<
 const fim = src.lastIndexOf("})();");
 src = src.slice(0, fim) +
   "window.__t = { get S(){return S}, get M(){return M}, get tela(){return tela}, irPara, iniciarMissao, comecarMissao, teclas, mouse, fimMissao, mostrarResultado," +
-  " get NV(){return NV}, MAPA_NAVE, proximoPasso, usarPonto, renderRanking, renderPlano, renderBancada, renderNave, iniciarRosa, rMostrar, NOS, fMostrar, NOS_F, PORTA, usarHab, usarEquip, trocar, gerarHalvard, matar, joy };\n" + src.slice(fim);
+  " get NV(){return NV}, MAPA_NAVE, proximoPasso, usarPonto, renderRanking, renderPlano, renderBancada, renderNave, iniciarRosa, rMostrar, NOS, fMostrar, NOS_F, PORTA, usarHab, usarEquip, trocar, gerarHalvard, matar, joy, rosaDecide, aplicarPartilha, responderRetorno, falaEco, ferroVidaPendente, ferroQuer, implAtivo, alternarImplante, organico };\n" + src.slice(fim);
 
 const noop = () => {};
 const ctxStub = new Proxy({}, { get: (_, k) => (k === "canvas" ? {} : noop), set: () => true });
@@ -205,6 +205,71 @@ for (const p of planos) for (const r of ["forte", "matar", "morrer"]) {
   T.gerarHalvard(); T.S.confianca = 4;
   jogar(p, r);
   T.irPara("nave"); T.irPara("ranking"); passo();
+}
+
+// ---- quick wins filosóficos (2026-12-19): Rosa decide, ECO lembra, visão do alto, Ferro e o nome, desligar implante, medidor da Halvard ----
+{
+  const falha = (m) => { throw new Error("quick win filosófico: " + m); };
+  const noite = (conf, partilha, jaRecusou) => { T.S.noite = true; T.S.confianca = conf; T.S.ultimaPartilha = partilha; T.S.rosaAindaNao = jaRecusou; T.S.romance = false; T.irPara("rosa"); T.rMostrar("final"); };
+  // Rosa decide pelo que valoriza: partilha "tudo" com confiança 9 recusa, sem baixar a confiança
+  noite(9, "tudo", false);
+  if (T.S.romance || !T.S.rosaAindaNao || T.S.confianca !== 9) falha("recusa por partilha deveria manter a confiança em 9 e marcar 'ainda não'");
+  // insistir depois do 'ainda não' (mesmo motivo) baixa 1
+  noite(9, "tudo", true);
+  if (T.S.confianca !== 8) falha("insistir deveria baixar 1 de confiança, ficou " + T.S.confianca);
+  // confiança baixa: 'ainda não', sem texto de número
+  noite(6, "igual", false);
+  if (T.S.romance || T.S.confianca !== 6 || !T.S.rosaAindaNao) falha("confiança 6 deveria recusar sem baixar");
+  if (/precisa de 8/.test(els["rOps"].innerHTML + els["rTexto"].textContent)) falha("a recusa ainda mostra o número 8");
+  // partilha justa e confiança 8: ela aceita (a cena de romance começa e o 'ainda não' some)
+  noite(8, "igual", true);
+  if (T.S.rosaAindaNao) falha("com partilha justa e confiança 8 o 'ainda não' deveria ser limpo");
+  T.S.noite = false; T.S.romance = false; T.S.rosaAindaNao = false; T.S.ultimaPartilha = null;
+
+  // ECO lembra: uma lembrança a cada duas falas, sem sobrescrever o corpo
+  T.S.assaltos = 1; T.S.implantes = {}; T.S.espelhoEco = 0; T.S.ferroFalou = false; T.S.fariaDeNovo = []; T.S.ferroNome = null;
+  T.S.ultimaPartilha = "tudo"; T.S.ecoLembrou = 0;
+  const f1 = T.falaEco(), f2 = T.falaEco();
+  if (!/com tudo/.test(f1)) falha("a ECO não lembrou a partilha: " + f1);
+  if (/com tudo/.test(f2)) falha("a ECO repetiu a lembrança na fala seguinte");
+
+  // missão, visão do alto, partilha, 'faria tudo de novo?' e medidor da Halvard
+  for (const [rot, plano, esperaDelta] of [["matar", planos[0], (d) => d < 0], ["morrer", planos[2], (d) => d > 0]]) {
+    T.gerarHalvard(); T.S.halvardK = 1.10; T.S.fariaDeNovo = [];
+    jogar(plano, rot);
+    const R = T.M.R, html = els["t-resultado"].innerHTML;
+    if (!R || !R.decidido || !R.consequencia) falha("o resultado não montou a visão do alto");
+    if (!/Visão do alto/.test(html) || !/Decidido por você/.test(html) || !/Consequência/.test(html)) falha("a tela de resultado não mostra a visão do alto");
+    if (!esperaDelta(R.kDelta)) falha("o medidor andou para o lado errado em " + R.res + ": " + R.kDelta);
+    if (Math.abs(T.S.halvardK - (1.10 + R.kDelta)) > 0.0051) falha("medidor fora do esperado: " + T.S.halvardK);
+    if (R.partilha) { T.aplicarPartilha("tudo", R, 400); if (T.S.ultimaPartilha !== "tudo") falha("a partilha não ficou guardada"); }
+    if (!/Faria tudo de novo\?/.test(els["resAcoes"].innerHTML)) falha("faltou a pergunta 'faria tudo de novo?' depois do " + rot);
+    T.responderRetorno(true);
+    if (T.S.fariaDeNovo.length !== 1 || T.S.fariaDeNovo[0].sim !== true || T.tela !== "nave") falha("a resposta não foi guardada ou não voltou à nave");
+  }
+  T.irPara("ranking"); passo();
+  if (!/Escala de Kardashev/.test(els["t-ranking"].innerHTML)) falha("o quadro da Halvard não mostra o medidor");
+
+  // Ferro: 3ª conversa só depois de 2 assaltos, e o nome fica guardado
+  T.S.ferroFalou = true; T.S.ferroEspelho = true; T.S.ferroNome = null; T.S.implantes = {};
+  T.S.assaltos = 1; if (T.ferroVidaPendente()) falha("a 3ª conversa do Ferro apareceu cedo demais");
+  T.S.assaltos = 2; if (!T.ferroVidaPendente() || !T.ferroQuer()) falha("a 3ª conversa do Ferro não apareceu depois de 2 assaltos");
+  T.irPara("ferro"); passo(); T.fMostrar("va");
+  if (T.S.ferroNome !== "seu" || T.ferroVidaPendente()) falha("o nome do Ferro não ficou guardado");
+  for (const [n, v] of [["vb", "dele"], ["vc", "apelido"]]) { T.S.ferroNome = null; T.fMostrar(n); if (T.S.ferroNome !== v) falha("nó " + n + " não guardou " + v); }
+
+  // desligar implante: o efeito some, o % orgânico não volta
+  T.S.implantes = { derme: true }; T.S.desligados = {};
+  const org = T.organico();
+  const vidaKai = () => { T.irPara("plano"); T.iniciarMissao(); return T.M.time.find((m) => m.id === "kai").max; };
+  const comDerme = vidaKai();
+  T.alternarImplante("derme");
+  if (T.implAtivo("derme") || T.organico() !== org) falha("desligar não deveria mudar o % orgânico nem manter o efeito");
+  if (vidaKai() !== comDerme - 1) falha("o implante desligado ainda dá vida máxima");
+  T.alternarImplante("derme");
+  if (!T.implAtivo("derme") || vidaKai() !== comDerme) falha("religar não devolveu o efeito");
+  T.S.implantes = {}; T.irPara("nave");
+  console.log("quick wins filosóficos OK (Rosa decide, ECO lembra, visão do alto, Ferro e o nome, implante desligável, medidor da Halvard)");
 }
 console.log("missões:", JSON.stringify(resumo), "| nêmesis derrubados:", totalNemMortos, "de", rodadas);
 console.log("TESTE CONCLUÍDO SEM EXCEÇÕES");

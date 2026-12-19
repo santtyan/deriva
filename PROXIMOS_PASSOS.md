@@ -49,7 +49,7 @@ Referências escolhidas (só mecânica e tema, nunca nomes ou arte): **Detroit: 
 - **Artefato público velho** (versão `3c97f27`): qualquer quick win novo da demo o deixa para trás; atualizar só se o usuário pedir.
 - **Playtest humano continua sem acontecer.**
 
-**Quick wins levados para a demo em 2026-12-19** (escolhidos pelo usuário; detalhes no plano): a Rosa decide pelo que valoriza e a ECO lembra; "visão do alto" e "faria tudo de novo?" na tela de resultado; Ferro e a 3ª conversa (nome contra número); desligar implante na bancada; medidor da Halvard no quadro. Do roteiro filosófico da revisão 3, ficam feitos os itens 1, 2, 4 e 5; **fica o 3, "deixar o núcleo no cofre"**.
+**Quick wins levados para a demo em 2026-12-19 (FEITOS, verificados por simulação e fotos; falta jogar):** a Rosa decide pelo que valoriza e a ECO lembra; "visão do alto" e "faria tudo de novo?" na tela de resultado; Ferro e a 3ª conversa (nome contra número); desligar implante na bancada; medidor da Halvard no quadro. Do roteiro filosófico da revisão 3, ficam feitos os itens 1, 2, 4 e 5; **fica o 3, "deixar o núcleo no cofre"**.
 
 ## Esquecemos de algo? Revisão 4: fusão do elenco e sistemas unificados (2026-12-18)
 
@@ -78,11 +78,11 @@ Referências escolhidas (só mecânica e tema, nunca nomes ou arte): **Detroit: 
 Esta parte da sessão foi **só de design** (GDD, sem mexer no código). A ordem da revisão 2 abaixo continua valendo para o código: playtest, Esc e pausa, partir pela escotilha, quebrar `demo.html`. **Os quick wins filosóficos entram logo depois desses três.**
 
 **Quick wins filosóficos** (cada um mexe em algo que já existe na demo):
-1. **Rosa pode recusar o romance** mesmo com confiança alta, sem parecer erro do jogador (Srinivasan; hoje `rConf >= 8` sempre libera). **Decidido em 2026-12-18:** "ainda não" antes da missão de lealdade; depois, ela decide pelo que valoriza; recusar não baixa confiança, insistir baixa (GDD 6).
-2. **A ECO lembra o que você fez** (Whitehead): a fala da ECO cita uma escolha passada (abordagem, nêmesis poupado ou morto, resposta ao Ferro).
-3. **Deixar o núcleo no cofre** (Eckhart, renúncia): opção rara no assalto, com consequência (menos créditos, a Halvard reage diferente).
-4. **"Visão do alto" na tela de resultado** (estoicos tardios): o mapa do assalto visto de cima, com o que foi decidido e o que foi consequência.
-5. **Terceira conversa do Ferro** sobre a vida útil (Heidegger), preparando a missão de lealdade.
+1. ✅ (feito em 2026-12-19) **Rosa pode recusar o romance** mesmo com confiança alta, sem parecer erro do jogador (Srinivasan; hoje `rConf >= 8` sempre libera). **Decidido em 2026-12-18:** "ainda não" antes da missão de lealdade; depois, ela decide pelo que valoriza; recusar não baixa confiança, insistir baixa (GDD 6).
+2. ✅ (feito em 2026-12-19) **A ECO lembra o que você fez** (Whitehead): a fala da ECO cita uma escolha passada (abordagem, nêmesis poupado ou morto, resposta ao Ferro).
+3. (**falta**) **Deixar o núcleo no cofre** (Eckhart, renúncia): opção rara no assalto, com consequência (menos créditos, a Halvard reage diferente).
+4. ✅ (feito em 2026-12-19) **"Visão do alto" na tela de resultado** (estoicos tardios): o mapa do assalto visto de cima, com o que foi decidido e o que foi consequência.
+5. ✅ (feito em 2026-12-19) **Terceira conversa do Ferro** sobre a vida útil (Heidegger), preparando a missão de lealdade.
 
 **Buracos que achei no design:**
 - ~~**Seção 6 do GDD desatualizada:**~~ (resolvido na revisão 4) diz romance com confiança ≥ 7 "e a conversa certa"; a demo usa 8; e a regra nova (Srinivasan) diz que a confiança não compra o romance. Reescrever o sistema de relações.

@@ -15,7 +15,7 @@ RPG de ação espacial em primeira pessoa, retrô, em HTML + Canvas + JavaScript
 - **A nave se anda** (`NV`, `MAPA_NAVE`, `criarNave`, `atualizarNave`, `renderNave3D`, `hudNave`): `E` usa o ponto à frente (`NV.pontos`), `M` abre o menu (tela `menu`, o antigo `t-nave`). O motor de paredes e sprites é compartilhado com a missão (`desenharParedes`, `projetor`); `mundo()` escolhe o mapa ativo. Novo ponto na nave = entrada em `NV.pontos` + teste em `tools/testar-demo.js`.
 - **Gente na nave:** Rosa e Ferro são pontos com `pessoa`, `casa`, `rota` e andam por `DESTINOS` (`atualizarPessoas`, `caminho`); drone em `NV.robo`. **Conversa ao vivo:** `falarCom(o)`/`fimDialogo()` reaproveitam `iniciarRosa`/`iniciarFerro` e os nós `NOS`/`NOS_F` com a classe `vivo` em `#t-rosa`; a `tela` segue `nave`. Novo personagem andando = ponto em `NV.pontos` + `DESTINOS` + linhas em `linhasAmbiente`.
 - **Espelho (dilema central):** `IMPLANTES` têm custo `org` (% orgânico); `organico()` e `nivelCorpo()` alimentam a bancada, a ECO (`ECO_CORPO`), a Rosa (`ROSA_CORPO`) e a segunda conversa do Ferro (`NOS_F.espelho`). `S.postura` guarda as respostas sobre androides.
-- **Estado salvo (`S`):** perfil, créditos, implantes, confiança, `postura`, `ferroFalou`, `ferroEspelho`, `espelhoEco`, `dicas`, `nem`, `hier`, `log`, `plano` (abordagem e equipamento; `parceiro` só existe em saves antigos).
+- **Estado salvo (`S`):** perfil, créditos, implantes, confiança, `postura`, `ferroFalou`, `ferroEspelho`, `espelhoEco`, `dicas`, `nem`, `hier`, `log`, `plano` (abordagem e equipamento; `parceiro` só existe em saves antigos), e os campos de 2026-12-19: `ultimaPartilha` (igual, rosa, tudo), `rosaAindaNao`, `fariaDeNovo` (lista de `{n, sim}`), `ecoLembrou`, `ferroNome` (seu, dele, apelido), `desligados` (implantes desligados) e `halvardK` (escala da Halvard, 1,10 a 2,00). Efeito de implante na missão: `implAtivo(k)`, nunca `S.implantes.k` direto.
 
 ## Método
 - **Quick win a quick win:** é o jeito de desenvolver (passos pequenos que já rodam no navegador). **Não** é mecânica do jogo: não inventar recompensas, notas ou ritmo para "parecer quick win".
@@ -54,6 +54,7 @@ RPG de ação espacial em primeira pessoa, retrô, em HTML + Canvas + JavaScript
 - `localStorage` pode falhar ou não ser compartilhado entre arquivos `file://`.
 - Estado por personagem que fica pendurado ao trocar (ex.: `dashT`) vira invulnerabilidade ou bug; zerar em quem não é o ativo.
 - Colegas parados só atiram em inimigo alertado, senão estragam a abordagem silenciosa.
+- Fotos novas: `resultado`, `resultadoFalha`, `ferroVida`, `rosaAindaNao`, `ranking`, `bancadaDesligada`.
 - Cenas `?cena=…` usam `semSalvar` e texto de diálogo instantâneo; não confundir com o fluxo normal. Cenas da nave: `nave`, `naveGente`, `naveConversa`, `naveConversaFerro`, `naveComando`, `naveOficina`, `naveHangar`, `naveMenu`, `naveEspelho`.
 - Conversa ao vivo: o mouse travado impede clicar nas respostas (`falarCom` solta o pointer lock); Enter e Espaço já ativam o botão em foco, então só `E` e `1/2/3` têm tratamento próprio (senão clica duas vezes).
 - Teste de navegador de verdade não existe: foto é estática e a simulação usa DOM falso. Não baixar driver de navegador (regra de não executar código baixado); pedir ao usuário que jogue.
