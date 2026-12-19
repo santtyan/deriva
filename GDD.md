@@ -454,7 +454,7 @@ Alguns mecanismos nasceram de um personagem, mas valem para **todo mundo**. O us
 | **A existência vem antes da razão** (Schelling tardio) | Todo plano tem algo que nenhum plano prevê; as previsões do Kade falham justamente aí | Assaltos (plano contra execução), previsões do Kade |
 | **A boa vida é mistura** (Platão tardio, *Filebo*) | Nada no jogo é puro: todo final, facção e personagem mistura bom e ruim | Finais (seção 6.4), facções |
 | **A lei que explica antes de mandar** (Platão tardio, *Leis*) | Toda regra de facção diz por que existe; regra sem explicação é sinal de domínio | Facções, a Halvard |
-| **O tecelão** (Platão tardio, *Político*) | Juntar temperamentos opostos numa equipe dá força (o corajoso com o cauteloso) | Escolha de equipe nos assaltos; papéis da missão final (Clara) |
+| **Composição da equipe** (Platão tardio, *Político*: o tecelão; Espinosa, *Ética*: bons e maus encontros) | Um mecanismo com duas faces: duplas **afins** se compõem e ganham força juntas (Espinosa); duplas **opostas** (o corajoso com o cauteloso) só ganham força se alguém as tecer, como a Clara na missão final (Platão); sem isso, atrapalham | Escolha de equipe nos assaltos; papéis da missão final |
 | **Você vira o que repete** (Aristóteles, *Ética a Nicômaco*) | A mesma ação repetida vira traço do Kai, com efeito na jogabilidade (poupar dez vezes faz de você alguém que poupa) | Motor de reações; o Kai |
 | **O meio-termo** (Aristóteles) | Cada virtude tem um excesso e uma falta; o "Fundo" de cada personagem é o excesso ou a falta da virtude dele | Coluna "Fundo" (seção 6.1) |
 | **Três amizades** (Aristóteles: por utilidade, por prazer, por virtude) | A confiança comprada com créditos ou favores não é a mesma que a conquistada; só a de virtude resiste ao fundo e ao final | Laços |
@@ -469,6 +469,17 @@ Alguns mecanismos nasceram de um personagem, mas valem para **todo mundo**. O us
 | **Dizer sim e não à técnica** (Heidegger tardio, *Serenidade*, 1959) | Usar o implante sem depender dele: todo implante pode ser desligado, com custo e ganho | Corpo |
 | **Tratar como estoque** (Heidegger tardio, *A questão da técnica*, 1953) | Etiqueta do motor de reações para quem trata gente e coisas só como recurso | Motor de reações |
 | **Habitar é cuidar** (Heidegger tardio, *Construir, habitar, pensar*, 1951) | Um lugar vira casa pelo cuidado: a nave fica mais viva quanto mais você cuida dela | A nave, Laços |
+| **Tudo se esforça para continuar existindo** (Espinosa, *Ética* III) | Regra de escrita: toda pessoa, facção e IA age pelo que ameaça a própria existência ("o que ameaça ele?") | Todos os personagens e facções |
+| **Bom e ruim são sempre para alguém** (Espinosa) | O motor de reações não tem placar moral único: cada ação é boa ou ruim para alguém, pesada pela tabela de cada personagem | Motor de reações |
+| **Medo e esperança governam** (Espinosa, prefácio do *Tratado Teológico-Político*) | Quem manda pelo medo e pela esperança mantém as pessoas passivas: assim governa o Kade, e assim agem os guardas da Halvard | A Halvard, inimigos |
+| **Entender a causa liberta da paixão** (Espinosa, *Ética* V) | Descobrir a causa do que se sente tira a força da paixão: mostrar a verdade a um guarda com medo pode desarmá-lo; uma conversa que explica a causa pode impedir o fundo de um tripulante de irromper | Conversa, encontro com androide, o fundo |
+| **Ninguém sabe o que pode um corpo** (Espinosa, *Ética* III; retomado por Deleuze) | Nenhum corpo, orgânico ou androide, tem limites definidos de antemão: habilidades se descobrem nos encontros, não por classe fixa | Corpo, combate |
+| **Árvore contra rede** (Deleuze e Guattari, *Mil Platôs*: rizoma) | A Halvard é árvore: derrubar um posto enfraquece quem está abaixo. A sua rede de aliados é rizoma, sem centro: perder um aliado não derruba os outros | Nêmesis, facções |
+| **Linha de fuga** (Deleuze) | Toda missão tem uma saída que não está no plano; todo controle tem um vazamento | Assaltos, a Halvard |
+| **Espaço liso e espaço estriado** (Deleuze e Guattari) | Os Corredores são estriados: rápidos e controlados. Fora deles é liso: livre, lento e perigoso. Toda viagem escolhe entre os dois | Mapa e viagens |
+| **Ritornelo** (Deleuze e Guattari: o canto que faz de um lugar uma casa) | Cada personagem tem um hábito ou canção que faz a nave virar território dele; junta com a música da Silêncio e com "habitar é cuidar" | A nave, Laços |
+| **Devir** (Deleuze) | Mudar não é imitar: o humano que vira máquina e o androide que vira gente estão em devir, e ninguém volta ao ponto de partida; todo arco de personagem termina em outro lugar | Espelho, arcos |
+| **"Divíduo"** (Deleuze, *Post-scriptum*, 1990) | Na sociedade de controle a pessoa vira dados: a Halvard enxerga todos como perfis; a verificação por empatia do Cassiano é o oposto | Encontro com androide, a Halvard |
 
 **Ficam restritos** (perdem a força se aparecerem sempre):
 - **A 4ª resposta** (Nagarjuna): rara, só nas perguntas grandes.
