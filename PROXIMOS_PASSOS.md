@@ -22,6 +22,7 @@ Referências escolhidas (só mecânica e tema, nunca nomes ou arte): **Detroit: 
 10. [ ] **Missão de lealdade da Rosa** (e rever o romance: a Rosa pode recusar mesmo com confiança alta; hoje 8/10 de confiança sempre libera o romance; GDD 1.4, lente de Srinivasan)**:** quitar o contrato de servidão da irmã (hoje só é citado).
 11. [ ] **Elenco filosófico** (GDD seção 6.1): depois da fusão de 2026-12-18, **10 tripulantes, 4 coadjuvantes e 4 antagonistas**, cada um com filosofia, missão de lealdade (enredo), mecânica e um contrato de comportamento ("age estritamente segundo a filosofia"). Ordem: aprofundar Rosa, Ferro e ECO (já existem) e depois **um recruta novo por vez** com sua missão de lealdade; **missão final com perdas** no fim.
 11b. [ ] **Todas as mecânicas entram** (decisão do usuário, 2026-12-18), organizadas em 12 sistemas na seção 6.2 do GDD: Voltar, Soltar, Laços, Conversa, Encontro com androide, Corpo, Assalto, Combate, Mundo que lembra, A Halvard, Finais, Mundo e ritmo. Os itens 3 a 18 desta lista são faces desses sistemas.
+11c. [ ] **Motor de reações** (GDD 6.3): etiquetas nas ações do jogador e uma tabela "Age assim" por personagem, no lugar das reações escritas à mão. Fazer **logo depois de quebrar `demo.html`** (item 4 da revisão 2); o primeiro caso é a recusa da Rosa (quick win filosófico 1).
 12. [ ] **Árvore de habilidades** no lugar dos 4 implantes (Cyberpunk 2077).
 13. [ ] **Cidade ou ruas** para andar entre missões (Cyberpunk 2077).
 14. [ ] **Caçadas de recompensa e trabalhos curtos** entre os assaltos (Cowboy Bebop).
@@ -42,7 +43,8 @@ Referências escolhidas (só mecânica e tema, nunca nomes ou arte): **Detroit: 
 **Aguardando o sim do usuário:**
 - ~~**Kade como vilão principal e final, e como o Diretor**~~ e ~~**a fusão do elenco**~~: **confirmados pelo usuário em 2026-12-18.** A lente de Hegel ficou no Arconte Velasco, junto com Proclo.
 - ~~**Sugestões novas**~~: **todas aceitas pelo usuário em 2026-12-18** (tabela no fim do GDD 6.2): Kade prevê você, promessas, greve, o que vai para o arquivo, sonhos na nave, contar a verdade ou a versão útil.
-- Continuam em aberto: o que muda na cena quando a Rosa recusa; quem mais tem romance; se morrer perde parte do saque; Ubuntu (candidata).
+- ~~Continuam em aberto~~: **decididos pelo usuário em 2026-12-18** (GDD 6, 6.2 e 1.4): a Rosa diz "ainda não" antes da missão de lealdade e depois decide pelo que valoriza (recusar não baixa confiança, insistir baixa); têm romance Rosa, ECO, Ferro e Vela; morrer não tira saque; o Ubuntu entra como terceira lente do Lume.
+- **Mecanismos universais** (GDD 6.3, aprovados em 2026-12-18): "a pessoa decide", o "Age assim" como motor de reações, o mundo lembra, soltar, o espelho para todos, ânimo dos inimigos, promessas, hiperstição, hospitalidade, partilha e visão do alto. Ficam restritos: a 4ª resposta, as previsões do Kade, as cenas de romance e os santuários.
 
 **Buracos que ainda existem:**
 - **Conferir as fontes** antes de escrever falas: as sínteses novas (Kant sobre o fim contranatural, Plotino e o drama, Nagarjuna cap. 27, Hegel sobre Proclo, Schopenhauer sobre Eckhart) também são de memória.
@@ -56,7 +58,7 @@ Referências escolhidas (só mecânica e tema, nunca nomes ou arte): **Detroit: 
 Esta parte da sessão foi **só de design** (GDD, sem mexer no código). A ordem da revisão 2 abaixo continua valendo para o código: playtest, Esc e pausa, partir pela escotilha, quebrar `demo.html`. **Os quick wins filosóficos entram logo depois desses três.**
 
 **Quick wins filosóficos** (cada um mexe em algo que já existe na demo):
-1. **Rosa pode recusar o romance** mesmo com confiança alta, sem parecer erro do jogador (Srinivasan; hoje `rConf >= 8` sempre libera). **Decisão do usuário:** o que muda na cena quando ela recusa.
+1. **Rosa pode recusar o romance** mesmo com confiança alta, sem parecer erro do jogador (Srinivasan; hoje `rConf >= 8` sempre libera). **Decidido em 2026-12-18:** "ainda não" antes da missão de lealdade; depois, ela decide pelo que valoriza; recusar não baixa confiança, insistir baixa (GDD 6).
 2. **A ECO lembra o que você fez** (Whitehead): a fala da ECO cita uma escolha passada (abordagem, nêmesis poupado ou morto, resposta ao Ferro).
 3. **Deixar o núcleo no cofre** (Eckhart, renúncia): opção rara no assalto, com consequência (menos créditos, a Halvard reage diferente).
 4. **"Visão do alto" na tela de resultado** (estoicos tardios): o mapa do assalto visto de cima, com o que foi decidido e o que foi consequência.
