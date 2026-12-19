@@ -42,7 +42,7 @@ Referências (só tema e mecânica): *Detroit: Become Human* (androides que se p
 **Regras para não virar sermão**
 - **Mostrar consequência, não dar a lição.** Nenhum personagem diz "isso é errado". O jogador sente o custo (a luz que escurece, a dívida que não fecha, o amigo que muda).
 - **Sem lado certo e sem resposta final.** Vale o mesmo do espelho: os finais mudam o que acontece, não dão nota moral.
-- **O vilão tem argumento.** Kade, o Diretor da Halvard [proposta], defende o caminho dele com lógica; o jogador precisa de um motivo real para discordar. Os outros vilões defendem respostas diferentes à mesma pergunta (seção 8).
+- **O vilão tem argumento.** Kade, o Diretor da Halvard e vilão final, defende o caminho dele com lógica; o jogador precisa de um motivo real para discordar. Os outros vilões defendem respostas diferentes à mesma pergunta (seção 8).
 - **Cada tema precisa de uma mecânica que o carregue.** Se não tem mecânica, é só texto de ambientação.
 
 | Tema (o aviso) | Como aparece no mundo | Mecânica que o carrega | Estado |
@@ -213,7 +213,7 @@ As durações são estimativas de ritmo [proposta], para ajustar depois de testa
 | **Tomás Akande** (humano) | Engenheiro do sindicato, coração mole, medroso | *Torreta portátil* | consertar, cuidar de quem caiu, partilha justa | violência contra trabalhadores, quem lucra com o trabalho dos outros | salvar sua estação natal de um despejo; greve das minas | não |
 | **Ferro** (androide) | Ex-androide de segurança da Halvard que desertou | *Escudo frontal* | disciplina, proteger a equipe | ser chamado de "máquina", quem foge do fim | encarar o nêmesis que o construiu (as peças da vida útil) | não |
 
-### 6.1 Elenco filosófico [aprovado pelo usuário em 2026-12-18; fusão proposta no mesmo dia]
+### 6.1 Elenco filosófico [aprovado pelo usuário em 2026-12-18; fusão e Kade como vilão final confirmados no mesmo dia]
 
 Cada filosofia ou movimento vive num **personagem**: a **missão de lealdade (ou arco)** é a parte do enredo e o **sistema** que ele traz é a mecânica (detalhada na seção 6.2). Regras:
 - **O personagem age estritamente segundo a filosofia** (pedido do usuário, 2026-12-18). As decisões, o que ele aprova, o que recusa e como reage seguem a lente, sempre do mesmo jeito; a coluna "Age assim" é o contrato de cada um. Humor, medo, gosto e história são livres. Quando a filosofia é disputada, escolher **uma** leitura, escrevê-la aqui e manter.
@@ -245,12 +245,12 @@ Cada filosofia ou movimento vive num **personagem**: a **missão de lealdade (ou
 | Tomás de Aquino | **Irmã Dalva** (humana, médica e capelã) | Mantém santuários nas estações | **Voltar:** os santuários são os pontos seguros | Acha que razão e fé não brigam; cura quem chegar. **Nunca** nega cura, nem a inimigo |
 | Taoísmo tardio | **Celeste** (humana, alquimista do corpo) | A seita da "Grande Paz" nas colônias | **Corpo:** ensina o ramo "refinar o corpo" da árvore de habilidades | Transforma o corpo devagar. **Nunca** o troca nem o abandona |
 | Hölderlin | **Hino** (humano, locutor de rádio pirata) | Narra entre os atos, do perigo ao que salva | **A Halvard:** o rádio desmente a propaganda; **mundo que lembra:** a rádio muda com o mundo | Em toda notícia ruim procura o que pode salvar. **Nunca** mente para consolar |
-| Kant tardio | **Embaixadora Iolanda** (humana, diplomata das estações) | Um tratado de paz entre as colônias e a Halvard | **Assalto:** hospitalidade e negociação com chance. **Conversa:** promessas (sugestão) | Cumpre toda promessa; trata cada um como alguém, nunca só como meio. **Nunca** mente, nem para salvar o tratado |
+| Kant tardio | **Embaixadora Iolanda** (humana, diplomata das estações) | Um tratado de paz entre as colônias e a Halvard | **Assalto:** hospitalidade e negociação com chance. **Conversa:** promessas | Cumpre toda promessa; trata cada um como alguém, nunca só como meio. **Nunca** mente, nem para salvar o tratado |
 
 **Antagonistas** (lugar de cada um na hierarquia: seção 8)
 | Lentes | Personagem | Enredo | Mecânica (seção 6.2) | Age assim |
 |---|---|---|---|---|
-| Nick Land tardio | **Kade** (humano que virou quase máquina, executivo aceleracionista; **proposta: é o Diretor, o vilão final**) | A Halvard como inteligência que usa e descarta a humanidade; ele acha que só acelera o que já ia acontecer | **A Halvard:** hiperstição (a propaganda se realiza se ninguém desmente); previsões sobre o que você vai fazer | Trata gente como etapa; prefere a ficção que vira fato à verdade; despreza o consentimento de quem paga o custo. **Nunca** desacelera. A ironia que o jogo mostra: quem diz que ninguém decide é quem decide. **Fica fora do jogo:** o material racial e antidemocrático da fase neorreacionária |
+| Nick Land tardio | **Kade** (humano que virou quase máquina, executivo aceleracionista; **é o Diretor, o vilão final**; confirmado pelo usuário em 2026-12-18) | A Halvard como inteligência que usa e descarta a humanidade; ele acha que só acelera o que já ia acontecer | **A Halvard:** hiperstição (a propaganda se realiza se ninguém desmente); previsões sobre o que você vai fazer | Trata gente como etapa; prefere a ficção que vira fato à verdade; despreza o consentimento de quem paga o custo. **Nunca** desacelera. A ironia que o jogo mostra: quem diz que ninguém decide é quem decide. **Fica fora do jogo:** o material racial e antidemocrático da fase neorreacionária |
 | Proclo + Hegel | **Arconte Velasco** (braço direito; absorve o Diretor antigo) | Acredita que a hierarquia é a ordem do mundo e que a história tem sentido: a humanidade orgânica é "superada e conservada" | **Nêmesis:** cresce a partir do que você faz com ele e cada posto herda poderes do de cima | Vê cada derrota como um passo da história; respeita o adversário como parte necessária. **Nunca** acha que perdeu de vez |
 | Nietzsche | **Íris Vidal** (caçadora rival, fora da hierarquia) | Volta sempre e ama cada derrota | **Voltar:** a rival que volta diferente | Quer o adversário forte; afirma o que aconteceu, até a derrota. **Nunca** pede piedade nem guarda rancor |
 | Schelling tardio | **O Fundo** (a primeira IA, sob a Halvard) | Algo que pode irromper no ato 3 | **A Halvard:** escolhas sombrias se acumulam e irrompem em eventos | Não é pessoa com plano: é o que foi reprimido e volta |
@@ -266,7 +266,7 @@ Cada filosofia ou movimento vive num **personagem**: a **missão de lealdade (ou
 | Augusto (candidato) | Schopenhauer tardio | Silêncio |
 | Benedita | Spinoza | Vela |
 | Doutora Marta Vieira (candidata) | Husserl tardio | Doutor Cassiano |
-| o Diretor (lente de Hegel) | Hegel | Arconte Velasco; o papel de Diretor passa ao Kade (proposta) |
+| o Diretor (lente de Hegel) | Hegel | Arconte Velasco; o papel de Diretor passa ao Kade (confirmado) |
 | Irmã Dalva, Celeste, Hino, Embaixadora Iolanda | Aquino, taoísmo tardio, Hölderlin, Kant tardio | coadjuvantes |
 | (novo) | Plotino tardio | Clara |
 
@@ -296,7 +296,7 @@ O usuário decidiu que **todas as mecânicas propostas até aqui entram no jogo*
 - ✅ **Conversa ao vivo** sem caixa de diálogo, respostas `1/2/3`.
 - ○ **A 4ª resposta** (Nagarjuna, Bento): rara, só nas perguntas grandes ("androide tem consciência?"); dissolve a pergunta em vez de responder. Tecla `4`.
 - ○ **Escolhas com tempo**: algumas respostas somem se você demorar.
-- ○ **Promessas** (Kant, Iolanda; sugestão, ver abaixo).
+- ○ **Promessas** (Kant, Iolanda; ver a tabela abaixo).
 
 **5. Encontro com androide**: verificar, chamar, hackear, poupar e despertar são escolhas do mesmo encontro, e todas somam em `S.postura`.
 - ✅ Androides com corpo de gente; faíscas ao serem atingidos; postura guardada.
@@ -355,7 +355,7 @@ O usuário decidiu que **todas as mecânicas propostas até aqui entram no jogo*
 - ○ **Caçadas de recompensa e trabalhos curtos** (Cowboy Bebop, só mecânica).
 - ○ **Som e trilha:** jazz e blues com sintetizadores lentos.
 
-**Sugestões novas, aguardando o sim do usuário** (propostas em 2026-12-18)
+**Mecânicas novas, aceitas pelo usuário em 2026-12-18** (todas entram; cada uma é face do sistema indicado)
 | Sugestão | Lente | Sistema | Como seria |
 |---|---|---|---|
 | **Kade prevê você** | Nick Land tardio | A Halvard | Desde o primeiro ato, Kade manda mensagens prevendo o que você vai fazer. Quando você faz o previsto, a propaganda ganha força; quando faz diferente, ela perde. Vencer Kade é provar que alguém decidiu |
@@ -369,7 +369,7 @@ O usuário decidiu que **todas as mecânicas propostas até aqui entram no jogo*
 - Você atribui **papéis** (piloto, hacker, escudo, líder de esquadrão). A Clara ajuda a dar a cada um o papel que lhe cabe (lente de Plotino, seção 6.1).
 - Sobrevivência depende de: **lealdade** + **papel certo para a pessoa certa** + **melhorias da nave** + **resultado contra o chefe nêmesis**.
 - Qualquer tripulante pode morrer; é possível salvar todos.
-- O chefe final é **Kade** [proposta, aguardando o sim]; o final sai da combinação da seção 6.2, "Finais".
+- O chefe final é **Kade** (confirmado em 2026-12-18); o final sai da combinação da seção 6.2, "Finais".
 
 ---
 
@@ -391,7 +391,7 @@ As mecânicas novas do assalto (plano contra execução, disfarce-espelho, vence
 
 ## 8. Sistema nêmesis
 
-**Hierarquia da Halvard [atualizada em 2026-12-18 com os antagonistas do elenco; Kade no topo é proposta, aguardando o sim]**
+**Hierarquia da Halvard [atualizada em 2026-12-18 com os antagonistas do elenco; Kade no topo confirmado pelo usuário no mesmo dia]**
 ```
                 KADE, o Diretor (vilão final)            ← nome fixo
                           │
@@ -427,7 +427,7 @@ As mecânicas novas do assalto (plano contra execução, disfarce-espelho, vence
 - **Promoções:** se um posto fica vazio, outro vilão sobe; disputas internas acontecem enquanto você não está olhando. Se o Velasco cair antes do fim, um capitão herda o posto e os poderes dele.
 - **Íris Vidal** aparece em qualquer missão, como rival; não entra no ranking. **O Fundo** cresce com as escolhas sombrias e irrompe no ato 3 (seção 6.2, "A Halvard").
 - **Hiperstição** (lente de Nick Land, Kade): a propaganda da Halvard vira verdade se ninguém desmente; ela alimenta o medidor da Halvard (seção 6.2).
-- Painel **"Ranking"** na nave mostra a hierarquia com retratos: ver alguém riscado é recompensa. Na demo o topo aparece como "???"; se Kade for confirmado, é ele.
+- Painel **"Ranking"** na nave mostra a hierarquia com retratos: ver alguém riscado é recompensa. Na demo o topo aparece como "???": é Kade.
 
 ---
 
@@ -472,7 +472,7 @@ Cada marco é **jogável** e cabe em poucas sessões de código.
 - **Mouse para mirar** ou só teclado (atira na direção em que anda)?
 - ~~Quantos tripulantes no total?~~ Proposta de 2026-12-18: 10 mais o Kai (seção 6.1). Falta decidir quem, além da Rosa e da ECO, tem romance.
 - ~~**Morte do jogador**~~: resolvido pelo sistema "Voltar" (seção 6.2): volta ao último santuário, as escolhas ficam e a tentativa seguinte muda. Falta decidir se perde parte do saque.
-- **Vilão final:** Kade (proposta do usuário, recomendada); um só vilão no topo, com outros abaixo defendendo respostas diferentes (seção 8).
+- ~~**Vilão final**~~: decidido em 2026-12-18, Kade (ideia do usuário); um só vilão no topo, com outros abaixo defendendo respostas diferentes (seção 8).
 
 ---
 

@@ -40,9 +40,8 @@ Referências escolhidas (só mecânica e tema, nunca nomes ou arte): **Detroit: 
 - **Mecânicas unificadas** em 12 sistemas (GDD 6.2): morrer e voltar virou "Voltar"; renúncia e compaixão viraram "Soltar"; afetos e confiança viraram "Laços" (o ânimo é calculado da confiança); a tela de resultado junta visão do alto, mapa de escolhas, plano contra execução e partilha; verificar, chamar, hackear e despertar são o mesmo "Encontro com androide"; o medidor da Halvard recebe a propaganda de Kade e as escolhas sombrias do Fundo.
 
 **Aguardando o sim do usuário:**
-- **Kade como vilão principal e final, e como o Diretor ("???" no ranking).** Recomendado. Com isso, a lente de Hegel sai do Diretor e vai para o Arconte Velasco (junto com Proclo).
-- **A fusão em si** (quem foi para quem): está no GDD como proposta; trocar qualquer par é fácil.
-- **Sugestões novas** (tabela no fim do GDD 6.2): Kade prevê você, promessas, greve, o que vai para o arquivo, sonhos na nave, contar a verdade ou a versão útil.
+- ~~**Kade como vilão principal e final, e como o Diretor**~~ e ~~**a fusão do elenco**~~: **confirmados pelo usuário em 2026-12-18.** A lente de Hegel ficou no Arconte Velasco, junto com Proclo.
+- ~~**Sugestões novas**~~: **todas aceitas pelo usuário em 2026-12-18** (tabela no fim do GDD 6.2): Kade prevê você, promessas, greve, o que vai para o arquivo, sonhos na nave, contar a verdade ou a versão útil.
 - Continuam em aberto: o que muda na cena quando a Rosa recusa; quem mais tem romance; se morrer perde parte do saque; Ubuntu (candidata).
 
 **Buracos que ainda existem:**
