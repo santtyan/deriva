@@ -894,7 +894,7 @@ Todos os finais são **belos e trágicos**: o pior é mais trágico do que belo,
 | Ascensão | Nada: é o que acontece se ninguém parar o enxame (inclusive se o Caio fugir e o Ferro não for leal) | nenhuma |
 | Trono | Vencer o Crasso e pegar o enxame | baixa |
 | Apagão | Vencer o Crasso e segurar o enxame sem ficar com ele | média |
-| Herança | Vencer o Crasso e ter o Ferro leal, para os androides continuarem | alta |
+| Herança | Vencer o Crasso e ter o Ferro leal, para os androides continuarem | o destino comum de quem cuidou |
 | **Convivência** | Tudo o que está abaixo, junto | a maior |
 
 **Para a Convivência, todas:**
@@ -971,7 +971,7 @@ Leitura pelo Heidegger tardio (*Contribuições à Filosofia*, 1936 a 1938; *Tem
 | Não toca em nada por uns 40 segundos | A clareira vem |
 | Segura pegar ou travar | Trono ou Apagão |
 | Toca em algo pela primeira vez | A interface volta por um instante, quem tem mais confiança no Caio **senta ao lado dele**, sem falar, e a contagem recomeça |
-| Toca pela segunda vez | A clareira se fecha, e restam pegar ou travar |
+| Toca pela segunda vez | A clareira não vem: os androides assumem (**Herança**) se o Aço for leal; senão, **Apagão** |
 
 - **Olhar em volta não conta** como tocar (mouse ou dedo); andar, atirar e apertar teclas contam.
 - **Pausar ou sair da janela** congela a contagem.
@@ -1020,6 +1020,28 @@ O golpe mais cruel: o Caio consegue **o que quer desde os 9 anos**, não dever n
 4. **O sinal histórico** (Kant, *O Conflito das Faculdades*): as estações assistem ao seu último ato com entusiasmo; isso mostra do que a humanidade é capaz, até na Ascensão.
 5. **Um bilhão de anos:** **silêncio** depois de todo o conhecimento (Tomás de Aquino, que em 1273 parou de escrever dizendo que tudo parecia palha) e **o mesmo enquadramento do começo**, a Vagalume em Cápua-4 (Proclo: tudo que sai volta). Em todos os finais algo persiste: nada é aniquilado (Aquino).
 6. **Créditos:** o **elenco do drama**, com o papel que cada um fez, inclusive os vilões (Plotino tardio), **o nome de todo androide e drone que você nomeou**, o oposto do estoque (Heidegger tardio), e uma frase em todos os finais: **"o que foi, foi para sempre"** (Espinosa, *Ética* V).
+
+**A Herança é o destino de quem tentou fazer tudo certo** [decisão do usuário em 2026-12-19]
+
+Quem cuidou das pessoas, mas esqueceu algum cuidado, deixou a Prima presa ou perdeu alguém chega à Herança. Pegar e travar o enxame só acontecem **de propósito** (segurando o botão). A missão de lealdade do Aço, que a Herança exige, **aparece cedo, não passa despercebida e é fácil de cumprir para quem o trata bem**. A Convivência segue como o final mais difícil.
+
+**Na Herança o namoro dá certo com qualquer uma das três:** ficam juntos até o fim, e os implantes do Caio só decidem como o tempo passa (substitui a diferença que só a Rosa tinha).
+
+| Com | Poucos implantes: os dois envelhecem | Muitos implantes: só ela envelhece |
+|---|---|---|
+| Rosa | Ficam velhos juntos na cabine, e ela ainda xinga o painel | Ele pilota para ela quando as mãos dela já não dão |
+| Iara | Viajam juntos, cada vez mais devagar, até ela escolher um lugar para sentar | Ela viaja com ele enquanto pode; depois é ele quem sempre volta para ela |
+| Clara | Envelhecem na casa que ela desenhou | Ela muda a casa conforme o corpo pede, e ele carrega o que ela já não carrega |
+
+**Filhos** (só no epílogo, sem mecânica, e por escolha dos dois: ela pode não querer)
+
+| Final | Filhos |
+|---|---|
+| Ascensão | Não há: ninguém nasce dentro do enxame |
+| Trono | Uma criança que cresce sabendo que o pai é chamado de tirano |
+| Apagão | Nasce no frio, e é a primeira da família a crescer vendo estrelas |
+| Herança | Uma filha que pode ser **o último humano**: muitos anos depois, adormece ouvindo o **Peri** contar uma história |
+| Convivência | A criança que risca o nome ao lado do do Caio |
 
 **O destino de cada companheiro em cada final** [aprovado pelo usuário em 2026-12-19]
 
