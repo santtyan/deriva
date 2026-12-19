@@ -185,7 +185,7 @@ A **espinha em atos ainda não está escrita** (falta: o que dá a partida, o qu
 
 **Não copiar:** gigantes, muralhas como símbolo central, nomes de casas, tronos, dragões, frases conhecidas, cenas específicas (a traição na reunião de paz é um mecanismo, não a cena da obra) e a trama de extermínio do final de Attack on Titan. **Sem alegoria étnica:** a fronteira em Deriva é humano, androide e IA, nunca etnia. **Lição dos dois finais, que dividiram o público:** o fim precisa crescer do que foi plantado e das escolhas do jogador.
 
-**Propostas que ficaram de fora por enquanto** (Attack on Titan; o usuário pode pedir depois): o arquivo da Cisão como o segredo que reescreve o mundo no meio do jogo; as previsões do Crasso como "liberdade contra destino"; o que o Caio quer começando como liberdade, com um final em que ele vira outro Crasso; memória herdada; o ciclo de ódio passado adiante.
+**Propostas que ficaram de fora por enquanto** (Attack on Titan; o usuário pode pedir depois): o arquivo da Cisão como o segredo que reescreve o mundo no meio do jogo; as previsões do Crasso como "liberdade contra destino"; o que o Caio quer começando como liberdade (o final em que ele vira outro Crasso **entrou** como o final "O Trono", seção 6.4, em 2026-12-19); memória herdada; o ciclo de ódio passado adiante.
 
 ---
 
@@ -411,9 +411,9 @@ O usuário decidiu que **todas as mecânicas propostas até aqui entram no jogo*
 - ○ **Hierarquia com promoções e disputas** (seção 8); **cada posto herda poderes** do de cima (Proclo, Velasco); **o nêmesis aprende com o que você faz** (Hegel, Velasco): a tática que venceu ele uma vez não vence de novo.
 
 **11. Finais**
-- ○ Por **combinação** de: medidor da Vigília, % orgânico, `S.postura`, confiança e lealdade, e quanto você soltou. Rascunho: **Ascensão**, **Apagão**, **Herança**, **Convivência** (seção 1.2).
+- ○ Por **combinação** de: medidor da Vigília, % orgânico, `S.postura`, confiança e lealdade, e quanto você soltou. Rascunho: **Ascensão**, **Trono**, **Apagão**, **Herança**, **Convivência** (seção 1.2).
 - ○ **Epílogo em escalas** (vida real, seção 1.2): o final mostra as consequências em 10 anos, mil anos e um bilhão de anos, uma "visão do alto" no tempo.
-- ○ **Bom e ruim em todos os finais, em escada** (decisão do usuário): Ascensão (pior), Apagão, Herança, Convivência (melhor, mas com perda); detalhes e epílogos na seção 6.4.
+- ○ **Bom e ruim em todos os finais, em escada** (decisão do usuário): Ascensão (pior), Trono (2026-12-19), Apagão, Herança, Convivência (melhor, mas com perda); detalhes e epílogos na seção 6.4.
 - ○ **Missão final "O Último Corredor"** com papéis (Plotino, Clara), perdas possíveis e a chance de salvar todos.
 
 **12. Mundo e ritmo**
@@ -574,11 +574,17 @@ Alguns mecanismos nasceram de um personagem, mas valem para **todo mundo**. O us
 | # | Final | O ruim | O bom |
 |---|---|---|---|
 | 1 (pior) | **Ascensão** (o Crasso vence; a Vigília chega ao tipo II e todos migram) | A humanidade orgânica acaba; ninguém sabe se quem migrou ainda é "alguém"; a Vigília fica sem rival | Quem migrou não sente mais fome nem dor e está em paz; é o final que melhor sobrevive ao Sol; se você cuidou da tripulação, alguém que você amou continua com você, à sua maneira |
-| 2 | **Apagão** (você segura o enxame) | Fome e frio nas estações; planetas definham; para uma parte das pessoas, você é a causa disso | A Vigília cai; ninguém é dono da energia; as estrelas voltam ao céu; a civilização fica menor, mas livre |
-| 3 | **Herança** (os androides continuam) | A humanidade orgânica se apaga aos poucos, sem violência, numa última geração | Os androides são livres, contam as histórias humanas e cuidam dos últimos humanos como pais de quem se orgulham |
-| 4 (melhor) | **Convivência** (a humanidade muda e continua; o mais difícil) | **Quem escolheu migrar foi embora para sempre:** famílias divididas, e nos mil anos os migrados estão "do outro lado", sem contato (a pessoa decide, e você não pôde impedir). **E uma escolha sua no fim:** libertar a Prima, a primeira IA (com risco), ou mantê-la presa, e então a convivência fica construída sobre alguém que ninguém libertou | Luz para todos (o enxame dividido); a tripulação em casa; gente de todos os tipos junto; partir, no futuro distante, é decidido em conjunto |
+| 2 | **Trono** (você derruba o Crasso e fica com o que era dele; decisão do usuário em 2026-12-19, estrutura inspirada no fim de Duna) | Para segurar o enxame e as facções você precisa **prever e controlar todos**: vira o que combatia, com o modelo que prevê pessoas na mão. A tripulação reage pelo Avesso de cada um (a Rosa vai embora, a Vela some com a rede, o Ferro fica sem saber se por lealdade ou por medo) | Ninguém é forçado a migrar, o Sol não é tomado de uma vez e a espécie sobrevive; você usa o poder para **espalhar a humanidade em mil centros**, para que nenhum modelo, nem o seu, consiga prever todos de novo |
+| 3 | **Apagão** (você segura o enxame) | Fome e frio nas estações; planetas definham; para uma parte das pessoas, você é a causa disso | A Vigília cai; ninguém é dono da energia; as estrelas voltam ao céu; a civilização fica menor, mas livre |
+| 4 | **Herança** (os androides continuam) | A humanidade orgânica se apaga aos poucos, sem violência, numa última geração | Os androides são livres, contam as histórias humanas e cuidam dos últimos humanos como pais de quem se orgulham |
+| 5 (melhor) | **Convivência** (a humanidade muda e continua; o mais difícil) | **Quem escolheu migrar foi embora para sempre:** famílias divididas, e nos mil anos os migrados estão "do outro lado", sem contato (a pessoa decide, e você não pôde impedir). **E uma escolha sua no fim:** libertar a Prima, a primeira IA (com risco), ou mantê-la presa, e então a convivência fica construída sobre alguém que ninguém libertou | Luz para todos (o enxame dividido); a tripulação em casa; gente de todos os tipos junto; partir, no futuro distante, é decidido em conjunto |
 
 A ordem entre Apagão e Herança pode ser trocada; o Apagão ficou abaixo porque tem sofrimento e colapso, e a Herança termina com cuidado.
+
+**O Trono** [decisão do usuário em 2026-12-19]: é o **Caio virando o novo Crasso** (a proposta de Attack on Titan que tinha ficado de fora na seção 2.1 entra aqui, como final). Fica **acima da Ascensão** porque a humanidade orgânica continua, e **abaixo do Apagão** porque alguém continua dono de tudo, e esse alguém é você.
+- **Como se chega:** você vence o Crasso, mas fica com o enxame, a Vigília e o **modelo que prevê as pessoas** (o mesmo "???" que hoje adivinha a sua abordagem na demo) e decide usá-los para impedir a Ascensão. Caminho provável na combinação da seção 6.2: muitas inversões suas (ficar com tudo, desligar quem pede) com o Crasso derrotado.
+- **Do fim de Duna, só a estrutura:** a vitória que vira tragédia (ganhar é o começo do problema); ver as consequências e não conseguir desviar; o herói como perigo (Frank Herbert dizia que o livro era um aviso contra líderes carismáticos); o domínio longo usado para espalhar a humanidade, para que ninguém a controle de novo. **Não copiar:** especiaria, vermes, deserto, profecia mística, nomes de casas e povos, o "Caminho" e a guerra santa em nome do herói. **No Deriva a previsão é cálculo, não visão.**
+- **Por que combina:** o Crasso prevê você e o fim é tornar a humanidade **imprevisível** (a liberdade que nenhum sistema prevê, a lente da Prima); a rede sem centro é a da Vela; a sociedade de controle é a do Deleuze. É o espelho do Caio com o Crasso levado até o fim.
 
 **Duas camadas de gradação**
 - **O final define o mundo** (a escada acima), pela combinação da seção 6.2, "Finais".
@@ -588,7 +594,7 @@ A ordem entre Apagão e Herança pode ser trocada; o Apagão ficou abaixo porque
 - **Mesmo enquadramento nos três tempos:** a vista da órbita de Cápua-4, onde o jogo começa; muda só o que aparece nela.
 - **Narração por escala:** 10 anos, o rádio do Hino (ou quem sobrou, se ele morreu); mil anos, um trecho do arquivo da ECO que você escolheu guardar; um bilhão de anos, sem voz, só a imagem e uma linha de texto.
 - **O que cada escala mostra:** os 10 anos mostram as **pessoas** (sobreviventes, romance, o destino do Crasso, da Iolanda e dos outros); os mil anos mostram o **mundo** (medidor da Vigília, postura sobre os androides, o arquivo); o bilhão de anos mostra **o Sol**.
-- **O Sol do bilhão de anos é o mesmo nos quatro finais** (10% mais brilhante, oceanos da Terra secando): o ruim do futuro distante é igual para todos; o bom é quem está lá para encarar e como decide.
+- **O Sol do bilhão de anos é o mesmo em todos os finais** (10% mais brilhante, oceanos da Terra secando): o ruim do futuro distante é igual para todos; o bom é quem está lá para encarar e como decide.
 - **O seu % orgânico decide se o Caio aparece nos mil anos:** com pouco orgânico, você ainda está lá, talvez como uma das inteligências; com muito, você é uma lembrança no arquivo. Não é prêmio nem castigo.
 
 
@@ -604,6 +610,7 @@ A ordem entre Apagão e Herança pode ser trocada; o Apagão ficou abaixo porque
 | Final | 10 anos | Mil anos | Um bilhão de anos |
 |---|---|---|---|
 | Ascensão | Estações com as luzes acesas e ninguém andando; quem migrou fala e parece feliz; a última transmissão do Hino | A Vigília espalhada pelo Sistema Solar; talvez uma horta como a do Bento, como reserva; tem alguém ali dentro? | O enxame adaptado ao Sol mais forte; sobreviveu, mas não se sabe se é "alguém" |
+| Trono | O Caio no centro, sozinho na ponte de uma Vagalume que virou sede; a tripulação espalhada ou calada; ordem, luz racionada com justiça e ninguém para discordar | Com pouco orgânico, **ainda é você** governando, como uma das inteligências do enxame, e espalhando a humanidade pelos Corredores em mil centros; com muito orgânico, um sucessor treinado no seu modelo faz isso, e o arquivo da ECO guarda quem você era antes | O mesmo enquadramento do começo, com luzes espalhadas por toda parte e nenhum centro; ninguém sabe dizer se foi você que salvou a espécie ou se ela se salvou apesar de você |
 | Apagão | Estações escuras, racionamento, colônias se fechando; herói para uns, culpado para outros | Civilização menor, poucas rotas, colônias afastadas pelo atraso da luz; estrelas visíveis de novo | A Terra secando, ruínas do enxame; os descendentes saíram a tempo? |
 | Herança | Androides despertos tocam as estações; a escola do Lume virou cidade; humanos envelhecem cuidados por eles | Civilização androide que conta as histórias humanas como seu passado e pergunta "os humanos eram conscientes de verdade?" (o espelho virado) | Eles seguem a zona habitável para fora, levando o arquivo |
 | Convivência | As luzes de Cápua-4 voltam; festa na estação; a irmã da Rosa livre, a estação do Tomás salva, a escola do Lume mista; o Ferro vivo (com as peças) ou morto em paz; jantar da tripulação na Vagalume, dívida paga; o Hino dá boas notícias, sem mentir | Estações cheias de gente de todos os tipos; o arquivo lido nas escolas; "Vigília" virou palavra de livro; os migrados, do outro lado, sem contato | Casa nova (Titã), partida votada em conjunto; uma nave chamada Vagalume; "Decidiram ir juntos." |
