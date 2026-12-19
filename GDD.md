@@ -52,7 +52,7 @@ Referências (só tema e mecânica): *Detroit: Become Human* (androides que se p
 | **Melhorar o corpo só para quem pode pagar** | Implante custa crédito e dívida; a Rosa trabalha para quitar o contrato da irmã | Implantes com custo em créditos **e** em "orgânico", reações da tripulação ao seu corpo. **Planejado:** quem não pode pagar fica para trás (preço sobe com a dívida; trabalhos arriscados para bancar o implante) | custo orgânico ✅; desigualdade planejada |
 | **O custo cai sobre outros** | Obras da Halvard escurecem e esfriam planetas que não votaram nelas | **Proposta:** o enxame de coletores solares (esfera de Dyson) visível na janela da ponte; "sombra" que escurece as luzes das estações; cada assalto bem-sucedido mostra quem paga | proposta |
 | **"É inevitável"** | O Diretor (Kade) repete que a humanidade orgânica é um passo que se supera | Mapa de escolhas no fim de cada missão (quem decidiu o quê), escolhas com tempo, e finais que mostram que cada passo foi decidido por alguém | planejado |
-| **O fim da humanidade como processo, não como explosão** | Ninguém é forçado; as pessoas migram, se acomodam ou desaparecem aos poucos | Finais por combinação de: medidor da Halvard, % orgânico, postura sobre androides, confiança da tripulação. Rascunho: **Ascensão** (a Halvard chega ao tipo II e todos migram), **Apagão** (você segura o enxame e os planetas definham), **Herança** (os androides continuam a história), **Convivência** (a humanidade muda e continua; o mais difícil) | proposta |
+| **O fim da humanidade como processo, não como explosão** | Ninguém é forçado; as pessoas migram, se acomodam ou desaparecem aos poucos | Finais por combinação de: medidor da Halvard, % orgânico, postura sobre androides, confiança da tripulação. Rascunho: **Ascensão** (a Halvard chega ao tipo II e todos migram), **Apagão** (você segura o enxame e os planetas definham), **Herança** (os androides continuam a história), **Convivência** (a humanidade muda e continua; o mais difícil). Todos têm algo bom e algo ruim, em escada (seção 6.4) | decidido |
 
 **O inevitável e o decidido (argumento central do Diretor, Kade)**
 - O que é inevitável acontece em escalas de **bilhões de anos**: o Sol vai fervar os oceanos da Terra em cerca de 1 bilhão de anos, virar uma gigante vermelha em cerca de 5 bilhões, e o universo, se a expansão continuar acelerando, esfria até as estrelas pararem de nascer em torno de 100 trilhões de anos. Isso vale para qualquer pessoa, em qualquer época.
@@ -405,6 +405,7 @@ O usuário decidiu que **todas as mecânicas propostas até aqui entram no jogo*
 **11. Finais**
 - ○ Por **combinação** de: medidor da Halvard, % orgânico, `S.postura`, confiança e lealdade, e quanto você soltou. Rascunho: **Ascensão**, **Apagão**, **Herança**, **Convivência** (seção 1.2).
 - ○ **Epílogo em escalas** (vida real, seção 1.2): o final mostra as consequências em 10 anos, mil anos e um bilhão de anos, uma "visão do alto" no tempo.
+- ○ **Bom e ruim em todos os finais, em escada** (decisão do usuário): Ascensão (pior), Apagão, Herança, Convivência (melhor, mas com perda); detalhes e epílogos na seção 6.4.
 - ○ **Missão final "O Último Corredor"** com papéis (Plotino, Clara), perdas possíveis e a chance de salvar todos.
 
 **12. Mundo e ritmo**
@@ -448,6 +449,38 @@ Alguns mecanismos nasceram de um personagem, mas valem para **todo mundo**. O us
 - **Os santuários:** lugares escolhidos, não espalhados.
 
 **No código:** os dois primeiros ("a pessoa decide" e "Age assim") viram **dados**: etiquetas nas ações e uma tabela de reações por personagem, no lugar das reações escritas à mão de hoje (`ECO_CORPO`, `ROSA_CORPO`, `NOS_F.espelho`). Personagem novo passa a ser uma linha de dados. Construir logo depois de quebrar `demo.html` em arquivos.
+
+### 6.4 Finais: bom e ruim em todos, em escada [decisão do usuário em 2026-12-18]
+
+**Ideia do usuário:** todo final tem **algo bom e algo ruim**, em escada. O final do vilão é o pior, mas tem algo bom; o melhor final tem algo ruim. A escada mede **o que acontece com as pessoas** (luz, vidas, liberdade), não o estilo do jogador. Isso cumpre o "dar saída" da seção 1.2 sem virar utopia.
+
+| # | Final | O ruim | O bom |
+|---|---|---|---|
+| 1 (pior) | **Ascensão** (o Kade vence; a Halvard chega ao tipo II e todos migram) | A humanidade orgânica acaba; ninguém sabe se quem migrou ainda é "alguém"; a Halvard fica sem rival | Quem migrou não sente mais fome nem dor e está em paz; é o final que melhor sobrevive ao Sol; se você cuidou da tripulação, alguém que você amou continua com você, à sua maneira |
+| 2 | **Apagão** (você segura o enxame) | Fome e frio nas estações; planetas definham; para uma parte das pessoas, você é a causa disso | A Halvard cai; ninguém é dono da energia; as estrelas voltam ao céu; a civilização fica menor, mas livre |
+| 3 | **Herança** (os androides continuam) | A humanidade orgânica se apaga aos poucos, sem violência, numa última geração | Os androides são livres, contam as histórias humanas e cuidam dos últimos humanos como pais de quem se orgulham |
+| 4 (melhor) | **Convivência** (a humanidade muda e continua; o mais difícil) | **Quem escolheu migrar foi embora para sempre:** famílias divididas, e nos mil anos os migrados estão "do outro lado", sem contato (a pessoa decide, e você não pôde impedir). **E uma escolha sua no fim:** libertar o Fundo, a primeira IA (com risco), ou mantê-lo preso, e então a convivência fica construída sobre alguém que ninguém libertou | Luz para todos (o enxame dividido); a tripulação em casa; gente de todos os tipos junto; partir, no futuro distante, é decidido em conjunto |
+
+A ordem entre Apagão e Herança pode ser trocada; o Apagão ficou abaixo porque tem sofrimento e colapso, e a Herança termina com cuidado.
+
+**Duas camadas de gradação**
+- **O final define o mundo** (a escada acima), pela combinação da seção 6.2, "Finais".
+- **As suas escolhas movem o bom e o ruim dentro dele:** quem da tripulação sobreviveu à missão final, o romance, o que foi para o arquivo da ECO, o destino do Fundo. Uma Ascensão com a tripulação bem cuidada dói menos; uma Convivência com perdas na missão final dói mais. Os 10 anos do epílogo podem ser calorosos em qualquer final se você cuidou da sua gente.
+
+**Epílogo em escalas** (seção 1.2)
+- **Mesmo enquadramento nos três tempos:** a vista da órbita de Kessa-4, onde o jogo começa; muda só o que aparece nela.
+- **Narração por escala:** 10 anos, o rádio do Hino (ou quem sobrou, se ele morreu); mil anos, um trecho do arquivo da ECO que você escolheu guardar; um bilhão de anos, sem voz, só a imagem e uma linha de texto.
+- **O que cada escala mostra:** os 10 anos mostram as **pessoas** (sobreviventes, romance, o destino do Kade, da Iolanda e dos outros); os mil anos mostram o **mundo** (medidor da Halvard, postura sobre os androides, o arquivo); o bilhão de anos mostra **o Sol**.
+- **O Sol do bilhão de anos é o mesmo nos quatro finais** (10% mais brilhante, oceanos da Terra secando): o ruim do futuro distante é igual para todos; o bom é quem está lá para encarar e como decide.
+- **O seu % orgânico decide se o Kai aparece nos mil anos:** com pouco orgânico, você ainda está lá, talvez como uma das inteligências; com muito, você é uma lembrança no arquivo. Não é prêmio nem castigo.
+
+**Rascunho das cenas** (ajustar ao escrever)
+| Final | 10 anos | Mil anos | Um bilhão de anos |
+|---|---|---|---|
+| Ascensão | Estações com as luzes acesas e ninguém andando; quem migrou fala e parece feliz; a última transmissão do Hino | A Halvard espalhada pelo Sistema Solar; talvez uma horta como a do Bento, como reserva; tem alguém ali dentro? | O enxame adaptado ao Sol mais forte; sobreviveu, mas não se sabe se é "alguém" |
+| Apagão | Estações escuras, racionamento, colônias se fechando; herói para uns, culpado para outros | Civilização menor, poucas rotas, colônias afastadas pelo atraso da luz; estrelas visíveis de novo | A Terra secando, ruínas do enxame; os descendentes saíram a tempo? |
+| Herança | Androides despertos tocam as estações; a escola do Lume virou cidade; humanos envelhecem cuidados por eles | Civilização androide que conta as histórias humanas como seu passado e pergunta "os humanos eram conscientes de verdade?" (o espelho virado) | Eles seguem a zona habitável para fora, levando o arquivo |
+| Convivência | As luzes de Kessa-4 voltam; festa na estação; a irmã da Rosa livre, a estação do Tomás salva, a escola do Lume mista; o Ferro vivo (com as peças) ou morto em paz; jantar da tripulação na Vagalume, dívida paga; o Hino dá boas notícias, sem mentir | Estações cheias de gente de todos os tipos; o arquivo lido nas escolas; "Halvard" virou palavra de livro; os migrados, do outro lado, sem contato | Casa nova (Titã), partida votada em conjunto; uma nave chamada Vagalume; "Decidiram ir juntos." |
 
 **Missão final [proposta]: "O Último Corredor"**
 - Você atribui **papéis** (piloto, hacker, escudo, líder de esquadrão). A Clara ajuda a dar a cada um o papel que lhe cabe (lente de Plotino, seção 6.1).
