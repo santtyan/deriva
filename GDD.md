@@ -862,6 +862,26 @@ As lentes discordam entre si; o final dá a cada uma o que ela precisa **sem dei
 3. **A Prima sai livre:** passa a ser exigência deste final (Schelling, Kant).
 4. **Dívidas e códigos de acesso se apagam** na mesma noite (Deleuze).
 5. **O risco continua:** alguns recusam a paz, e a Íris volta a desafiar o Caio (Schelling, Nietzsche).
+
+**A Ascensão como o avesso da Convivência** [decisão do usuário em 2026-12-19]
+
+| Na Convivência | Na Ascensão |
+|---|---|
+| A mesa discute | Todos concordam, o tempo todo |
+| Lei votada, com os motivos | "Aceito os termos", sem ler |
+| A Prima sai livre | A Prima é dissolvida no enxame |
+| Dívidas e códigos apagados | A dívida é quitada **em troca de você** |
+| O risco continua | Nada mais pode acontecer |
+
+O golpe mais cruel: o Caio consegue **o que quer desde os 9 anos**, não dever nada a ninguém.
+
+**O que cada lente não perdoaria** (leituras de memória, a conferir): Platão, prazer sem pensamento, a vida de um molusco (*Filebo*); Plotino, uma peça em que ninguém faz o próprio papel; Proclo, tudo sai e nada volta; Damáscio, um sistema que diz ter explicado tudo; Tomás de Aquino, a cópia da mente passar pela pessoa ("minha alma não sou eu", comentário a 1 Coríntios); Kant, gente só como meio, numa paz de cemitério; Schelling, nenhuma liberdade, nem para o bem nem para o mal; Heidegger, até as mentes viram estoque; Espinosa, gente lutando pela servidão como se fosse salvação (prefácio do *Tratado Teológico-Político*); Nietzsche, o último homem; Deleuze, o controle perfeito, sem muros.
+
+**Duas cenas que carregam isso**
+- **A fila:** as pessoas entram sorrindo para quitar dívidas, sob um letreiro em que se lê **"Paz Perpétua"** (a piada com que Kant abre *À paz perpétua*: um letreiro de estalagem com um cemitério pintado).
+- **A voz:** o jogador ouve quem amava dizer exatamente o que sempre quis ouvir, e é assim que sabe que não é a pessoa.
+
+- **A raiva vem da cena, sem discurso,** e o jogo **não despreza quem aceitou**: quem estava endividado e com frio tinha bons motivos. O desprezo é pelo sistema que fez dessa a única saída.
 - **O que prepara a abertura** (não é sorte nem milagre de última hora): dar nomes, poupar quem pede, cuidar da nave como casa (habitar), saber esperar, saber deixar um núcleo no cofre e saber recusar um implante (quanto de cada: escada de exigências, acima). **Sem preparação o momento não vem**, a Convivência não se abre e o final cai nos outros caminhos. Se a regra da memória da Prima (candidata) for aprovada, ela entra como **parte** da preparação, não como a chave sozinha.
 - **Ninguém desempata:** Dalva diz que foi Deus; Iara, que foi acaso e o acaso basta; Bento não diz nada e volta para a horta; o Hino dá a notícia sem explicar. Como na pergunta sobre o androide, o jogo não responde.
 - **A perda continua:** a clareira **não traz de volta quem migrou**. A escolha sobre a Prima segue com o jogador, mas só libertá-la abre a Convivência.
