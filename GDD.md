@@ -673,6 +673,26 @@ A frase "só um deus ainda pode nos salvar" (Heidegger, entrevista à *Der Spieg
 5. **Um bilhão de anos:** **silêncio** depois de todo o conhecimento (Tomás de Aquino, que em 1273 parou de escrever dizendo que tudo parecia palha) e **o mesmo enquadramento do começo**, a Vagalume em Cápua-4 (Proclo: tudo que sai volta). Em todos os finais algo persiste: nada é aniquilado (Aquino).
 6. **Créditos:** o **elenco do drama**, com o papel que cada um fez, inclusive os vilões (Plotino tardio), **o nome de todo androide e drone que você nomeou**, o oposto do estoque (Heidegger tardio), e uma frase em todos os finais: **"o que foi, foi para sempre"** (Espinosa, *Ética* V).
 
+**O destino de cada companheiro em cada final** [aprovado pelo usuário em 2026-12-19]
+
+Supõe que todos sobreviveram ao Último Corredor; quem morreu, a lealdade de cada um e o romance com a Rosa ou a Vela mudam os detalhes.
+
+| | Ascensão | Trono | Apagão | Herança | Convivência |
+|---|---|---|---|---|---|
+| **Rosa** | Migra com a irmã, e você não sabe se ainda é ela | Vai embora | Leva socorro entre estações escuras | Pilota até envelhecer | A irmã sai livre, e ela segue pilotando |
+| **Ferro** | Guarda estações vazias | Fica, sem saber se por lealdade ou medo | Sem energia, a vida dele encurta | A escola vira cidade | Acha casa, vivo ou morto em paz |
+| **Tomás** | O último a migrar, consertando o que ninguém usa | O medo vence, e ele foge | Mantém a estação natal de pé | Ensina androides a consertar | A estação dele está salva |
+| **Vela** | Some numa rota sem volta | Some com a rede | Contrabandeia remédio e calor | Segue viagem | Liga as colônias, sem centro |
+| **Irmã Dalva** | Fica com quem recusou migrar | Julga você e nega cura | Enfermaria sempre cheia | Cuida da última geração | Cura todos, até gente da Vigília |
+| **ECO** | É absorvida no enxame | Guarda para si o que sabe | Protege o arquivo com pouca energia | Entrega o arquivo aos androides | Abre o arquivo inteiro, com o voto |
+| **Clara** | Faz planos que ninguém cumpre | Planeja para você, com sacrifícios | Organiza o racionamento | Ajuda a erguer cidades | Ajuda a montar a federação |
+| **Bento** | A horta vira reserva, sem visitas | Cala e não se envolve | A horta alimenta a estação | Androides cuidam da horta com ele | Horta, música e gente de todo tipo |
+| **Hino** | Faz a última transmissão | Vira a voz oficial e mente | O rádio cala, e ele vai de porta em porta | Lê os nomes dos últimos | Dá boas notícias sem mentir |
+
+- **A lógica:** na Convivência cada um responde à própria pergunta; no **Trono** cada um cai no próprio **Avesso** (é o custo de o Caio mandar em tudo); nos outros três o mundo decide as condições e cada um faz o que sabe.
+- **Quem pode ter entrado depois** (Clara, Bento, Hino) só tem a sua linha se estiver a bordo ou tiver sido salvo.
+- **A Ascensão diz que todos migram:** quem fica de fora (Ferro, que é androide; a Vela numa rota sem volta; a Dalva com os que recusam) é a exceção que encolhe, não um segundo povo. Ajustar ao escrever as cenas.
+
 **Rascunho das cenas** (ajustar ao escrever)
 | Final | 10 anos | Mil anos | Um bilhão de anos |
 |---|---|---|---|
