@@ -509,6 +509,26 @@ O homem que cuida da própria gente fazendo coisas que não consegue contar a el
 - **A mãe:** está viva e liga. O amor dela é a única dívida que ele não consegue pagar.
 - **"Faço isso por vocês":** a frase que leva ao Trono.
 
+**Famílias e segredos** [decisão do usuário em 2026-12-19]
+
+Profissão, fé e filosofia estão nas tabelas acima; aqui fica **quem espera** cada um e **o que esconde**.
+
+| Quem | Profissão | Família | O segredo |
+|---|---|---|---|
+| Rosa | Piloto | A irmã, **Lia**, presa ao contrato; o pai que o assinou | Quando era da corporação, processou contratos iguais ao de Lia |
+| Aço (Ferro) | Ex-segurança | A escola; um aluno, **Peri**, que o chama de pai | Antes de despertar, caçava androides desertores |
+| Tomás | Engenheiro do sindicato | A mãe, que lidera a greve das minas | Projetou as máquinas que tiraram o emprego dos mineiros |
+| Iara | Contrabandista | Ninguém fixo; um antigo parceiro, **Iberê** | Vendeu um plano que matou gente da guilda |
+| Irmã Dalva | Médica e capelã | Os santuários; um irmão que ficou na Vigília | Assinou laudos dizendo que androides não têm consciência |
+| Clara | Planejadora | Perdeu todos na catástrofe | Só está viva porque outra criança ficou no lugar dela |
+| Bento | Jardineiro e músico | Uma filha, que ele deixou para se desapegar | Ela está viva e acha que ele morreu |
+| Hino | Locutor de rádio pirata | Os ouvintes | Leu no ar o nome de alguém vivo, e a Vigília o achou |
+| ECO | IA da nave | A tripulação | Votou "sim" na Cisão (seção 2.1) |
+
+- **Cada segredo nasce da virtude de quem o guarda** (o Hino dá nomes, e um nome matou; o Bento se desapega, e abandonou uma filha).
+- **Aparece na missão de lealdade**, e o jogador decide o que fazer: perdoar, cobrar ou contar aos outros.
+- **Dois se cruzam:** a Dalva assinou laudos sobre gente como o Aço, e o Aço pode ter caçado alguém que ela tratou.
+
 **Banco de nomes de origem indígena** [aprovado pelo usuário em 2026-12-19]
 
 Os sentidos são os mais citados e variam conforme a fonte: **conferir antes de o jogo dizer algum em voz alta**. Os lugares são sugestões, fora o Guaraci e os que já estão nas listas da demo.
