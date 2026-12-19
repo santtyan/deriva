@@ -677,8 +677,18 @@ A ordem entre Apagão e Herança pode ser trocada; o Apagão ficou abaixo porque
 
 A frase "só um deus ainda pode nos salvar" (Heidegger, entrevista à *Der Spiegel*, feita em 1966 e publicada em 1976), no sentido heideggeriano: o deus não é o de uma religião, não se deixa chamar nem comandar; a nós cabe **preparar a abertura** para que ele apareça, ou não; e **salvar não é consertar, é deixar cada coisa voltar a ser o que é**. O "último deus" que só acena e passa vem das *Contribuições à Filosofia* (1936 a 1938, publicadas em 1989).
 
-- **A cena:** no fim do Último Corredor não resta nada a fazer e nenhum plano fecha, nem o da Clara. A única saída de força oferecida é **pegar o enxame** (leva ao **Trono**). Se o jogador **solta e espera**, os coletores se abrem e Cápua-4 vê o Sol inteiro pela primeira vez em gerações: uma **clareira** no lugar exato onde caiu a sombra da infância.
+- **A cena:** no fim do Último Corredor não resta nada a fazer e nenhum plano fecha, nem o da Clara. O jogador tem **três gestos** (tabela abaixo). Se **solta e espera**, com o preparo feito, os coletores se abrem e Cápua-4 vê o Sol inteiro pela primeira vez em gerações: uma **clareira** no lugar exato onde caiu a sombra da infância.
 - **Nunca há deus em cena** (nem rosto nem voz), e ele **não é a Prima** nem o enxame: um deus feito de máquina seria a própria técnica de que se quer escapar. Perguntada, a Prima responde: "Não fui eu."
+- **Os três gestos do último momento** [decisão do usuário em 2026-12-19]:
+
+| Gesto | Final |
+|---|---|
+| Pegar o enxame | **Trono** |
+| Travar o enxame | **Apagão** |
+| Soltar e esperar, com o preparo completo | **Convivência** |
+| Soltar e esperar, sem o preparo | Ninguém vem: os androides assumem (**Herança**) se o Ferro for leal; senão o enxame para (**Apagão**) |
+
+  "Preparo completo" é tudo o que a escada de exigências pede. A **Ascensão** fica para quem não chega a esse momento vencendo: o Crasso vence.
 - **O que prepara a abertura** (não é sorte nem milagre de última hora): dar nomes, poupar quem pede, cuidar da nave como casa (habitar), saber esperar, saber deixar um núcleo no cofre e saber recusar um implante (quanto de cada: escada de exigências, acima). **Sem preparação o momento não vem**, a Convivência não se abre e o final cai nos outros caminhos. Se a regra da memória da Prima (candidata) for aprovada, ela entra como **parte** da preparação, não como a chave sozinha.
 - **Ninguém desempata:** Dalva diz que foi Deus; Vela, que foi acaso e o acaso basta; Bento não diz nada e volta para a horta; o Hino dá a notícia sem explicar. Como na pergunta sobre o androide, o jogo não responde.
 - **A perda continua:** a clareira **não traz de volta quem migrou**. E a escolha de libertar ou manter a Prima presa (tabela acima) segue com o jogador.
