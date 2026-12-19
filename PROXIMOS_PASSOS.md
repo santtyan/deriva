@@ -41,7 +41,7 @@ Referências escolhidas (só mecânica e tema, nunca nomes ou arte): **Detroit: 
 - **Candidato, ainda sem o "sim":** a Prima é a primeira IA, feita para reger o enxame; recusou, e a Vigília cortou a memória dela em núcleos (os dos cofres); o contrato anônimo que dá a partida é dela (seria a primeira falha). Atos: "A dívida" (vira quando você descobre que o cliente é a Prima), "O arquivo" (vira no voto da ECO), "A Prima" (o Crasso tenta apagar a vontade dela; Último Corredor).
 - **Regra candidata para o final:** muitos núcleos recuperados, a Prima volta lembrando e a Convivência fica aberta; poucos, volta cega e a Convivência fecha; os outros quatro finais não dependem disso.
 - **"Age assim" e avesso da Prima (candidatos):** nunca decide por outra pessoa, mostra o custo e espera; sem memória, decide por todos.
-- **A confirmar:** Clara (Aristóteles e estoicos), Hino (Heidegger tardio), Proclo dividido entre Velasco e Ferro, Nietzsche na Vela e na Íris.
+- **Decidido depois:** Clara (estoicos, Kant, Edith Stein), Hino (Heidegger, Schürmann), Velasco (só Hegel). **A confirmar:** Nietzsche na Vela e na Íris; pergunta, atrito e mania de Clara e Hino.
 
 ## Esquecemos de algo? Revisão 6: nomes, Prima, Trono, prólogo e 2ª fusão (2026-12-19)
 
