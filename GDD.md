@@ -1004,6 +1004,15 @@ As mecânicas novas do assalto (plano contra execução, disfarce-espelho, vence
 
 **A Prima contra o Velasco** (decisão do usuário, 2026-12-18; nome e separação do avesso em 2026-12-19): dentro da Vigília, os dois são opostos. O Velasco (Hegel e Proclo) diz que a história tem sentido e ordem; a Prima (Schelling tardio) é a liberdade que nenhuma ordem prevê. (Na vida real, o Schelling tardio foi chamado a Berlim em 1841 justamente para combater a herança de Hegel.) O Velasco quer mantê-la presa.
 
+**O Aço contra o Velasco** (decisão do usuário, 2026-12-19): herança de Proclo dos dois lados. O Damáscio (uma das lentes do Aço) sustenta que o princípio de tudo não se deixa dizer e que todo sistema deixa de fora o seu topo; o Hegel do Velasco, que a razão conhece o todo e conserva até o que supera. É uma briga de família, não de ódio, e uma leitura de memória: Damáscio morreu mais de um milênio antes de Hegel.
+
+Cena do ato 3:
+
+> **Velasco:** A sua dúvida também faz parte. Tudo faz parte.
+> **Aço:** Então quem contou o tudo?
+
+O Aço conta os próprios passos e sabe que quem conta fica fora da conta. O Velasco, que nunca admite ter perdido, responde que essa pergunta também faz parte, e o Aço para de discutir. Antes da missão de lealdade, a legenda é "Ferro".
+
 **Quatro vilões, quatro respostas à mesma pergunta** ("o fim da humanidade orgânica é inevitável?", seção 1.2). Cada um defende uma, e nenhum é espantalho:
 - **Crasso:** é inevitável e não tem sentido nenhum; a humanidade é só o caminho por onde a inteligência passa.
 - **Velasco:** é inevitável e tem sentido; a história caminha e a humanidade é "superada e conservada".
