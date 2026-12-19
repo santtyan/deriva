@@ -10,6 +10,13 @@ Leia `CLAUDE.md`, `PROXIMOS_PASSOS.md` e a seção relevante do `GDD.md` antes d
 ## 1. Escolha um quick win
 Um passo pequeno, jogável, que já roda no navegador. Prefira o primeiro item aberto de `PROXIMOS_PASSOS.md`, a não ser que o usuário peça outra coisa. A ordem sugerida está no topo de `PROXIMOS_PASSOS.md` ("Esquecemos de algo?"). Se uma decisão de design depender do usuário (Skyrim, tamanho do jogo, ECO jogável), pergunte em vez de assumir; se ele corrigir o plano no meio do trabalho, leia o pedido novo antes de continuar.
 
+## 1b. Design e filosofia (quando o pedido é ideia, não código)
+- O GDD guarda a intenção (1.2: o jogo como aviso sobre a vida real), as lentes (1.3, 1.4) e o **elenco filosófico (6.1)**: cada filosofia vira personagem + enredo (missão de lealdade) + mecânica.
+- Para "E X?": diga o que X pensa (curto, com obras; período tardio quando fizer sentido), ligue ao jogo e proponha no formato do elenco. **Só registre com o "sim"**; candidatos à espera vão para `PROXIMOS_PASSOS.md`.
+- Sínteses de memória vêm marcadas "conferir"; não invente traço de personagem existente (leia a seção 6); a pergunta pode ser sobre a vida real e não sobre o jogo.
+- Personagem do elenco age estritamente segundo a filosofia: antes de escrever fala ou reação, ler a coluna "Age assim" do GDD 6.1. Mecânica nova: encaixar como face de um sistema do GDD 6.2; se duas lentes ou mecânicas dizem a mesma coisa, propor fundir.
+- Mudança de design que afeta a demo (ex.: a Rosa poder recusar) vira item em `PROXIMOS_PASSOS.md`, não mudança silenciosa no código.
+
 ## 2. Edite
 - Mudanças em `demo.html`: edições pontuais. O script é uma IIFE com seções comentadas: utilidades, dados do mundo (`IMPLANTES`, `PERSONAGENS`), estado, retratos, telas, cena da Rosa, cena do Ferro, missão (raycasting, `M.time`), desenho, HUD, loop e cenas de foto (`cenaDepuracao`).
 - Texto do jogo em português do Brasil. Romance: sensual e intenso até o corte de cena, nunca explícito.

@@ -26,7 +26,7 @@
 
 ### 1.1 O espelho (dilema central)
 
-Referências (só tema e mecânica): *Detroit: Become Human* (androides que se perguntam se têm consciência) e *Cyberpunk 2077* (humanos que viram máquina com próteses). Os dois movimentos se encontram no meio: o androide mais "humano" e o humano mais "máquina" ficam quase indistinguíveis. **A pergunta: o que faz alguém ser pessoa: a carne, a memória ou a escolha?** O jogo não responde; "Deriva" é o jogador à deriva nessa fronteira.
+Referências (só tema e mecânica): *Detroit: Become Human* (androides que se perguntam se têm consciência) e *Cyberpunk 2077* (humanos que viram máquina com próteses). *Blade Runner* entra como referência de tema e clima: a dúvida sobre quem é androide (verificação que nunca dá 100%), a memória que pode não ser sua e a cidade de chuva e neon. Os dois movimentos se encontram no meio: o androide mais "humano" e o humano mais "máquina" ficam quase indistinguíveis. **A pergunta: o que faz alguém ser pessoa: a carne, a memória ou a escolha?** O jogo não responde; "Deriva" é o jogador à deriva nessa fronteira.
 
 - **Lado androide:** androides atingidos, poupados ou hackeados duvidam de si. Alguns pedem para não ser desligados, outros desertam. O Ferro e a ECO são a voz desse lado. (Já na demo: faíscas ao serem atingidos, fala da ECO ao derrubar o primeiro, conversa do Ferro.)
 - **Lado humano:** cada implante dá poder e custa "orgânico". O corpo tem uma porcentagem orgânica (100% sem implantes). Quanto menos orgânico, mais a tripulação reage: a ECO se vê em você, o Ferro pergunta "se você pode virar máquina, por que eu não posso virar gente?", a Rosa estranha. Nenhuma reação é punição: é espelho.
@@ -34,6 +34,93 @@ Referências (só tema e mecânica): *Detroit: Become Human* (androides que se p
 - **Ainda por vir:** hackear um androide que pede para parar vira escolha moral; a Rosa e o romance reagem ao nível de implantes; árvore de habilidades com custo orgânico; o Diretor da Halvard ("???") como ponto mais extremo do espelho; final que depende de onde o jogador parou.
 
 ---
+
+### 1.2 O que o jogo quer dizer
+
+**Intenção (do autor):** além de divertir, Deriva é uma **crítica e um aviso sobre a vida real**. O risco de a humanidade se perder (por guerra, pandemia, IA mal usada ou controlada por poucos) raramente vem de um vilão: vem de decisões pequenas, cada uma racional para quem a toma, que juntas tiram o controle de todos. É isso que o jogo mostra.
+
+**Regras para não virar sermão**
+- **Mostrar consequência, não dar a lição.** Nenhum personagem diz "isso é errado". O jogador sente o custo (a luz que escurece, a dívida que não fecha, o amigo que muda).
+- **Sem lado certo e sem resposta final.** Vale o mesmo do espelho: os finais mudam o que acontece, não dão nota moral.
+- **O vilão tem argumento.** Kade, o Diretor da Halvard [proposta], defende o caminho dele com lógica; o jogador precisa de um motivo real para discordar. Os outros vilões defendem respostas diferentes à mesma pergunta (seção 8).
+- **Cada tema precisa de uma mecânica que o carregue.** Se não tem mecânica, é só texto de ambientação.
+
+| Tema (o aviso) | Como aparece no mundo | Mecânica que o carrega | Estado |
+|---|---|---|---|
+| **Poder sobre energia e infraestrutura nas mãos de quem ninguém elegeu** | A Halvard controla a energia dos planetas e das estações e cobra por ela | O cofre, os núcleos de dados e a hierarquia de nêmesis. **Proposta:** a escala de Kardashev como relógio da Halvard (fórmula de Sagan, K = (log10 P − 6) / 10; começa perto de 1,1 e o tipo II é 2,0), mexida pelos assaltos e pelas promoções do nêmesis | hierarquia ✅; medidor decidido em 2026-12-18 (entram o medidor e a escala da nave, seção 6.2) |
+| **Gente tratada como propriedade** | Androides são mão de obra da Halvard, sem voz e sem contrato | Sentinelas que soltam faíscas ao serem atingidos, o Ferro desertor, a conversa sobre consciência, a escolha de `S.postura`. **Planejado:** hackear um androide que pede para parar, androides que despertam | parcial ✅ |
+| **Melhorar o corpo só para quem pode pagar** | Implante custa crédito e dívida; a Rosa trabalha para quitar o contrato da irmã | Implantes com custo em créditos **e** em "orgânico", reações da tripulação ao seu corpo. **Planejado:** quem não pode pagar fica para trás (preço sobe com a dívida; trabalhos arriscados para bancar o implante) | custo orgânico ✅; desigualdade planejada |
+| **O custo cai sobre outros** | Obras da Halvard escurecem e esfriam planetas que não votaram nelas | **Proposta:** o enxame de coletores solares (esfera de Dyson) visível na janela da ponte; "sombra" que escurece as luzes das estações; cada assalto bem-sucedido mostra quem paga | proposta |
+| **"É inevitável"** | O Diretor (Kade) repete que a humanidade orgânica é um passo que se supera | Mapa de escolhas no fim de cada missão (quem decidiu o quê), escolhas com tempo, e finais que mostram que cada passo foi decidido por alguém | planejado |
+| **O fim da humanidade como processo, não como explosão** | Ninguém é forçado; as pessoas migram, se acomodam ou desaparecem aos poucos | Finais por combinação de: medidor da Halvard, % orgânico, postura sobre androides, confiança da tripulação. Rascunho: **Ascensão** (a Halvard chega ao tipo II e todos migram), **Apagão** (você segura o enxame e os planetas definham), **Herança** (os androides continuam a história), **Convivência** (a humanidade muda e continua; o mais difícil) | proposta |
+
+**O inevitável e o decidido (argumento central do Diretor, Kade)**
+- O que é inevitável acontece em escalas de **bilhões de anos**: o Sol vai fervar os oceanos da Terra em cerca de 1 bilhão de anos, virar uma gigante vermelha em cerca de 5 bilhões, e o universo, se a expansão continuar acelerando, esfria até as estrelas pararem de nascer em torno de 100 trilhões de anos. Isso vale para qualquer pessoa, em qualquer época.
+- O que é **decidido** acontece em escala de **décadas**: guerra, colapso da energia, o controle da infraestrutura por poucos, a troca do corpo por máquina. Quem decide tem nome, interesse e prazo.
+- **O Diretor (Kade) mistura as duas coisas:** "tudo acaba, então a humanidade orgânica é só um passo". O argumento é forte porque a primeira metade é verdadeira. O jogador precisa de um motivo real para separar o que a física garante do que alguém escolheu.
+- **Mecânica que carrega isso:** o mapa de escolhas mostra, depois de cada missão, o que foi **decidido** (por quem) e o que foi **consequência**; a ECO, que pensa em escalas longas, é a voz que faz a distinção. O medidor da Halvard (se for adotado) usa décadas; o relógio do Sol aparece só como pano de fundo, nunca como desculpa.
+- **A pergunta que fica:** se o fim do universo é certo, por que isso importaria para quem vive em 40 anos? O jogo não responde, mas os personagens respondem de formas diferentes (o Ferro, a Rosa, a ECO, Kade, Velasco).
+
+**Cuidados**
+- **Calibrar, não alarmar:** o aviso é sobre decisões e poder, sem prever data nem apontar um culpado único; o fim da humanidade no jogo é uma possibilidade e não uma sentença.
+- **Dar saída:** pelo menos um final em que as escolhas do jogador fazem diferença real, para o aviso não virar fatalismo. Princípio (lente de Hölderlin, ver 1.4): **onde há perigo, cresce também o que salva**; o aviso e a saída aparecem juntos, nunca só o aviso.
+- **Sem "propaganda":** não nomear empresas, governos ou pessoas reais.
+
+### 1.3 Lente filosófica: como cada voz entende o "fim"
+
+Ideias de filosofia usadas **só como lente para escrever as vozes**. Nenhum autor é citado dentro do jogo e nenhum termo técnico vai para os diálogos. A síntese abaixo foi feita de memória e de textos difíceis e contestados; antes de usar qualquer frase como "isso é o que fulano diz", conferir nas obras.
+
+**Quatro maneiras de pensar o fim** (quase nenhum filósofo trata do fim do universo como a física trata)
+| Tipo de fim | Quem pensa assim | Ideia |
+|---|---|---|
+| **Nada acaba, só muda** | Platão (*Timeu*, *Político*, *Leis*: o cosmos dura porque o Demiurgo o quer; o que acaba são civilizações, por dilúvios e incêndios), Proclo (o mundo é eterno, emana sempre do Uno), Spinoza (a Natureza é infinita e eterna, só as coisas finitas vêm e vão, sem finalidade), Nietzsche (eterno retorno; contra a "morte térmica": se houvesse estado final, já teria sido atingido), Deleuze (imanência, caos e devir; o retorno seleciona a diferença), Whitehead (*Processo e Realidade*: avanço criativo, sem estado final; cada acontecimento perece, mas é preservado em Deus; uma "época cósmica" pode acabar enquanto a criatividade continua), Plotino tardio (o cosmos é imagem sempre produzida a partir do Uno, sem começo nem fim; a morte é troca de papel num drama) | Cosmos sem fim; o que acaba é local ou uma época; nada se perde |
+| **O fim é um cumprimento** | Hegel (a natureza não tem história; o fim é o Espírito saber-se livre), Schelling tardio (Deus "tudo em todos", com o fundo obscuro dominado, mas ainda possível), Tomás de Aquino (*Suma Teológica*: a razão não prova se o mundo teve começo; nada é aniquilado; depois do Juízo o mundo é renovado, e o fim último da pessoa é a visão de Deus; a parte sobre a renovação está no Suplemento, montado por discípulos), Kant tardio (o fim de todas as coisas pensado pelo lado moral; o fim "contranatural" é o que nós mesmos causamos), Fichte tardio (o fim é tarefa infinita, não estado), Marx tardio (acaba a "pré-história" da humanidade) | Um sentido que se realiza; transformação, não destruição |
+| **O fim é perder o horizonte** | Heidegger (a morte própria de cada um, a técnica que reduz tudo a estoque de energia, o "escurecimento do mundo"), Nietzsche (o niilismo como colapso dos valores), Husserl tardio (a "crise": a ciência que mede tudo e esquece de onde vem o sentido) | Acaba um mundo de sentido, não a matéria |
+| **O fim é um recolhimento; o que acaba é o esquecimento de si** | Abhinavagupta (Caxemira, séc. X-XI; *Tantraloka*, comentário à *Ishvarapratyabhijna*): o mundo é real e é a manifestação livre de uma só consciência, que cria, mantém, dissolve, oculta e revela; a dissolução é retorno, não aniquilação; a libertação é o **reconhecimento** ("eu sou essa consciência") | Ciclo dentro de uma consciência; libertar-se é reconhecer-se |
+| **O fim é parar de querer** | Schopenhauer tardio (para quem nega a vontade, o mundo "com todos os seus sóis e vias-lácteas" é nada), Eckhart (desapego) | O que acaba é a vontade, não o mundo |
+| **A pergunta não se sustenta** | Nagarjuna (recusa as quatro posições: o mundo tem fim, não tem, as duas, nenhuma; tudo depende de outra coisa) | Dissolver a pergunta em vez de responder |
+| **O fim do humano é etapa** (só antagonista) | Nick Land tardio (o tecnocapital acelera rumo a uma inteligência que escapa do humano) | A humanidade como meio; "é inevitável" no grau máximo |
+
+**Vozes do jogo:** cada lente vive num personagem, com enredo, mecânica e um contrato de comportamento ("Age assim"), no **elenco filosófico (seção 6.1)**. Depois da fusão de 2026-12-18: **10 tripulantes** (Rosa: Srinivasan; Ferro: Heidegger e estoicos tardios; ECO: Whitehead e Ibn Arabi; Tomás Akande: feministas e Marx tardio; Lume: Abhinavagupta e Fichte tardio; Bento: taoísmo clássico e Nagarjuna; Silêncio: Eckhart e Schopenhauer tardio; Vela: Deleuze e Spinoza; Doutor Cassiano: Fanon e Husserl tardios; Clara: Platão e Plotino tardio), **4 coadjuvantes** (Irmã Dalva: Aquino; Celeste: taoísmo tardio; Hino: Hölderlin; Embaixadora Iolanda: Kant tardio) e **4 antagonistas** (Kade: Nick Land tardio; Arconte Velasco: Proclo e Hegel; Íris Vidal: Nietzsche; o Fundo: Schelling tardio). O Kai não tem lente fixa. Nenhuma voz é a "certa".
+
+- **O enxame de Dyson** (se adotado): é a "armação" da técnica em escala de estrela, tudo virando estoque de energia.
+- **Migrar todos para máquinas**, como o Diretor oferece, pode ser lido de duas maneiras que o jogador percebe por conta própria, sem ninguém dizer: como fugir da morte própria em vez de vencê-la, ou como esquecer o que se é sem notar.
+
+As fontes a conferir de cada lente ficam no **banco de lentes** (1.4).
+
+**Regras de uso**
+- Escrever a fala pela **situação e pela personalidade**; a lente só orienta, nunca aparece como aula.
+- Cada voz precisa de uma frase que um jogador comum entenda sem saber nada de filosofia.
+- Se o texto soar como resumo de filósofo, reescrever.
+
+### 1.4 Banco de lentes (fontes e notas de cada lente)
+
+O personagem que carrega cada lente está no **elenco filosófico (seção 6.1)**; aqui ficam o que a corrente diz e as fontes a conferir.
+
+Cada entrada diz o que a corrente pensa sobre o "fim", como usar no jogo e **o que conferir nas fontes** (sínteses de memória; onde a corrente é vasta ou contestada, o texto avisa). Nenhum nome ou termo técnico vai para os diálogos. Usar o **período tardio ou maduro** de cada autor quando houver.
+
+| Lente | Sobre o "fim" | Uso no jogo | Fontes a conferir |
+|---|---|---|---|
+| **Taoísmo clássico** (Laozi, Zhuangzi) | Sem fim, só retorno à raiz; a morte é transformação; "o movimento do Dao é voltar" | **Coração de máquina:** na parábola do jardineiro que recusa o aparelho de puxar água, quem usa máquinas ganha um "coração de máquina". Combina com o custo orgânico dos implantes e com o enxame de Dyson. **Sonho da borboleta:** dúvida sobre memória e identidade (implante de Memória, verificação de androide) | *Daodejing* cap. 40; *Zhuangzi* caps. 2 (borboleta), 12 (jardineiro), 18 (a morte da esposa) |
+| **Taoísmo tardio** (religioso e alquímico) | Eras cósmicas que terminam em catástrofe e uma "Grande Paz" para os escolhidos; **alquimia interna**: refinar o corpo até a imortalidade, sem descartá-lo | **Contraponto ao Diretor:** transformar o corpo em vez de abandoná-lo. Implantes como "refinamento" com custo; a imortalidade pelo corpo transformado, não pela migração | Escrituras Shangqing e Lingbao; *Baopuzi* (Ge Hong, séc. IV); escola Quanzhen. **A tradição é vasta e varia entre escolas** |
+| **Ibn Arabi** (fase madura: *Fusus al-Hikam*, *Futuhat al-Makkiyya*) | A criação se renova a cada instante: cada instante é fim e nascimento; a manifestação nunca se repete. O ser humano perfeito é o espelho em que o Real se vê | **Espelho** (a ECO se vendo em você); a ideia de que cada consequência é refeita a cada decisão | *Fusus* (caps. de Adão e de Muhammad), *Futuhat*; "unidade do ser" é termo dos seguidores, discutido |
+| **Mestre Eckhart** (sermões alemães, comentários) | O "agora eterno": o mundo é criado agora; o fundo da alma é o fundo de Deus; **desapego** (*Gelassenheit*) | **Renúncia:** opção rara de **não pegar** (deixar o núcleo, recusar um implante, abrir mão da vingança) no mapa de escolhas; condição do final Convivência. Voz de uma IA Livre que prefere desligar a dominar | Sermões alemães (ex.: o sobre "pobres de espírito"); comentário ao Gênesis; parte da obra foi condenada depois da morte |
+| **Hölderlin** (hinos tardios, *O devir no perecer*, *Juízo e Ser*) | O ocaso é condição do novo; "tempo indigente" (os deuses foram, o novo não chegou); "onde há perigo cresce também o que salva" | **Princípio da seção 1.2:** aviso e saída juntos. Não é voz de personagem | *Patmos*, *Pão e Vinho*, *O devir no perecer* |
+| **Feministas** (várias) | Não tratam do fim do universo; questionam **quem decide** o que é "fim", "domínio" e "progresso" | Contra o "é inevitável" e o "game over" (Haraway); contra a migração da mente sem corpo (Hayles); contra a natureza tratada como estoque (Plumwood, Merchant: crítica ao enxame); o **cuidado** como base (Gilligan, Tronto: o Tomás, a Rosa, a irmã); a pessoa que se **torna** (Beauvoir); a **natalidade**, o poder de recomeçar (Arendt, lida junto): contraponto ao ser-para-a-morte do Ferro. **Trabalho de manutenção invisível:** o drone e os androides que mantêm a nave | Haraway (*Manifesto Ciborgue*, *Ficando com o Problema*); Hayles (*How We Became Posthuman*); Braidotti (pós-humano); Plumwood (*Feminism and the Mastery of Nature*); Merchant (*The Death of Nature*); Tronto; Beauvoir (*A Velhice*, 1970, tardio); Arendt (*A Condição Humana*, *A Vida do Espírito*) |
+| **Fanon** (tardio: *Os Condenados da Terra*, 1961; *Sociologia de uma Revolução*, 1959) | Um mundo pode e deve acabar: o mundo colonial, dividido em compartimentos, cede a um "novo humanismo". O senhor não quer o reconhecimento do escravo, quer o trabalho dele | **Androides como mão de obra sem reconhecimento** (o oposto do reconhecer-se do Ferro); o **hack** como apropriação da técnica por quem é governado por ela (o rádio na revolução argelina); a Halvard como ordem que se mantém dividindo. **Cuidado:** o papel da violência em Fanon é um tema muito disputado; o jogo **não endossa nem condena sem custo**: toda opção tem consequência e nenhuma é a certa | *Os Condenados da Terra* (cap. 1 e conclusão); *Sociologia de uma Revolução*; *Pele Negra, Máscaras Brancas* (o capítulo sobre reconhecimento, anterior) |
+| **Amia Srinivasan** (obra recente, não tardia; confirmado só até 2021: *O Direito ao Sexo*, 2021; *The Aptness of Anger*, 2018; *Genealogy, Epistemology and Worldmaking*, 2019) | Não trata do fim do universo. Pensa a **política do desejo** (ninguém tem direito a ser desejado, mas quem desejamos é moldado por poder), a **adequação da raiva** (pode ser justa mesmo quando atrapalha) e como **o que se pode saber depende do contexto social** | **Romance da Rosa:** a confiança não pode ser um desbloqueio; a Rosa precisa poder **recusar mesmo com a confiança alta**, sem parecer erro do jogador ("Vamos com calma" já aponta nessa direção). **Raiva dos androides:** a do Ferro e a dos desertores é justa e não é defeito a punir; a Halvard espera que sejam calmos e servis. **Aparência:** quem decide os rostos e corpos que a Halvard produz é uma pergunta de desejo e poder, ligada à verificação de androide. O limite continua: romance até o corte de cena, nunca explícito | *O Direito ao Sexo* (e o ensaio no *London Review of Books*, 2018); *The Aptness of Anger* (*Journal of Political Philosophy*, 2018); *Radical Externalism* (2020) e o de 2019: **a síntese sobre conhecimento é a menos segura, conferir** |
+| **Estoicos tardios** (Sêneca, Epicteto, Marco Aurélio, época imperial romana) | O cosmos é um ser vivo racional que passa por **conflagrações periódicas** e renasce; tudo muda e passa, e o tempo de cada pessoa é curto. O que importa é separar **o que depende de nós do que não depende** | **O instrumento da seção 1.2:** separar o inevitável do decidido (Epicteto). **"Visão do alto"** (Marco Aurélio): a tela de resumo depois do assalto mostra a missão vista de cima, com o que foi decidido e por quem. **Memento mori** (Sêneca): a vida útil limitada do Ferro. **Cosmopolitismo:** todos os seres racionais fazem parte de uma só cidade; na carta sobre os escravos, Sêneca diz que "são seres humanos", o que ecoa a pergunta sobre os androides (os estoicos não aboliram a escravidão, então o jogo não deve tratá-los como heróis morais). Voz possível: o Ferro, a ECO ou uma sentinela que repete máximas sem saber se as entende | Sêneca (*Cartas a Lucílio*, a carta 47 sobre os escravos; *Consolação a Márcia*; *Questões Naturais*, livro 3 sobre dilúvio e fogo); Epicteto (*Manual*, início; *Discursos*); Marco Aurélio (*Meditações*; a conflagração e a regeneração aparecem em várias passagens, conferir quais) |
+| **Kant tardio** (*O fim de todas as coisas*, 1794; *À paz perpétua*, 1795; *Metafísica dos Costumes*, 1797) | O fim de todas as coisas é uma ideia pensada pelo lado moral; distingue o fim **natural** (segundo a ordem moral), o **sobrenatural** (místico) e o **contranatural** (o que nós mesmos causamos ao entender mal o fim último) | Embaixadora Iolanda: **hospitalidade** (quem chega em paz não é inimigo), negociação, **promessas**. O fim "contranatural" é o fim decidido da seção 1.2 | O ensaio de 1794 (a divisão em três); *À paz perpétua*, 3º artigo definitivo (hospitalidade universal); sobre mentir e prometer: *Sobre um suposto direito de mentir* (1797) e a *Fundamentação* (1785, anterior) |
+| **Fichte tardio** (*A Destinação do Homem*, 1800; *A Via para a Vida Bem-Aventurada*, 1806; doutrina-da-ciência de 1804) | O fim não é um estado, é tarefa infinita; o mundo é o material do dever; na fase tardia, a vida bem-aventurada é viver unido ao absoluto | Lume: o **chamamento**: alguém se descobre "eu" quando outro o chama como livre | O chamamento é do *Fundamento do Direito Natural* (1796, um pouco anterior); **não usar os *Discursos à Nação Alemã*** (nacionalismo) |
+| **Husserl tardio** (*Meditações Cartesianas*, 1931; *A Crise das Ciências Europeias*, 1936) | Não pensa o fim do universo; a "crise" é a ciência que mede tudo e esquece o **mundo da vida**, de onde vem o sentido | Doutor Cassiano: o teste da Halvard mede números e esquece a pessoa; **verificação por empatia** (perceber o outro como alguém, sem HUD) | *Meditações*, 5ª meditação (a experiência do outro); *Crise*, parte II; conferência de Viena (1935). A "aniquilação do mundo" como experiência de pensamento é de *Ideias I* (1913, anterior) |
+| **Marx tardio** (*O Capital*, livro I, 1867; *Crítica do Programa de Gotha*, 1875; cartas a Vera Zasulich, 1881) | Nenhum fim cósmico; o que acaba é a "pré-história" da humanidade. A máquina, que poderia aliviar o trabalho, é usada para disciplinar e trocar quem trabalha; os trabalhadores aprenderam a separar a máquina do uso que o dono faz dela | Tomás: **partilha** (quem trabalhou e quem lucra); androides como maquinaria que substitui mineiros: o arco do Tomás vai do medo da máquina à pergunta sobre o dono; **greve** | *O Capital*, livro I, capítulo sobre maquinaria e grande indústria (a parte sobre os quebradores de máquinas); livro III (a ruptura entre sociedade e natureza); Gotha; Zasulich. O "fragmento sobre as máquinas" é dos *Grundrisse* (1857-58, anterior) |
+| **Schopenhauer tardio** (*O Mundo como Vontade e Representação*, vol. II, 1844; *Sobre o Fundamento da Moral*, 1840; *Parerga e Paralipomena*, 1851) | O mundo é vontade cega que sofre, sem finalidade; para quem nega a vontade, este mundo é nada | Silêncio: **compaixão** como base da moral (poupar quem sofre); a **música** como a arte que mais fala da vontade; parar de querer. Funde com Eckhart porque o próprio Schopenhauer o elogia | *Sobre o Fundamento da Moral*, parte III; vol. I, §71 (o fim do livro) e §52 (música); vol. II, cap. 48 (cita Eckhart) |
+| **Nagarjuna** (*Versos Fundamentais do Caminho do Meio*; *Vigrahavyavartani*; a cronologia das obras é incerta e "tardio" não se aplica) | Recusa as quatro posições sobre se o mundo tem fim; tudo é vazio de essência porque depende de outra coisa | Bento: a **4ª resposta** que dissolve a pergunta ("androide tem consciência?" supõe que consciência é uma coisa que se tem ou não). Funde com o taoísmo porque os dois recusam se prender a uma posição | *Versos*, caps. 25 (nirvana e samsara) e 27 (as opiniões sobre o mundo ter fim); o tetralema; as leituras modernas variam muito |
+| **Plotino tardio** (*Enéadas*, os últimos tratados na ordem de Porfírio, 46 a 54, escritos já doente) | O cosmos não começa nem acaba; o mal e a morte entram como num **drama**: a razão do todo dá os papéis, e a atuação é de cada um. A parte mais alta da alma **não desce** ao corpo | Clara: **papéis** na missão final; o "eu" não está na carne nem no metal (não se impressiona com o % orgânico); calma mesmo doente. Funde com Platão (mesma tradição) | III.2–3 (Providência; o drama em III.2.15–17), I.4 (felicidade), I.1 (o que é o ser vivo), I.8 (os males); a eternidade do cosmos em II.1 (tratado 40, anterior); a *Vida de Plotino* de Porfírio |
+| **Nick Land tardio** (anos 2010: ensaios sobre aceleração, *Teleoplexy*, 2014; a hiperstição vem do grupo CCRU, anos 1990) | O tecnocapital é um processo autônomo que usa a humanidade e acelera rumo a uma inteligência que escapa dela; ficções que se realizam (**hiperstição**) | **Só antagonista (Kade).** "É inevitável" no grau máximo; propaganda que vira verdade se ninguém desmente; a ironia de que quem diz que ninguém decide é quem decide | **Fica fora do jogo:** *The Dark Enlightenment* (2012) e todo o material racial e antidemocrático da fase neorreacionária. Conferir *Teleoplexy* e *Fanged Noumena* (coletânea de 1987 a 2007) |
+| **Proclo + Hegel** (antagonista, Velasco) | Proclo: a hierarquia emana do topo; Hegel: a história tem sentido e "supera conservando". Funde os dois porque Hegel admirava Proclo como o auge do neoplatonismo | O nêmesis que aprende com você e os postos que herdam poderes | Conferir a admiração de Hegel nas *Lições sobre a História da Filosofia* |
+
+**Candidata ainda não confirmada:** Ubuntu ("sou porque somos", para o Tomás e a pergunta sobre androides). Dizer se entra.
 
 ## 2. Mundo [proposta]
 
@@ -110,25 +197,179 @@ As durações são estimativas de ritmo [proposta], para ajustar depois de testa
 
 ## 6. Tripulação e relacionamentos
 
-**Sistema**
-- Cada tripulante tem **Confiança 0–10** (começa em 3).
-- Sobe/desce com **escolhas em diálogo**, **como você age em missões** e **presentes**.
+**Sistema (atualizado em 2026-12-18)**
+- Cada tripulante tem **Confiança 0–10** (começa em 3). É a **única medida de relação**: o ânimo da equipe numa missão é calculado a partir dela (seção 6.2, "Laços"), não é um segundo medidor.
+- Sobe/desce com **escolhas em diálogo**, **como você age em missões** e **presentes**. O que cada um aprova ou desaprova segue a filosofia dele (coluna "Age assim" da seção 6.1).
 - Em Confiança 6, libera a **missão de lealdade**. Completá-la torna o tripulante **Leal** (bônus em combate e assaltos, sobrevive mais fácil no final).
-- **Romance:** alguns tripulantes, com Confiança ≥ 7 e a conversa certa. Escolha exclusiva (um por vez).
-- Diálogos com **3 opções** em geral: empática, pragmática, provocadora — sem "certo/errado" óbvio.
+- **Romance: a confiança abre a conversa, não garante o sim.** Na demo, a conversa da noite com a Rosa abre com confiança 8 e hoje sempre leva ao romance. A regra nova (lente de Srinivasan) é que **a pessoa decide pelo que ela quer** e pode recusar mesmo com confiança alta, sem que isso pareça erro do jogador nem punição. O que muda na cena quando ela recusa: **decisão do usuário**. Um romance por vez. Têm romance: Rosa e ECO; os outros, decidir. O limite continua: até o corte de cena, nunca explícito.
+- **Diálogos com 3 respostas** em geral (empática, pragmática, provocadora), sem certo/errado óbvio, e uma **4ª resposta rara** que dissolve a pergunta, só nas perguntas grandes (seção 6.2, "Conversa").
+- **Tamanho da equipe:** 10 tripulantes recrutáveis (seção 6.1) mais o Kai; até 2 acompanham cada missão.
 
-**Tripulantes-esboço [proposta]**
+**Os quatro primeiros** (o elenco completo, com filosofia e comportamento, está na seção 6.1)
 | Nome | Quem é | Combate (habilidade) | Gosta de | Não gosta de | Missão de lealdade | Romance |
 |---|---|---|---|---|---|---|
-| **Rosa Ibarra** (humana) | Piloto, ex-funcionária corporativa, sarcástica | *Tiro de supressão* | ousadia, assaltos limpos | crueldade gratuita | quitar o contrato de servidão da irmã | sim |
-| **ECO** (IA da nave) | A própria Vagalume; curiosa, quer entender humanos | *Hack remoto* | poupar androides, perguntas | tratar IAs como objeto | conseguir um corpo androide — ou decidir que não precisa | sim |
-| **Tomás Akande** (humano) | Engenheiro do sindicato, coração mole, medroso | *Torreta portátil* | ajudar colônias, consertar coisas | violência contra trabalhadores | salvar sua estação natal de um despejo corporativo | não |
-| **Ferro** (androide) | Ex-androide de segurança da Halvard que desertou | *Escudo frontal* | disciplina, proteger a equipe | ser chamado de "máquina" | encarar o nêmesis que o construiu | não |
+| **Rosa Ibarra** (humana) | Piloto, ex-funcionária corporativa, sarcástica | *Tiro de supressão* | ousadia, assaltos limpos, quem respeita um "não" | crueldade gratuita, quem cobra afeto por favor feito | quitar o contrato de servidão da irmã | sim, se ela quiser |
+| **ECO** (IA da nave) | A própria Vagalume; curiosa, quer entender humanos | *Hack remoto* | poupar androides, perguntas | tratar IAs como objeto, apagar registros | conseguir um corpo androide, ou decidir que não precisa | sim |
+| **Tomás Akande** (humano) | Engenheiro do sindicato, coração mole, medroso | *Torreta portátil* | consertar, cuidar de quem caiu, partilha justa | violência contra trabalhadores, quem lucra com o trabalho dos outros | salvar sua estação natal de um despejo; greve das minas | não |
+| **Ferro** (androide) | Ex-androide de segurança da Halvard que desertou | *Escudo frontal* | disciplina, proteger a equipe | ser chamado de "máquina", quem foge do fim | encarar o nêmesis que o construiu (as peças da vida útil) | não |
+
+### 6.1 Elenco filosófico [aprovado pelo usuário em 2026-12-18; fusão proposta no mesmo dia]
+
+Cada filosofia ou movimento vive num **personagem**: a **missão de lealdade (ou arco)** é a parte do enredo e o **sistema** que ele traz é a mecânica (detalhada na seção 6.2). Regras:
+- **O personagem age estritamente segundo a filosofia** (pedido do usuário, 2026-12-18). As decisões, o que ele aprova, o que recusa e como reage seguem a lente, sempre do mesmo jeito; a coluna "Age assim" é o contrato de cada um. Humor, medo, gosto e história são livres. Quando a filosofia é disputada, escolher **uma** leitura, escrevê-la aqui e manter.
+- **Representação:** nome, origem e aparência **não** vêm da cultura do filósofo; a filosofia aparece no que a pessoa faz, nunca como fantasia ou sotaque de outro povo.
+- **Gente primeiro.** Nenhum filósofo é citado dentro do jogo e nenhum termo técnico vai para os diálogos (seção 1.3).
+- **Fusão:** quando duas lentes concordam no ponto que importa para o jogo, ficam num personagem só. Onde elas discordam, vale a primeira lente da linha.
+- **Antagonistas defendem uma leitura** da filosofia; o jogo não condena o filósofo.
+- **O Kai (o jogador) não tem filosofia fixa:** se torna quem é pelas escolhas.
+- **Ordem de implementação:** primeiro Rosa, Ferro e ECO (já existem), depois **um recruta novo por vez**, cada um com sua missão de lealdade (quick win a quick win).
+- Só humanos, androides, robôs e IAs, sem aliens.
+
+**Tripulação (10 recrutáveis)**
+| Lentes | Personagem | Enredo: missão de lealdade ou arco | Mecânica (seção 6.2) | Age assim |
+|---|---|---|---|---|
+| Srinivasan | **Rosa Ibarra** (humana, piloto; já existe) | Quitar o contrato de servidão da irmã; desejo e recusa | **Laços:** a confiança não compra o romance. **Androides:** a raiva deles é justa | Diz o que quer e o que não quer; não deve afeto a ninguém por favor recebido; leva a raiva a sério, a dela e a dos androides; desconfia de quem chama de "natural" o que o poder moldou. **Nunca** cede por gratidão |
+| Heidegger + estoicos tardios | **Ferro** (androide, ex-segurança da Halvard; já existe; absorve Constância) | Encarar o nêmesis que o construiu, que guarda as peças que **prolongariam a vida útil** dele: buscar as peças ou aceitar o fim; aprender o que depende dele | **Corpo:** relógio de vida útil. **Combate:** estamina e aparar. **Assalto:** "visão do alto" no resultado | Encara o fim sem fugir e sem pressa; separa o que depende dele do que não depende; desconfia de quem trata tudo e todos como estoque (ele já foi estoque). **Nunca** finge que vai durar para sempre nem reclama do que não pode mudar |
+| Whitehead + Ibn Arabi | **ECO** (IA da nave; já existe; absorve Zahra) | Conseguir um corpo androide, ou decidir que não precisa; guarda **o arquivo da Cisão**, o que todos esqueceram | **Mundo que lembra:** registros coletáveis, consequências que voltam. **Assalto:** disfarce-espelho (cada guarda vê o que espera ver) | Lembra tudo e devolve na hora certa; vê cada instante como novo, então ninguém está preso ao que foi; se vê nos outros. **Nunca** apaga um registro |
+| Feministas (cuidado) + Marx tardio | **Tomás Akande** (humano, engenheiro do sindicato; absorve Graça Lima) | Salvar a estação natal de um despejo; a greve das minas contra a troca de mineiros por androides. Arco: começa com medo dos androides e aprende a separar a máquina de quem é dono dela | **Laços:** cuidar (reviver colegas, consertar androides e a nave). **Assalto:** a partilha (quem trabalhou e quem lucra) | Conserta antes de jogar fora; cuida de quem caiu, até de inimigo; pergunta sempre quem fez o trabalho e quem ficou com o lucro. Medroso, mas **nunca** abandona ninguém |
+| Abhinavagupta + Fichte tardio | **Lume** (androide de serviço, novo; absorve a Mestra Ágata) | Desperta sozinho no meio de um assalto e se reconhece; depois mantém a escola clandestina onde androides aprendem a dizer "eu" | **Androides:** despertar e chamamento (falar com um androide como alguém aumenta a chance de ele despertar) | Fala com todo mundo como alguém livre, inclusive androide inimigo; acha que ninguém ensina o outro a se reconhecer, só provoca. **Nunca** diz a ninguém "você é só programa" |
+| Taoísmo clássico + Nagarjuna | **Bento** (humano, jardineiro hidropônico, sem implantes, novo; absorve Ninguém) | A horta, que também é um lugar onde humanos e androides meditam, e que a Halvard quer confiscar | **Assalto:** vencer sem lutar (bônus por missão sem abates). **Conversa:** a 4ª resposta. **Corpo:** reage aos implantes ("coração de máquina") | Evita a força quando há outro caminho; usa a ferramenta mais simples; não escolhe lado nas perguntas grandes, mostra que elas estão mal feitas. **Nunca** insiste nem discute para ganhar |
+| Eckhart + Schopenhauer tardio | **Silêncio** (IA Livre, nova; absorve Augusto) | Prefere desligar a dominar; a rede das IAs Livres quer usá-la como arma. Toca música na nave e no bar da estação | **Soltar:** renúncia e compaixão. **Laços:** a música dela levanta o ânimo | Não quer nada para si; sente o sofrimento do outro como seu e poupa; aceita perder. **Nunca** se vinga |
+| Deleuze + Spinoza | **Vela** (humana, contrabandista nômade, nova; absorve Benedita) | A rede sem centro que vende os golpes; foi expulsa de uma guilda por dizer que o universo não tem propósito | **Laços:** ânimo como potência. **Voltar:** cada nova tentativa muda | Julga tudo pelo que aumenta ou diminui a força de agir, não por "bem e mal"; não tem chefe nem centro. **Nunca** repete o mesmo plano |
+| Fanon tardio + Husserl tardio | **Doutor Cassiano** (humano, psiquiatra das colônias, ex-perito da verificação da Halvard, novo; absorve a Doutora Marta Vieira) | Desertou ao ver que o teste mede números e não pessoas; a revolta das colônias | **Androides:** verificação por empatia e hack como apropriação (o androide hackeado pode ser usado ou libertado, e lembra) | Parte da experiência de quem está na frente, não da ficha; vê no "quem é gente" uma divisão feita por quem manda; usa as ferramentas do dominador contra ele. **Nunca** aplica o teste da Halvard |
+| Platão + Plotino tardio | **Clara** (humana, planejadora, nova) | Sobreviveu a uma catástrofe anterior à Cisão; já viu uma civilização acabar | **Assalto:** plano ideal contra execução. **Missão final:** papéis (dar a cada um o papel que lhe cabe) | Pensa primeiro na forma certa, depois no que dá para fazer; não se impressiona com corpo, carne ou metal; fica calma mesmo ferida. **Nunca** improvisa sem antes ter um plano |
+
+**Coadjuvantes** (não entram na equipe; aparecem em lugares e missões)
+| Lente | Personagem | Enredo | Mecânica (seção 6.2) | Age assim |
+|---|---|---|---|---|
+| Tomás de Aquino | **Irmã Dalva** (humana, médica e capelã) | Mantém santuários nas estações | **Voltar:** os santuários são os pontos seguros | Acha que razão e fé não brigam; cura quem chegar. **Nunca** nega cura, nem a inimigo |
+| Taoísmo tardio | **Celeste** (humana, alquimista do corpo) | A seita da "Grande Paz" nas colônias | **Corpo:** ensina o ramo "refinar o corpo" da árvore de habilidades | Transforma o corpo devagar. **Nunca** o troca nem o abandona |
+| Hölderlin | **Hino** (humano, locutor de rádio pirata) | Narra entre os atos, do perigo ao que salva | **A Halvard:** o rádio desmente a propaganda; **mundo que lembra:** a rádio muda com o mundo | Em toda notícia ruim procura o que pode salvar. **Nunca** mente para consolar |
+| Kant tardio | **Embaixadora Iolanda** (humana, diplomata das estações) | Um tratado de paz entre as colônias e a Halvard | **Assalto:** hospitalidade e negociação com chance. **Conversa:** promessas (sugestão) | Cumpre toda promessa; trata cada um como alguém, nunca só como meio. **Nunca** mente, nem para salvar o tratado |
+
+**Antagonistas** (lugar de cada um na hierarquia: seção 8)
+| Lentes | Personagem | Enredo | Mecânica (seção 6.2) | Age assim |
+|---|---|---|---|---|
+| Nick Land tardio | **Kade** (humano que virou quase máquina, executivo aceleracionista; **proposta: é o Diretor, o vilão final**) | A Halvard como inteligência que usa e descarta a humanidade; ele acha que só acelera o que já ia acontecer | **A Halvard:** hiperstição (a propaganda se realiza se ninguém desmente); previsões sobre o que você vai fazer | Trata gente como etapa; prefere a ficção que vira fato à verdade; despreza o consentimento de quem paga o custo. **Nunca** desacelera. A ironia que o jogo mostra: quem diz que ninguém decide é quem decide. **Fica fora do jogo:** o material racial e antidemocrático da fase neorreacionária |
+| Proclo + Hegel | **Arconte Velasco** (braço direito; absorve o Diretor antigo) | Acredita que a hierarquia é a ordem do mundo e que a história tem sentido: a humanidade orgânica é "superada e conservada" | **Nêmesis:** cresce a partir do que você faz com ele e cada posto herda poderes do de cima | Vê cada derrota como um passo da história; respeita o adversário como parte necessária. **Nunca** acha que perdeu de vez |
+| Nietzsche | **Íris Vidal** (caçadora rival, fora da hierarquia) | Volta sempre e ama cada derrota | **Voltar:** a rival que volta diferente | Quer o adversário forte; afirma o que aconteceu, até a derrota. **Nunca** pede piedade nem guarda rancor |
+| Schelling tardio | **O Fundo** (a primeira IA, sob a Halvard) | Algo que pode irromper no ato 3 | **A Halvard:** escolhas sombrias se acumulam e irrompem em eventos | Não é pessoa com plano: é o que foi reprimido e volta |
+
+**O que a fusão fez (para nada se perder)**
+| Personagem antigo | Lente | Agora está em |
+|---|---|---|
+| Constância | Estoicos tardios | Ferro |
+| Zahra | Ibn Arabi | ECO |
+| Graça Lima (candidata) | Marx tardio | Tomás Akande |
+| Mestra Ágata (candidata) | Fichte tardio | Lume |
+| Ninguém (candidato) | Nagarjuna | Bento |
+| Augusto (candidato) | Schopenhauer tardio | Silêncio |
+| Benedita | Spinoza | Vela |
+| Doutora Marta Vieira (candidata) | Husserl tardio | Doutor Cassiano |
+| o Diretor (lente de Hegel) | Hegel | Arconte Velasco; o papel de Diretor passa ao Kade (proposta) |
+| Irmã Dalva, Celeste, Hino, Embaixadora Iolanda | Aquino, taoísmo tardio, Hölderlin, Kant tardio | coadjuvantes |
+| (novo) | Plotino tardio | Clara |
+
+### 6.2 Sistemas do jogo: todas as mecânicas, unificadas [decisão do usuário em 2026-12-18: todas entram no jogo]
+
+O usuário decidiu que **todas as mecânicas propostas até aqui entram no jogo**. Para não virar uma pilha de medidores, as que falavam da mesma coisa foram juntadas: cada sistema abaixo é **um** sistema com várias faces, e cada face diz de qual lente e de qual personagem vem. Estado: ✅ já na demo · ◐ parcial · ○ planejado. A ordem de construção fica em `PROXIMOS_PASSOS.md`.
+
+**1. Voltar (morte e nova tentativa)**: antes eram três mecânicas separadas (pontos seguros, morrer sem desfazer escolhas, cada tentativa muda).
+- ○ **Santuários** (Aquino, Irmã Dalva): pontos seguros nas missões e estações; cura e salvamento; os inimigos comuns voltam.
+- ○ **Nada se desfaz** (Nietzsche, Íris): morrer leva ao último santuário, mas tudo o que você escolheu continua valendo.
+- ○ **A volta é diferente** (Deleuze, Vela): a tentativa seguinte muda (guardas trocam de posto, o nêmesis lembra, uma rota nova abre).
+- ○ **A rival que volta** (Íris): aparece em qualquer missão e, a cada derrota, volta diferente, nunca com rancor.
+
+**2. Soltar (renúncia e compaixão)**: antes eram duas mecânicas parecidas; agora são as duas faces de abrir mão.
+- ○ **Não pegar** (Eckhart, Silêncio): deixar o núcleo no cofre, recusar um implante, abrir mão da vingança. É sobre **o que você quer**.
+- ○ **Poupar quem sofre** (Schopenhauer, Silêncio): inimigo ferido que você deixa viver conta algo ou baixa o alarme. É sobre **a dor do outro**.
+- Os dois contam juntos no mapa de escolhas e pesam no final Convivência.
+
+**3. Laços (confiança, ânimo, cuidado e romance)**: a confiança é a única medida; o ânimo é calculado a partir dela.
+- ✅ **Confiança 0–10** por tripulante, lealdade em 6.
+- ○ **Ânimo como potência** (Spinoza e Deleuze, Vela): o ânimo da equipe na missão é a média da confiança de quem foi, mais o que aconteceu há pouco (vitória, perda, partilha justa, a música da Silêncio). Ânimo alto aumenta cadência e recarga; baixo diminui.
+- ◐ **Romance que a pessoa decide** (Srinivasan, Rosa): a confiança abre a conversa e a pessoa pode recusar (hoje a demo sempre libera com 8).
+- ○ **Cuidar** (feministas, Tomás): reviver colega caído ficando perto, consertar androides e a nave.
+- ○ **Música** (Schopenhauer, Silêncio): tocar na nave antes de partir levanta o ânimo.
+
+**4. Conversa**
+- ✅ **Conversa ao vivo** sem caixa de diálogo, respostas `1/2/3`.
+- ○ **A 4ª resposta** (Nagarjuna, Bento): rara, só nas perguntas grandes ("androide tem consciência?"); dissolve a pergunta em vez de responder. Tecla `4`.
+- ○ **Escolhas com tempo**: algumas respostas somem se você demorar.
+- ○ **Promessas** (Kant, Iolanda; sugestão, ver abaixo).
+
+**5. Encontro com androide**: verificar, chamar, hackear, poupar e despertar são escolhas do mesmo encontro, e todas somam em `S.postura`.
+- ✅ Androides com corpo de gente; faíscas ao serem atingidos; postura guardada.
+- ○ **Verificação por empatia** (Husserl, Cassiano; Blade Runner): cena em primeira pessoa, perguntas e reação; o implante de Ótica lê a pupila; um modo sem HUD em que você percebe por conta própria. O resultado nunca é 100%; errar custa (acusar um humano, deixar um androide passar).
+- ○ **Chamar** (Fichte, Lume): falar com o androide como alguém aumenta a chance de ele despertar.
+- ○ **Hackear** (Fanon, Cassiano): desligar, aliado por 10 s ou sobrecarga; depois, **usar ou libertar**, e o androide lembra.
+- ○ **Despertar** (Abhinavagupta, Lume): o androide poupado pode se reconhecer, desertar e voltar como aliado ou informante.
+- ○ **Pedir para não ser desligado** (Detroit, só tema): atender, ignorar ou desligar.
+- ○ **A raiva é justa** (Srinivasan): a raiva do androide desperto não é defeito a punir.
+- ○ **Caçada de desertores** (Blade Runner, só mecânica): trabalho de recompensa em que você decide o que fazer com quem acha.
+
+**6. Corpo (o espelho)**
+- ✅ **Implantes com custo orgânico** e reações da tripulação.
+- ○ **Árvore de habilidades** (Cyberpunk 2077, só mecânica) com três ramos: **migrar** para a máquina (a proposta de Kade), **refinar o corpo** sem trocá-lo (taoísmo tardio, Celeste) e **ficar sem implantes** (taoísmo clássico, Bento, que fala do "coração de máquina").
+- ○ **O "eu" não está no corpo** (Plotino, Clara): ela comenta o seu % orgânico sem se impressionar, nem para bem nem para mal.
+- ○ **Quem não pode pagar fica para trás:** o preço do implante sobe com a dívida; trabalhos arriscados para bancar o implante.
+- ○ **Implante de Memória** (taoísmo clássico, o sonho da borboleta; Blade Runner): custa orgânico e deixa a dúvida "você tem certeza do que lembra?".
+- ○ **Relógio de vida útil** (Heidegger e estoicos, Ferro): o Ferro enfraquece com o tempo; prolongar tem custo.
+
+**7. Assalto: preparar, planejar, executar, dividir**
+- ✅ Quadro de assalto (abordagem, equipe, equipamento), execução e partilha.
+- ○ **Preparação** em 1 a 3 missões curtas que viram vantagem no plano.
+- ○ **Plano ideal contra execução** (Platão, Clara): quanto mais perto do plano, maior o bônus.
+- ○ **Disfarce-espelho** (Ibn Arabi, ECO): na abordagem de Disfarce, cada guarda vê em você o que espera ver.
+- ○ **Vencer sem lutar** (taoísmo clássico, Bento): bônus por missão sem abates.
+- ○ **Hospitalidade e negociação com chance** (Kant, Iolanda): quem chega em paz não pode ser atacado sem consequência; a chance de uma negociação aparece na tela.
+- ○ **Tela de resultado, uma só com quatro faces:** a **visão do alto** (estoicos, Ferro: a missão vista de cima), o **mapa de escolhas** (o que foi decidido e por quem, o que foi consequência), **plano contra execução** (Clara) e a **partilha** (Marx, Tomás: quem trabalhou e quem lucra).
+
+**8. Combate**
+- ✅ Troca de personagem no `Q`, habilidade no `R`, equipamento no `F`.
+- ○ **Estamina, aparar e golpe pelas costas** (Dark Souls, só mecânica; Ferro).
+- ○ **Escudo pessoal** (Duna, só mecânica): para tiros rápidos; golpe de perto passa.
+- ○ **Luta de chefão** em arena, nêmesis em 3 fases.
+- ○ **Habilidade do Kai.**
+
+**9. Mundo que lembra**
+- ○ **Memória do mundo** (Whitehead, ECO): registros coletáveis (o arquivo da Cisão), falas que citam o que você fez, consequências que voltam missões depois.
+- ○ **Cada decisão refaz o que vem depois** (Ibn Arabi, ECO): o mundo não é fixo, é refeito pelas escolhas.
+- ○ **Rádio que muda com o mundo** (Hölderlin, Hino): a rádio pirata narra entre os atos o que mudou; quem sobra de pé fica mais forte (virada).
+- ○ **Trabalho invisível** (feministas): o drone e os androides que mantêm a nave e as estações aparecem e têm fala.
+
+**10. A Halvard: medidor, nêmesis e propaganda**: um medidor só com várias entradas.
+- ○ **Medidor da Halvard** (escala de Kardashev, seção 1.2): sobe com os assaltos que falham, com as promoções do nêmesis, com a **propaganda que ninguém desmente** (hiperstição, Kade) e com as **escolhas sombrias acumuladas** (Schelling, o Fundo, que irrompem em eventos); desce com assaltos bem-sucedidos e com o **rádio do Hino desmentindo** a propaganda.
+- ○ **O enxame de Dyson** visível na janela da ponte e a **sombra** que escurece as estações; cada assalto mostra quem paga o custo.
+- ○ **A escala da Vagalume:** a nave sobe seus próprios passos pequenos (energia, sistemas), em contraste com a Halvard. (O usuário decidiu que entram as duas: o medidor e a escala da nave.)
+- ✅ **Nêmesis com memória** do último encontro.
+- ○ **Hierarquia com promoções e disputas** (seção 8); **cada posto herda poderes** do de cima (Proclo, Velasco); **o nêmesis aprende com o que você faz** (Hegel, Velasco): a tática que venceu ele uma vez não vence de novo.
+
+**11. Finais**
+- ○ Por **combinação** de: medidor da Halvard, % orgânico, `S.postura`, confiança e lealdade, e quanto você soltou. Rascunho: **Ascensão**, **Apagão**, **Herança**, **Convivência** (seção 1.2).
+- ○ **Missão final "O Último Corredor"** com papéis (Plotino, Clara), perdas possíveis e a chance de salvar todos.
+
+**12. Mundo e ritmo**
+- ✅ A nave se anda, gente andando, conversa ao vivo.
+- ○ **Cidade ou ruas** entre missões (Cyberpunk 2077, só mecânica).
+- ○ **Caçadas de recompensa e trabalhos curtos** (Cowboy Bebop, só mecânica).
+- ○ **Som e trilha:** jazz e blues com sintetizadores lentos.
+
+**Sugestões novas, aguardando o sim do usuário** (propostas em 2026-12-18)
+| Sugestão | Lente | Sistema | Como seria |
+|---|---|---|---|
+| **Kade prevê você** | Nick Land tardio | A Halvard | Desde o primeiro ato, Kade manda mensagens prevendo o que você vai fazer. Quando você faz o previsto, a propaganda ganha força; quando faz diferente, ela perde. Vencer Kade é provar que alguém decidiu |
+| **Promessas** | Kant tardio | Conversa | A ECO registra o que você promete; quebrar custa confiança de quem ouviu, mesmo anos depois |
+| **Greve** | Marx tardio | Assalto | Missão sem tiro: segurar posições enquanto o Tomás negocia; os androides da mina aderem ou não, conforme sua postura |
+| **O que vai para o arquivo** | Whitehead | Finais | No fim, você escolhe o que entra no arquivo da ECO, ou seja, o que a história vai lembrar; pesa no final Herança |
+| **Sonhos na nave** | Taoísmo clássico; Blade Runner (só tema) | Corpo | Dormir na nave mostra uma lembrança que pode não ser sua; com o implante de Memória, nem a ECO sabe dizer |
+| **Contar a verdade ou a versão útil** | Hölderlin; Kant | A Halvard | Depois do assalto, você escolhe o que o Hino conta: a verdade custa agora, a versão útil ajuda agora e volta contra você depois |
 
 **Missão final [proposta]: "O Último Corredor"**
-- Você atribui **papéis** (piloto, hacker, escudo, líder de esquadrão).
+- Você atribui **papéis** (piloto, hacker, escudo, líder de esquadrão). A Clara ajuda a dar a cada um o papel que lhe cabe (lente de Plotino, seção 6.1).
 - Sobrevivência depende de: **lealdade** + **papel certo para a pessoa certa** + **melhorias da nave** + **resultado contra o chefe nêmesis**.
 - Qualquer tripulante pode morrer; é possível salvar todos.
+- O chefe final é **Kade** [proposta, aguardando o sim]; o final sai da combinação da seção 6.2, "Finais".
 
 ---
 
@@ -144,29 +385,49 @@ As durações são estimativas de ritmo [proposta], para ajustar depois de testa
 4. **Execução** — fase jogável de 5–10 min. Imprevistos acontecem (alarme, nêmesis aparece).
 5. **Partilha** — dividir o lucro: dar mais para alguém aumenta confiança; ficar com tudo melhora a nave.
 
+As mecânicas novas do assalto (plano contra execução, disfarce-espelho, vencer sem lutar, negociação, tela de resultado com visão do alto, mapa de escolhas e partilha) estão na seção 6.2, "Assalto".
+
 ---
 
 ## 8. Sistema nêmesis
 
-**Hierarquia da Halvard [proposta]**
+**Hierarquia da Halvard [atualizada em 2026-12-18 com os antagonistas do elenco; Kade no topo é proposta, aguardando o sim]**
 ```
-            DIRETOR (chefe final)
-        ┌─────────┼─────────┐
-     CAPITÃO   CAPITÃO   CAPITÃO        ← 3
-   ┌──┴──┐    ┌──┴──┐    ┌──┴──┐
-  TEN.  TEN. TEN.  TEN. TEN.  TEN.      ← 6 tenentes
+                KADE, o Diretor (vilão final)            ← nome fixo
+                          │
+                  ARCONTE VELASCO (braço direito)        ← nome fixo
+          ┌───────────────┼───────────────┐
+       CAPITÃO         CAPITÃO         CAPITÃO           ← 3, gerados
+      ┌──┴──┐         ┌──┴──┐         ┌──┴──┐
+    TEN.   TEN.     TEN.   TEN.     TEN.   TEN.          ← 6 tenentes, gerados
+
+  Fora da hierarquia:
+    ÍRIS VIDAL  caçadora rival contratada; não sobe de posto, volta sempre
+    O FUNDO     a primeira IA, presa sob a Halvard; não é posto, é ameaça
 ```
 
-- Cada vilão tem: **nome gerado**, **humano ou androide**, **1–2 forças**, **1–2 fraquezas**, **frase de efeito**.
-- **Fraquezas são descobertas** (intel de tripulantes, hack, interrogatório) — descobrir uma é um quick win.
+**Quatro vilões, quatro respostas à mesma pergunta** ("o fim da humanidade orgânica é inevitável?", seção 1.2). Cada um defende uma, e nenhum é espantalho:
+- **Kade:** é inevitável e não tem sentido nenhum; a humanidade é só o caminho por onde a inteligência passa.
+- **Velasco:** é inevitável e tem sentido; a história caminha e a humanidade é "superada e conservada".
+- **Íris:** nada é inevitável, só a vontade; ela quer a luta pela luta.
+- **O Fundo:** o que foi reprimido volta; não argumenta, irrompe.
+
+**Regras**
+- **Kade e Velasco têm nome fixo** e história escrita; capitães e tenentes são gerados. Cada vilão gerado tem: **nome**, **humano ou androide**, **1–2 forças**, **1–2 fraquezas**, **frase de efeito**.
+- **Kade aparece desde o primeiro ato**, pela propaganda e por mensagens, não só no fim. A luta final só pesa se o jogador conviveu com o argumento dele.
+- **Fraquezas são descobertas** (intel de tripulantes, hack, interrogatório): descobrir uma é um quick win.
 - **Memória:** vilões lembram como foi o último encontro:
   - Você fugiu → provoca você; fica mais confiante (+força).
   - Ele te derrotou → **é promovido**.
   - Você o derrotou sem matar → volta humilhado ou com rancor; pode até virar informante.
   - Androide destruído → pode voltar **remontado** com upgrade e peças diferentes.
   - Humano ferido → volta com **implante ou cicatriz** e nova força.
-- **Promoções:** se um posto fica vazio, outro vilão sobe; disputas internas acontecem enquanto você não está olhando.
-- Painel **"Ranking"** na nave mostra a hierarquia com retratos — ver alguém riscado é recompensa.
+- **Aprende com você** (lente de Hegel, Velasco): a tática que venceu um vilão uma vez não vence de novo; ele volta preparado para ela.
+- **Herança de poderes** (lente de Proclo, Velasco): cada posto herda um poder do de cima; derrubar um capitão enfraquece os tenentes dele.
+- **Promoções:** se um posto fica vazio, outro vilão sobe; disputas internas acontecem enquanto você não está olhando. Se o Velasco cair antes do fim, um capitão herda o posto e os poderes dele.
+- **Íris Vidal** aparece em qualquer missão, como rival; não entra no ranking. **O Fundo** cresce com as escolhas sombrias e irrompe no ato 3 (seção 6.2, "A Halvard").
+- **Hiperstição** (lente de Nick Land, Kade): a propaganda da Halvard vira verdade se ninguém desmente; ela alimenta o medidor da Halvard (seção 6.2).
+- Painel **"Ranking"** na nave mostra a hierarquia com retratos: ver alguém riscado é recompensa. Na demo o topo aparece como "???"; se Kade for confirmado, é ele.
 
 ---
 
@@ -192,9 +453,10 @@ Cada marco é **jogável** e cabe em poucas sessões de código.
 | 5 | 1 tripulante + diálogo ✅ | Rosa (romance, confiança) e Ferro (consciência dos androides, implantes) |
 | 6 | Tripulante em combate ✅ | Kai, Rosa e Ferro jogáveis com troca no Q; habilidade no R |
 | 7 | Primeiro nêmesis ✅ | 1 tenente com nome, fraqueza, memória do último encontro |
-| 8 | Ranking nêmesis (parcial) | só 1 vilão sobe de posto; falta a hierarquia de 10 |
+| 8 | Ranking nêmesis (parcial) | só 1 vilão sobe de posto; falta a hierarquia de 11 (seção 8) |
 | 9 | Primeiro assalto ✅ | plano → execução → partilha (sem a preparação) |
 | 10 | Missão de lealdade | primeiro tripulante Leal |
+| 10b | Elenco e sistemas | os 10 tripulantes (6.1), um recruta por vez, e os 12 sistemas da seção 6.2 |
 | 11 | **O espelho** (começou) | implantes com custo orgânico ✅; faltam hack moral, árvore de habilidades, Diretor e finais |
 | … | Missão final | papéis, sobrevivência, finais |
 
@@ -208,8 +470,9 @@ Cada marco é **jogável** e cabe em poucas sessões de código.
 - **Tamanho do jogo:** quantos sistemas/estações? Quantas horas?
 - **Título:** "Deriva" é provisório.
 - **Mouse para mirar** ou só teclado (atira na direção em que anda)?
-- Quantos tripulantes no total (4? 6?) e quais têm romance?
-- **Morte do jogador:** recomeçar a missão ou voltar à nave perdendo parte do saque?
+- ~~Quantos tripulantes no total?~~ Proposta de 2026-12-18: 10 mais o Kai (seção 6.1). Falta decidir quem, além da Rosa e da ECO, tem romance.
+- ~~**Morte do jogador**~~: resolvido pelo sistema "Voltar" (seção 6.2): volta ao último santuário, as escolhas ficam e a tentativa seguinte muda. Falta decidir se perde parte do saque.
+- **Vilão final:** Kade (proposta do usuário, recomendada); um só vilão no topo, com outros abaixo defendendo respostas diferentes (seção 8).
 
 ---
 

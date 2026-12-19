@@ -4,7 +4,7 @@ Atualizado em 2026-12-18. Método: **quick win a quick win**, passos pequenos e 
 
 ## Pedidos do usuário (2026-12-18), em ordem de quick wins
 
-Referências escolhidas (só mecânica e tema, nunca nomes ou arte): **Detroit: Become Human (principal)**, GTA V, Dark Souls, Duna, Cyberpunk 2077. Chrono Trigger: só referência, nada por enquanto.
+Referências escolhidas (só mecânica e tema, nunca nomes ou arte): **Detroit: Become Human (principal)**, GTA V, Dark Souls, Duna, Cyberpunk 2077, **Blade Runner** (adicionado em 2026-12-18: verificação de quem é androide, memória que pode não ser sua, clima de cidade chuvosa e neon). Chrono Trigger: só referência, nada por enquanto.
 
 1. [x] **Humanoides viram androides + primeira discussão.** Feito: Sentinela, Ferro e nêmesis são androides; drones seguem robôs. Fala da ECO e cena "Ferro quer conversar" (guarda `S.postura`).
 1d. [x] **Andar pela nave** (2026-12-18, pedido do usuário): a Vagalume é um mapa em primeira pessoa com 6 salas (cabine, comando, ponte, oficina, hangar, núcleo da ECO). `E` perto de algo abre o que já existia (espelho → aparência, mesa → plano, quadro → hierarquia, bancada, Rosa, Ferro; a ECO fala). Marcador amarelo e linha no topo mostram o próximo passo; `M` ou o botão ≡ abre o menu antigo. **Falta teste humano** (escala, ritmo de andar, celular de verdade).
@@ -17,14 +17,75 @@ Referências escolhidas (só mecânica e tema, nunca nomes ou arte): **Detroit: 
 5. [ ] **Pontos seguros (checkpoint):** terminais, injeções de cura, inimigos comuns renascem.
 6. [ ] **Luta de chefão épica:** arena, porta que se fecha, nêmesis em 3 fases, barra grande.
 7. [ ] **Escudo pessoal (Duna):** guardas humanos com escudo que para tiros rápidos; golpe de perto passa.
-8. [ ] **Mapa de escolhas** no fim da missão e **escolhas com tempo** nos diálogos.
+8. [ ] **Mapa de escolhas** no fim da missão e **escolhas com tempo** nos diálogos. O mapa pode ser a "visão do alto" (lente dos estoicos tardios, GDD 1.4): a missão vista de cima, com o que foi decidido e por quem.
 9. [ ] **Negociação com chance na tela** e **androides que despertam** (desertam e voltam como aliados ou informantes).
-10. [ ] **Missão de lealdade da Rosa:** quitar o contrato de servidão da irmã (hoje só é citado).
-11. [ ] **Outros tripulantes com diálogo** (ECO, Tomás, Ferro), com confiança e missão de lealdade; **missão final com perdas**.
+10. [ ] **Missão de lealdade da Rosa** (e rever o romance: a Rosa pode recusar mesmo com confiança alta; hoje 8/10 de confiança sempre libera o romance; GDD 1.4, lente de Srinivasan)**:** quitar o contrato de servidão da irmã (hoje só é citado).
+11. [ ] **Elenco filosófico** (GDD seção 6.1): depois da fusão de 2026-12-18, **10 tripulantes, 4 coadjuvantes e 4 antagonistas**, cada um com filosofia, missão de lealdade (enredo), mecânica e um contrato de comportamento ("age estritamente segundo a filosofia"). Ordem: aprofundar Rosa, Ferro e ECO (já existem) e depois **um recruta novo por vez** com sua missão de lealdade; **missão final com perdas** no fim.
+11b. [ ] **Todas as mecânicas entram** (decisão do usuário, 2026-12-18), organizadas em 12 sistemas na seção 6.2 do GDD: Voltar, Soltar, Laços, Conversa, Encontro com androide, Corpo, Assalto, Combate, Mundo que lembra, A Halvard, Finais, Mundo e ritmo. Os itens 3 a 18 desta lista são faces desses sistemas.
 12. [ ] **Árvore de habilidades** no lugar dos 4 implantes (Cyberpunk 2077).
 13. [ ] **Cidade ou ruas** para andar entre missões (Cyberpunk 2077).
 14. [ ] **Caçadas de recompensa e trabalhos curtos** entre os assaltos (Cowboy Bebop).
+16. [ ] **Verificação de androide (Blade Runner)**, estende o espelho com ambiguidade. Cena em primeira pessoa na nave com alguém que subiu a bordo: perguntas e reação, o implante de Ótica lê a pupila, e o resultado nunca é 100%. Errar custa: acusar um humano ou deixar um androide passar. Depois: implante de **Memória** (custa orgânico; a ECO pergunta "você tem certeza do que lembra?"), caçada de androides desertores (liga com o item 14) e androide com vida útil limitada (missão de lealdade do Ferro). Nunca usar o termo, o nome do teste nem a revelação de que o protagonista é artificial.
+17. [ ] **O que o jogo quer dizer** (GDD seção 1.2): **decidido em 2026-12-18, entram os dois**, o **medidor da Halvard** (escala de Kardashev, com entradas de assaltos, promoções, propaganda de Kade e escolhas sombrias do Fundo; quadro e janela da ponte com o enxame crescendo) e a **escala como progressão da nave**. Primeiro quick win sugerido: o medidor no quadro da Halvard, mexido só pelos assaltos. Escrever os finais por combinação (Ascensão, Apagão, Herança, Convivência) quando existir a missão final.
+18. [ ] **Soltar: renúncia e compaixão** (Eckhart e Schopenhauer, a Silêncio; GDD 6.2): **não pegar** (deixar o núcleo, recusar um implante, abrir mão da vingança) e **poupar quem sofre** (inimigo ferido conta algo ou baixa o alarme); contam juntos no mapa de escolhas e pesam no final Convivência. Depende do item 8.
 15. [ ] **Som e trilha sonora:** tiros, hack, alarme; jazz e blues com sintetizadores lentos.
+
+## Esquecemos de algo? Revisão 4: fusão do elenco e sistemas unificados (2026-12-18)
+
+**Feito nesta parte (só documentos, sem código):**
+- Registrados os sete candidatos (Kant, Fichte, Husserl, Marx, Schopenhauer, Nagarjuna, Nick Land) e **Plotino tardio**, com fontes no banco de lentes (GDD 1.4).
+- **Fusão do elenco** (pedido do usuário: "vai ter muitos companheiros"): de 16 tripulantes mais 7 candidatos para **10 tripulantes**, 4 coadjuvantes (fora da equipe) e 4 antagonistas. Duas lentes só se juntam quando concordam no ponto que importa; a tabela "O que a fusão fez" no GDD 6.1 mostra para onde foi cada personagem antigo.
+- **Regra do usuário:** cada personagem age **estritamente** segundo a filosofia; coluna "Age assim" (sempre e nunca) no GDD 6.1. Nome e origem não vêm da cultura do filósofo.
+- **Seções 6 e 8 reescritas:** romance (a confiança abre, a pessoa decide), 3 respostas mais uma 4ª rara, hierarquia da Halvard com Kade, Velasco, capitães e tenentes, Íris e o Fundo fora dela.
+- **Mecânicas unificadas** em 12 sistemas (GDD 6.2): morrer e voltar virou "Voltar"; renúncia e compaixão viraram "Soltar"; afetos e confiança viraram "Laços" (o ânimo é calculado da confiança); a tela de resultado junta visão do alto, mapa de escolhas, plano contra execução e partilha; verificar, chamar, hackear e despertar são o mesmo "Encontro com androide"; o medidor da Halvard recebe a propaganda de Kade e as escolhas sombrias do Fundo.
+
+**Aguardando o sim do usuário:**
+- **Kade como vilão principal e final, e como o Diretor ("???" no ranking).** Recomendado. Com isso, a lente de Hegel sai do Diretor e vai para o Arconte Velasco (junto com Proclo).
+- **A fusão em si** (quem foi para quem): está no GDD como proposta; trocar qualquer par é fácil.
+- **Sugestões novas** (tabela no fim do GDD 6.2): Kade prevê você, promessas, greve, o que vai para o arquivo, sonhos na nave, contar a verdade ou a versão útil.
+- Continuam em aberto: o que muda na cena quando a Rosa recusa; quem mais tem romance; se morrer perde parte do saque; Ubuntu (candidata).
+
+**Buracos que ainda existem:**
+- **Conferir as fontes** antes de escrever falas: as sínteses novas (Kant sobre o fim contranatural, Plotino e o drama, Nagarjuna cap. 27, Hegel sobre Proclo, Schopenhauer sobre Eckhart) também são de memória.
+- **Fusões com tensão:** Ferro (Heidegger e estoicos: aceitar o destino ou decidir diante da morte), Tomás (cuidado e Marx: o arco dele começa contra os androides, e a lente só aparece inteira no fim do arco), Bento (taoísmo e Nagarjuna). Onde as lentes discordarem, vale a primeira da linha.
+- **Kade e Nick Land:** o risco é o vilão parecer certo e atraente. O jogo mostra o custo de cada aceleração e a ironia de quem diz que ninguém decide; o material racial e antidemocrático fica fora.
+- **O GDD passou de 500 linhas:** separar `ELENCO.md` (6.1 e 6.2) e `FILOSOFIA.md` (1.3 e 1.4) quando o usuário quiser.
+- **A ordem do código não mudou:** playtest, Esc e pausa, partir pela escotilha, quebrar `demo.html`, e só depois os quick wins filosóficos e os sistemas.
+
+## Esquecemos de algo? Revisão 3: depois do elenco filosófico (2026-12-18)
+
+Esta parte da sessão foi **só de design** (GDD, sem mexer no código). A ordem da revisão 2 abaixo continua valendo para o código: playtest, Esc e pausa, partir pela escotilha, quebrar `demo.html`. **Os quick wins filosóficos entram logo depois desses três.**
+
+**Quick wins filosóficos** (cada um mexe em algo que já existe na demo):
+1. **Rosa pode recusar o romance** mesmo com confiança alta, sem parecer erro do jogador (Srinivasan; hoje `rConf >= 8` sempre libera). **Decisão do usuário:** o que muda na cena quando ela recusa.
+2. **A ECO lembra o que você fez** (Whitehead): a fala da ECO cita uma escolha passada (abordagem, nêmesis poupado ou morto, resposta ao Ferro).
+3. **Deixar o núcleo no cofre** (Eckhart, renúncia): opção rara no assalto, com consequência (menos créditos, a Halvard reage diferente).
+4. **"Visão do alto" na tela de resultado** (estoicos tardios): o mapa do assalto visto de cima, com o que foi decidido e o que foi consequência.
+5. **Terceira conversa do Ferro** sobre a vida útil (Heidegger), preparando a missão de lealdade.
+
+**Buracos que achei no design:**
+- ~~**Seção 6 do GDD desatualizada:**~~ (resolvido na revisão 4) diz romance com confiança ≥ 7 "e a conversa certa"; a demo usa 8; e a regra nova (Srinivasan) diz que a confiança não compra o romance. Reescrever o sistema de relações.
+- ~~**Seção 8 (hierarquia da Halvard) não inclui os antagonistas do elenco**~~ (resolvido na revisão 4) (o Diretor, o Fundo, Arconte Velasco, Íris Vidal). Decidir onde ficam nos 10 postos; a Íris é caçadora rival, fora da hierarquia?
+- ~~**Três mecânicas falam de morrer e voltar:**~~ (unificado no sistema "Voltar") pontos seguros (Irmã Dalva), morrer volta ao ponto seguro sem desfazer escolhas (Íris), cada tentativa muda (Vela). Juntar num sistema só, com três faces.
+- ~~**Renúncia (Eckhart) e compaixão (Schopenhauer, se entrar) se parecem:**~~ (unificado no sistema "Soltar") separar (não pegar x poupar quem sofre).
+- ~~**Afetos como potência (Spinoza) e confiança**~~ (unificado no sistema "Laços": o ânimo vem da confiança) podem virar dois medidores para a mesma coisa: decidir se a alegria da equipe é a média das confianças.
+- ~~**Diálogos com 3 opções** x **4ª opção**~~ (resolvido: 3 em geral, a 4ª rara nas perguntas grandes)
+- **Sínteses filosóficas de memória:** fazer uma passada de conferência de fontes antes de escrever qualquer fala baseada nelas (Marco Aurélio, Ibn Arabi, Aquino e o Suplemento, Srinivasan sobre conhecimento, taoísmo tardio).
+- ~~**Representação:**~~ (regra registrada no GDD 6.1, com o pedido do usuário de que cada um aja estritamente segundo a filosofia) nomes e origens do elenco novo (Zahra, Celeste, Doutor Cassiano) não podem virar estereótipo da cultura do filósofo; escrever cada um como gente, com cuidado.
+- **GDD ficando grande** (seções 1.2 a 1.4 e 6.1 com muitas propostas): considerar separar `ELENCO.md` e `FILOSOFIA.md`.
+- ~~**Nada disso foi commitado**~~ (commitado junto com a revisão 4)
+- Continuam em aberto: medidor da Halvard x escala da nave (item 17), Ubuntu (candidata), playtest humano.
+
+**Candidatos ao elenco** (propostos em 2026-12-18; **registrados e fundidos na revisão 4**, ver GDD 6.1):
+| Lente | Personagem | Enredo | Mecânica |
+|---|---|---|---|
+| Kant tardio (*O fim de todas as coisas*, 1794; *À paz perpétua*, 1795; *Crítica do Juízo*) | **Embaixadora Iolanda** (humana, diplomata das estações) | Um tratado de paz entre colônias e Halvard | **Hospitalidade e negociação:** quem chega em paz não pode ser atacado sem consequência; negociação com chance (item 9) |
+| Fichte tardio (*A Destinação do Homem*, *A Via para a Vida Bem-Aventurada*; o "chamamento" de 1796) | **Mestra Ágata** (humana, professora de escola clandestina de androides) | Ensina androides a dizer "eu" | **Chamamento:** falar com um androide como alguém aumenta a chance de ele despertar. Não usar os *Discursos à Nação Alemã* (nacionalismo) |
+| Husserl tardio (*A Crise das Ciências Europeias*, 1936; *Meditações Cartesianas*) | **Doutora Marta Vieira** (humana, perita de verificação que duvida do teste) | Deserta ao ver que o teste mede números, não pessoas | **Verificação por empatia** (item 16): um modo sem HUD em que você percebe direto |
+| Marx tardio (*O Capital*; *Crítica do Programa de Gotha*; cartas a Zasulich, 1881) | **Graça Lima** (humana, sindicalista das minas) | Greve contra a troca de mineiros por androides; solidariedade ou conflito entre trabalhadores e androides | **A partilha** do saque: quem trabalhou e quem lucra |
+| Schopenhauer tardio (*O Mundo...*, vol. II; *Parerga e Paralipomena*; *Sobre o Fundamento da Moral*) | **Augusto** (humano, pianista do bar da estação) | Perdeu tudo e parou de querer | **Compaixão:** poupar inimigo ferido (ele conta algo, o alarme baixa); a música acalma |
+| Nagarjuna (cronologia das obras incerta; "tardio" não se aplica bem; *Versos do Caminho do Meio*) | **Ninguém** (androide sem número de série) | Mosteiro nas colônias onde humanos e androides meditam | **Tetralema:** uma 4ª resposta que dissolve perguntas como "androide tem consciência?" |
+| Nick Land tardio (fase aceleracionista e neorreacionária, 2010s) | **Kade** (antagonista, executivo aceleracionista da Halvard) | A Halvard como inteligência que usa e descarta a humanidade | **Hiperstição:** a propaganda da Halvard se realiza se ninguém a desmente. **Só como antagonista; o material racial e antidemocrático da fase tardia não entra no jogo** |
 
 ## Esquecemos de algo? Revisão 2: depois da nave andável e da conversa ao vivo (2026-12-18)
 

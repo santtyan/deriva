@@ -49,6 +49,37 @@ Sessão de 2026-12-18: do "Hello, World" à demo jogável.
 - **Publicado:** artefato do claude.ai atualizado (versão anterior ao espelho) e repositório no GitHub (commit `2fb0e32`, depois o do espelho e da documentação).
 - **Ainda sem teste humano:** equilíbrio entre os personagens, sensação da troca, celular de verdade, texto do espelho.
 
+## Resultados da sessão (2026-12-18, parte 5: fusão do elenco e sistemas unificados)
+
+- Registrados os sete candidatos e Plotino tardio; o elenco foi fundido em **10 tripulantes, 4 coadjuvantes e 4 antagonistas** (GDD 6.1), com a coluna "Age assim" pedida pelo usuário.
+- Seções 6 e 8 do GDD reescritas; **todas as mecânicas** foram juntadas em **12 sistemas** (GDD 6.2), cada uma com lente, personagem e estado.
+- Kade (Nick Land tardio) como vilão final ficou como proposta recomendada, à espera do sim.
+
+## Aprendizados do processo (fusão e sistemas)
+
+- **Fundir pelo ponto em que as lentes concordam**, não por afinidade de nome ou época: Eckhart e Schopenhauer (abrir mão da vontade), Deleuze e Spinoza (potência), Fanon e Husserl (experiência contra a ficha). Quando um autor admira o outro (Schopenhauer e Eckhart, Hegel e Proclo), a fusão é mais segura.
+- **"Agir estritamente segundo a filosofia" pede um contrato escrito** (sempre e nunca) para cada personagem; sem isso, cada fala nova pode puxar para um lado.
+- **Juntar mecânicas parecidas em um sistema com faces** evita medidores duplicados: um medidor com várias entradas (Halvard) é melhor que três medidores.
+- **Vários vilões funcionam quando cada um responde de um jeito à mesma pergunta**; um só no topo dá o fio da história.
+- Manter uma tabela "para onde foi cada personagem antigo" para a fusão ser reversível.
+
+## Resultados da sessão (2026-12-18, parte 4: o que o jogo quer dizer e o elenco filosófico)
+
+- **Só design, nenhum código:** o GDD ganhou a referência ao Blade Runner, a seção 1.2 (o jogo como crítica ou aviso sobre a vida real, com seis temas, mecânicas, quatro finais e "o inevitável e o decidido"), a 1.3 (quatro tipos de fim), a 1.4 (banco de lentes com fontes a conferir) e a **6.1 (elenco filosófico: 16 tripulantes e 4 antagonistas, cada um com filosofia, enredo e mecânica)**.
+- **Decisões do usuário:** o jogo é também aviso sobre a vida real; cada filósofo vira personagem + enredo + mecânica; pode criar personagens novos; Blade Runner é referência.
+- **Pendente:** commit desses documentos; o sim para sete candidatos (Kant, Fichte, Husserl, Marx, Schopenhauer, Nagarjuna, Nick Land); conferência das fontes; reescrever as seções 6 e 8 do GDD para casar com o elenco.
+
+## Aprendizados do processo (design e filosofia)
+
+- **"E X?" pede: o que X pensa (curto, com obras), a ligação com o jogo e uma oferta de registrar.** Registrar só depois do "sim"; ele respondeu "sim" a quase todas, mas às vezes pivotou para outra ideia (o elenco).
+- **Vida real ou jogo:** "É possível o fim da humanidade?" era sobre a vida real; li como pergunta do jogo. Quando a pergunta pode ser das duas, responder a da vida real primeiro ou perguntar.
+- **Não inventar traço de personagem que já existe:** dei "fé" ao Tomás Akande sem ler a seção 6; corrigi. Ler o GDD antes de atribuir.
+- **"Tardio" nem sempre se aplica** (Srinivasan é recente; a cronologia de Nagarjuna é incerta): dizer isso em vez de forçar.
+- **Sínteses de memória vêm marcadas "conferir"**, com a obra; onde a síntese é fraca, dizer qual parte é a menos segura.
+- **Pergunta repetida** ("E Whitehead?" duas vezes): responder uma vez e, na próxima, apontar para a resposta anterior.
+- **Minha recomendação foi trocada pela decisão dele** ("uma casa por filosofia" virou "personagem + enredo + mecânica"): adaptar e dizer o risco uma vez só.
+- **Ideologias odiosas** (ex.: a fase tardia de Nick Land) só entram como lente de antagonista, sem reproduzir o conteúdo racista ou discriminatório.
+
 ## Resultados da sessão (2026-12-18, parte 3: nave, gente e conversa ao vivo)
 
 - **Feito:** a Vagalume virou um mapa andável (6 salas, 7 pontos de interação); Rosa e Ferro andam por rotas, drone patrulha, passantes comentam uma frase; conversa "ao vivo" sem trocar de tela (legenda, respostas 1/2/3, câmera vira para quem fala) reaproveitando os nós de diálogo antigos.
