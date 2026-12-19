@@ -170,7 +170,7 @@ Cada entrada diz o que a corrente pensa sobre o "fim", como usar no jogo e **o q
 
 ### 2.1 Enredo: peças escolhidas pelo usuário [2026-12-18]
 
-A **espinha em atos ainda não está escrita** (falta: o que dá a partida, o que o Caio quer, o plano do Crasso, o segredo do arquivo da Cisão, o que é o Último Corredor). Estas são as peças que o usuário escolheu para ela, tiradas de **Attack on Titan** e **Game of Thrones** (só estrutura e tema).
+A **espinha em atos ainda não está escrita** (falta: o que dá a partida ao primeiro assalto, o plano do Crasso, o segredo do arquivo da Cisão, o que é o Último Corredor). Estas são as peças que o usuário escolheu para ela, tiradas de **Attack on Titan** e **Game of Thrones** (só estrutura e tema).
 
 | Ideia (origem) | Como fica em Deriva | O que resolve |
 |---|---|---|
@@ -186,6 +186,33 @@ A **espinha em atos ainda não está escrita** (falta: o que dá a partida, o qu
 **Não copiar:** gigantes, muralhas como símbolo central, nomes de casas, tronos, dragões, frases conhecidas, cenas específicas (a traição na reunião de paz é um mecanismo, não a cena da obra) e a trama de extermínio do final de Attack on Titan. **Sem alegoria étnica:** a fronteira em Deriva é humano, androide e IA, nunca etnia. **Lição dos dois finais, que dividiram o público:** o fim precisa crescer do que foi plantado e das escolhas do jogador.
 
 **Propostas que ficaram de fora por enquanto** (Attack on Titan; o usuário pode pedir depois): o arquivo da Cisão como o segredo que reescreve o mundo no meio do jogo; as previsões do Crasso como "liberdade contra destino"; o que o Caio quer começando como liberdade (o final em que ele vira outro Crasso **entrou** como o final "O Trono", seção 6.4, em 2026-12-19); memória herdada; o ciclo de ódio passado adiante.
+
+### 2.2 Prólogo: "A sombra sobre Cápua-4" [decisão do usuário em 2026-12-19]
+
+**A ideia (do usuário):** o jogo começa na **infância do Caio**, e o jogador só ganha o controle num evento de **ser-para-a-morte** (Heidegger, *Ser e Tempo*, 1927: antes, a pessoa vive no "a gente", faz o que se faz; diante da morte que é só dela, cai na angústia e passa a responder por si). **A mecânica é a lente:** sem controle enquanto ele vive pelos outros, com controle a partir da angústia.
+
+**O evento escolhido pelo usuário: o apagão de Cápua-4.**
+1. **Lançado (sem controle, uns 2 minutos).** O Caio, com uns 9 anos, na estação Cápua-4. Você só olha. Os adultos falam no "a gente" ("a gente paga a taxa de ar e não reclama"); o rádio anuncia o novo contrato de energia da Vigília.
+2. **O evento.** A sombra do enxame passa e a estação apaga; a ala do Caio se fecha sozinha e o ar começa a acabar. As vozes dos adultos somem e aparece o primeiro elemento de interface, a contagem do ar. **Aqui você ganha o controle.** Sem violência explícita: o peso vem do silêncio e do frio.
+3. **O nome riscado na parede** (decisão do usuário): o primeiro ato só dele é riscar o próprio nome na parede da ala. **É aqui que o jogador escolhe o nome do Caio**; o espelho da Vagalume, 20 anos depois, escolhe só a aparência do adulto.
+4. **A primeira escolha** (ninguém morre por causa dela, mas fica registrada para o motor de reações):
+   - **Abrir a escotilha e ir sozinho para o escuro** (liberdade como não depender de ninguém);
+   - **Ficar com a vizinha idosa e esperar** (esperar como resposta, Heidegger tardio e Bento);
+   - **Levar junto uma criança menor, ou um drone de manutenção que parou** (cuidar de alguém).
+   A pergunta **"Faria tudo de novo?"** aparece pela primeira vez aqui.
+5. **A conta.** A Vigília cobra o resgate e o ar da família, que fica endividada. **Nasce o que o Caio quer: nunca mais dever nada a ninguém.** Corte para 20 anos depois, no espelho da Vagalume.
+
+**O que isso resolve e com o que liga**
+- **O que o Caio quer** (antes pendente na espinha): não dever nada a ninguém. Já traz o risco do final **"O Trono"** (seção 6.4): quem nunca quer dever nada pode acabar dono de tudo.
+- **O círculo de Cápua-4:** o jogo começa com as luzes de Cápua-4 apagando; o epílogo da Convivência tem "as luzes de Cápua-4 voltam", e o bilhão de anos volta ao mesmo enquadramento.
+- **O espelho com o Ferro:** o Caio humano encara a morte na infância; o Ferro androide encara a dele adulto, pelo relógio de vida útil, e os dois podem terminar em **habitar**.
+- **O enxame vira pessoal:** a sombra que você combate no fim é a que apagou a sua infância.
+
+**Cuidados**
+- O **Caio continua sem lente fixa**: o ser-para-a-morte é o evento que o põe no mundo, não a filosofia dele.
+- É o **Heidegger da fase inicial** (*Ser e Tempo*), não o tardio já usado no GDD; do autor fica só o conceito (regra das ideologias odiosas, seção 1.4).
+- **Criança em perigo:** perigo, frio e medo; **nenhuma morte de criança mostrada, nenhum ferimento explícito**.
+- **Demo:** prólogo curto; dá para fazer como um quarto escuro no motor de raycasting que já existe (próximos passos).
 
 ---
 
@@ -278,7 +305,7 @@ Cada filosofia ou movimento vive num **personagem**: a **missão de lealdade (ou
 - **Gente primeiro.** Nenhum filósofo é citado dentro do jogo e nenhum termo técnico vai para os diálogos (seção 1.3).
 - **Fusão:** quando duas lentes concordam no ponto que importa para o jogo, ficam num personagem só. Onde elas discordam, vale a primeira lente da linha.
 - **Antagonistas defendem uma leitura** da filosofia; o jogo não condena o filósofo.
-- **O Caio (o jogador) não tem filosofia fixa:** se torna quem é pelas escolhas.
+- **O Caio (o jogador) não tem filosofia fixa:** se torna quem é pelas escolhas. Entra no mundo pelo prólogo (seção 2.2): o apagão de Cápua-4 na infância, o nome riscado na parede, e o desejo de nunca mais dever nada a ninguém.
 - **Ordem de implementação:** primeiro Rosa, Ferro e ECO (já existem), depois **um recruta novo por vez**, cada um com sua missão de lealdade (quick win a quick win).
 - Só humanos, androides, robôs e IAs, sem aliens.
 
