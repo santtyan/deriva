@@ -348,6 +348,20 @@ A voz de cada uma (falas de exemplo):
   - **O círculo:** o jogo começa quando o Caio ganha o controle, e aqui ele o perde por escolha própria. A demo já deixa jogar com o Ferro (`Q`); o trecho final com ele é um ato a mais para escrever.
 - **Recusar não acaba o romance** nem baixa a confiança dela (a mesma regra de quando é ela quem diz não).
 
+**Quando o Caio recusa fugir** [decisão do usuário em 2026-12-19]
+
+Recusar mantém os cinco finais abertos, e cada uma recebe o "não" do seu jeito:
+
+| Quem | O que ela diz | O que ela faz | O jeito errado de recusar |
+|---|---|---|---|
+| Rosa | "Tá. Eu fico. Só não me pede pra achar bonito hoje." | Manda a irmã para um lugar seguro e volta para a nave, com uma raiva que é justa | "Depois de tudo que a gente fez, fica por mim" (cobrar afeto) |
+| Vela | "Eu sabia." | Vai embora sozinha e reaparece na véspera do Último Corredor | "Não vou. Fica você" (prendê-la) |
+| Clara | "Era a resposta certa. Eu queria que fosse a errada." | Apaga os dois lugares da rota e a usa para tirar outras pessoas | "Depois a gente vai" (prometer o que não está na sua mão) |
+
+- **Recusar do jeito errado** (a exceção à regra de que recusar não baixa a confiança): com a Rosa e a Clara, a confiança cai 1; a **Vela não volta**, e como é uma das cinco, **a Convivência se fecha**.
+- **Sem surpresa:** a tripulação mostra bem antes que pedir para a Vela ficar é o que a afasta.
+- **A vida que não aconteceu:** no epílogo, mesmo na Convivência, cada uma a menciona uma única vez.
+
 - **Diálogos com 3 respostas** em geral (empática, pragmática, provocadora), sem certo/errado óbvio, e uma **4ª resposta rara** que dissolve a pergunta, só nas perguntas grandes (seção 6.2, "Conversa").
 - **Tamanho da equipe** (decisão do usuário, 2026-12-19): núcleo de 5 no ato 1 (seção 6.1), mais a ECO e o drone; até 3 entram depois conforme as escolhas; teto de 8 a bordo, mais o Caio; até 2 acompanham cada missão.
 
