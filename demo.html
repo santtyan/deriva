@@ -304,7 +304,7 @@
     <!-- HUD -->
     <div id="hud" hidden>
       <div id="hTime">
-        <div class="mb" id="hm-kai"><canvas class="retrato" id="hpKai" width="24" height="32"></canvas><span class="inf"><b id="hnKai">Kai</b><span class="vd" id="hv-kai"></span></span></div>
+        <div class="mb" id="hm-kai"><canvas class="retrato" id="hpKai" width="24" height="32"></canvas><span class="inf"><b id="hnKai">Caio</b><span class="vd" id="hv-kai"></span></span></div>
         <div class="mb" id="hm-rosa"><canvas class="retrato" id="hpRosa" width="24" height="32"></canvas><span class="inf"><b>Rosa</b><span class="vd" id="hv-rosa"></span></span></div>
         <div class="mb" id="hm-ferro"><canvas class="retrato" id="hpFerro" width="24" height="32"></canvas><span class="inf"><b>Ferro</b><span class="vd" id="hv-ferro"></span></span></div>
       </div>
@@ -369,7 +369,7 @@
     emp: { nome: "Vulnerável a EMP", desc: "o EMP o derruba por 6 s" },
     rosa: { nome: "Rancor da Rosa", desc: "perde a calma com a Rosa: o tiro dela causa o dobro de dano nele" },
   };
-  const NOMES = ["Dorna", "Kessler", "Mabe", "Oruk", "Silas", "Teodora", "Varga", "Ilse", "Brann", "Odile", "Rook", "Sabine"];
+  const NOMES = ["Dorotea", "Cássio", "Marcela", "Otávio", "Silas", "Teodora", "Valéria", "Inês", "Bruno", "Odile", "Rufo", "Sabina"];
   const APELIDOS = ["Ferrolho", "Lâmina-Fria", "Paciente", "Sirene", "Prensa", "Contadora", "Remendo", "Sem-Sono"];
   const IMPLANTES = {
     derme: { nome: "Derme de grafeno", desc: "+1 vida máxima.", custo: 200, org: 12 },
@@ -411,7 +411,7 @@
   // =====================================================================
   const CHAVE = "deriva_demo_v1";
   const estadoInicial = () => ({
-    perfil: { nome: "Kai", pele: "#d9a27a", cabelo: "#1b1b24", estilo: "curto", casaco: "#2f7f8f" },
+    perfil: { nome: "Caio", pele: "#d9a27a", cabelo: "#1b1b24", estilo: "curto", casaco: "#2f7f8f" },
     criado: false, creditos: 150, implantes: {}, confianca: 4, romance: false, noite: false,
     assaltos: 0, nem: null, hier: null, log: [], postura: 0, ferroFalou: false, ferroEspelho: false, espelhoEco: 0, dicas: {},
     ultimaPartilha: null, rosaAindaNao: false, fariaDeNovo: [], ecoLembrou: 0, ferroNome: null, desligados: {}, halvardK: 1.10,
@@ -426,7 +426,7 @@
   function gerarHalvard() {
     const livres = NOMES.slice().sort(() => Math.random() - 0.5);
     const tipo = Math.random() < 0.5 ? "humano" : "robo";
-    const nome = tipo === "robo" ? "Modelo " + pick(["Ísis", "Kron", "Vesper", "Atlas", "Lira"]) + "-" + rnd(2, 9) : livres.pop();   // "robo" é o valor salvo; no jogo é um androide
+    const nome = tipo === "robo" ? "Modelo " + pick(["Vesper", "Lira", "Áquila", "Fulgor", "Júnia"]) + "-" + rnd(2, 9) : livres.pop();   // "robo" é o valor salvo; no jogo é um androide
     S.hier = { capitaes: [livres.pop(), livres.pop()], tenentes: [livres.pop(), livres.pop()] };
     S.nem = { nome, apelido: pick(APELIDOS), tipo, posto: "Tenente",
               forcas: ["blindado", pick(["veloz", "atirador", "regenera"])],
@@ -566,7 +566,7 @@
     retratoJogador($("cPrev"), S.perfil, S.implantes);
   });
   $("cOk").addEventListener("click", () => {
-    S.perfil.nome = $("cNome").value.trim().slice(0, 12) || "Kai";
+    S.perfil.nome = $("cNome").value.trim().slice(0, 12) || "Caio";
     const primeira = !S.criado;
     S.criado = true;
     irPara(primeira ? "nave" : voltarCriacao);
@@ -686,7 +686,7 @@
           ${o.t}</button>`).join("")}</div>
         <small>${sel.d}</small></div>`;
     };
-    // Kade prevê você (GDD: o vilão trata a pessoa como perfil): a previsão fica fixa enquanto o quadro está aberto e é conferida no fim
+    // Crasso prevê você (GDD: o vilão trata a pessoa como perfil): a previsão fica fixa enquanto o quadro está aberto e é conferida no fim
     if (S.assaltos >= 1 && !S.kadePrevisao) { S.kadePrevisao = p.abordagem; salvar(); }
     const kade = S.kadePrevisao ? `<p class="kade"><b>???</b> · Previsão para o próximo assalto: abordagem <b>${S.kadePrevisao === "silenciosa" ? "silenciosa" : "barulhenta"}</b>.
       <small>${S.kadePrevisao === "silenciosa" ? "Você repete o que deu certo. Todo mundo repete." : "Quando o plano aperta, você escolhe o barulho. Já vi esse padrão."}</small></p>` : "";
@@ -1077,7 +1077,7 @@
   function iniciarMissao() {
     const p = S.plano;
     if (NV) NV.reaparecer = true;                                           // ao voltar do assalto, a nave começa no corredor
-    // equipe dividida: Kai entra pelo noroeste, Rosa vigia o nordeste, Ferro guarda a escotilha de fuga
+    // equipe dividida: Caio entra pelo noroeste, Rosa vigia o nordeste, Ferro guarda a escotilha de fuga
     const time = [novoMembro("kai", 2.5, 2.5, 0), novoMembro("rosa", 21.5, 1.5, 2.5), novoMembro("ferro", 5.5, 12.5, -2.0)];
     M = {
       mapa: MAPA_BASE.map((r) => r.split("")),
@@ -1669,7 +1669,7 @@
     else if (M.guardaMorto) extra.push({ t: "O guarda se rendeu e você atirou mesmo assim", c: "ruim" });
     const desl = M.inim.filter((e) => e.tipo === "sentinela" && e.morto && e.pediu).length;
     if (desl) extra.push({ t: "Você desligou " + (desl === 1 ? "um androide" : desl + " androides") + " que pediam para ficar (postura −" + desl + ")", c: "ruim" });
-    // Kade prevê você (Nick Land tardio, GDD 6.1): acertar acelera a escala dele, errar atrasa
+    // Crasso prevê você (Nick Land tardio, GDD 6.1): acertar acelera a escala dele, errar atrasa
     if (S.kadePrevisao) {
       const hit = S.kadePrevisao === S.plano.abordagem;
       R.kDelta += hit ? 0.01 : -0.01; if (hit) S.kadeAcertos++; else S.kadeErros++;
@@ -2373,6 +2373,7 @@
     try { salvo = JSON.parse(localStorage.getItem(CHAVE) || "null"); } catch (e) { /* sem armazenamento */ }
     const base = (dados && dados.S) || salvo;
     S = Object.assign(estadoInicial(), base || {});
+    if (S.perfil && S.perfil.nome === "Kai") S.perfil.nome = "Caio";                     // regra de nomes (2026-12-19): saves antigos trocam o nome padrão
     if (!base) { try { Object.assign(S.perfil, JSON.parse(localStorage.getItem("deriva_perfil") || "{}")); } catch (e) { /* nada */ } }
     if (!S.nem || !S.hier) gerarHalvard();
     if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(() => ({ S }));

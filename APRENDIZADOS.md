@@ -45,7 +45,7 @@ Sessão de 2026-12-18: do "Hello, World" à demo jogável.
 
 ## Resultados da sessão (2026-12-18, parte 2)
 
-- **Feito e verificado por simulação + fotos:** androides com proporção de gente; interface refeita (nave, quadro de assalto, HUD, marcador de objetivo, dicas); **troca de personagem no Q** com Kai, Rosa e Ferro e equipe dividida; **espelho**, primeiro quick win (implantes com custo orgânico, falas da ECO, do Ferro e da Rosa).
+- **Feito e verificado por simulação + fotos:** androides com proporção de gente; interface refeita (nave, quadro de assalto, HUD, marcador de objetivo, dicas); **troca de personagem no Q** com Caio, Rosa e Ferro e equipe dividida; **espelho**, primeiro quick win (implantes com custo orgânico, falas da ECO, do Ferro e da Rosa).
 - **Publicado:** artefato do claude.ai atualizado (versão anterior ao espelho) e repositório no GitHub (commit `2fb0e32`, depois o do espelho e da documentação).
 - **Ainda sem teste humano:** equilíbrio entre os personagens, sensação da troca, celular de verdade, texto do espelho.
 
@@ -85,7 +85,7 @@ Sessão de 2026-12-18: do "Hello, World" à demo jogável.
 
 - Registrados os sete candidatos e Plotino tardio; o elenco foi fundido em **10 tripulantes, 4 coadjuvantes e 4 antagonistas** (GDD 6.1), com a coluna "Age assim" pedida pelo usuário.
 - Seções 6 e 8 do GDD reescritas; **todas as mecânicas** foram juntadas em **12 sistemas** (GDD 6.2), cada uma com lente, personagem e estado.
-- Kade (Nick Land tardio) como vilão final ficou como proposta recomendada, à espera do sim.
+- Crasso (Nick Land tardio) como vilão final ficou como proposta recomendada, à espera do sim.
 
 ## Aprendizados do processo (fusão e sistemas)
 
@@ -105,7 +105,7 @@ Sessão de 2026-12-18: do "Hello, World" à demo jogável.
 
 - **"E X?" pede: o que X pensa (curto, com obras), a ligação com o jogo e uma oferta de registrar.** Registrar só depois do "sim"; ele respondeu "sim" a quase todas, mas às vezes pivotou para outra ideia (o elenco).
 - **Vida real ou jogo:** "É possível o fim da humanidade?" era sobre a vida real; li como pergunta do jogo. Quando a pergunta pode ser das duas, responder a da vida real primeiro ou perguntar.
-- **Não inventar traço de personagem que já existe:** dei "fé" ao Tomás Akande sem ler a seção 6; corrigi. Ler o GDD antes de atribuir.
+- **Não inventar traço de personagem que já existe:** dei "fé" ao Tomás Andrade sem ler a seção 6; corrigi. Ler o GDD antes de atribuir.
 - **"Tardio" nem sempre se aplica** (Srinivasan é recente; a cronologia de Nagarjuna é incerta): dizer isso em vez de forçar.
 - **Sínteses de memória vêm marcadas "conferir"**, com a obra; onde a síntese é fraca, dizer qual parte é a menos segura.
 - **Pergunta repetida** ("E Whitehead?" duas vezes): responder uma vez e, na próxima, apontar para a resposta anterior.
@@ -156,11 +156,11 @@ Sessão de 2026-12-18: do "Hello, World" à demo jogável.
 - **O espelho como mecânica:** custo orgânico por implante (−10 a −14%) e reações por nível do corpo (por quantidade de implantes), sem punição: a tripulação reage, não pontua.
 
 
-## Resultados da demo (2026-12-19, 2ª leva): clemência, guarda, núcleo, Kade, diário, drone, silêncio
+## Resultados da demo (2026-12-19, 2ª leva): clemência, guarda, núcleo, Crasso, diário, drone, silêncio
 
 - **Decisão da escolha como estado, não como tela:** quem pede clemência continua no mundo (`e.pediu`); poupar é E perto, desligar é atirar de novo. Duas travas evitam decidir por acidente: 1 s de carência (`pedeT`) e a mira automática do celular ignorar quem pede.
 - **Fluxo da tela de resultado:** partilha → diário de bordo → "faria tudo de novo?". Cada passo troca o conteúdo de `#resAcoes`; o teste precisa percorrer o fluxo inteiro (o teste antigo do "faria de novo" quebrou até ser atualizado).
-- **Previsão do Kade e testes:** qualquer teste que mexe na escala da Halvard precisa zerar `S.assaltos` e `S.kadePrevisao`, senão a previsão soma ±0,01 e o resultado vira ruído.
+- **Previsão do Crasso e testes:** qualquer teste que mexe na escala da Halvard precisa zerar `S.assaltos` e `S.kadePrevisao`, senão a previsão soma ±0,01 e o resultado vira ruído.
 - **Drone como ponto:** transformar o drone em `NV.pontos` simplificou o alvo do E, mas exigiu excluí-lo (`robo`) do bloqueio de movimento, do caminho das pessoas e do teste de "jogador dentro de móvel".
 - **Foto pega o instante:** o clarão de rendição apareceu como retângulo enorme na primeira foto; efeitos de um quadro precisam ser pequenos e curtos ou a cena de foto precisa limpá-los (`M.fx.length = 0`).
 - **Ainda não testado por humano:** o equilíbrio do guarda (hp 14) e se a carência de 1 s basta no dedo.

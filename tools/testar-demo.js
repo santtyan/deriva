@@ -11,7 +11,7 @@ const noop = () => {};
 const ctxStub = new Proxy({}, { get: (_, k) => (k === "canvas" ? {} : noop), set: () => true });
 const els = {};
 function elemento() {
-  const store = { style: {}, dataset: {}, classList: { add: noop, remove: noop, toggle: noop }, value: "Kai", tagName: "DIV" };
+  const store = { style: {}, dataset: {}, classList: { add: noop, remove: noop, toggle: noop }, value: "Caio", tagName: "DIV" };
   return new Proxy(function () {}, {
     get: (_, k) => {
       if (k in store) return store[k];
@@ -235,7 +235,7 @@ for (const p of planos) for (const r of ["forte", "matar", "morrer"]) {
 
   // missão, visão do alto, partilha, 'faria tudo de novo?' e medidor da Halvard
   for (const [rot, plano, esperaDelta] of [["matar", planos[0], (d) => d < 0], ["morrer", planos[2], (d) => d > 0]]) {
-    T.gerarHalvard(); T.S.halvardK = 1.10; T.S.fariaDeNovo = []; T.S.assaltos = 0; T.S.kadePrevisao = null;     // sem previsão do Kade: ela soma ±0,01
+    T.gerarHalvard(); T.S.halvardK = 1.10; T.S.fariaDeNovo = []; T.S.assaltos = 0; T.S.kadePrevisao = null;     // sem previsão do Crasso: ela soma ±0,01
     jogar(plano, rot);
     const R = T.M.R, html = els["t-resultado"].innerHTML;
     if (!R || !R.decidido || !R.consequencia) falha("o resultado não montou a visão do alto");
@@ -274,17 +274,17 @@ for (const p of planos) for (const r of ["forte", "matar", "morrer"]) {
   console.log("quick wins filosóficos OK (Rosa decide, ECO lembra, visão do alto, Ferro e o nome, implante desligável, medidor da Halvard)");
 }
 
-// ---- pequenos e médios (2026-12-19, 2ª leva): Kade prevê, núcleo no cofre, clemência, guarda, diário, drone, silêncio ----
+// ---- pequenos e médios (2026-12-19, 2ª leva): Crasso prevê, núcleo no cofre, clemência, guarda, diário, drone, silêncio ----
 {
   const falha = (m) => { throw new Error("mecânica nova: " + m); };
   const nova = (ab) => { T.gerarHalvard(); T.S.plano = { abordagem: ab || "silenciosa", equip: "emp" }; T.irPara("plano"); T.iniciarMissao(); T.irPara("missao"); passo(); T.comecarMissao(); return T.M; };
-  // Kade prevê você: aparece depois do 1º assalto, fica fixo, é conferida no fim
+  // Crasso prevê você: aparece depois do 1º assalto, fica fixo, é conferida no fim
   T.S.assaltos = 1; T.S.kadePrevisao = null; T.S.kadeAcertos = 0; T.S.kadeErros = 0; T.S.halvardK = 1.10;
   T.gerarHalvard(); T.S.plano = { abordagem: "silenciosa", equip: "emp" };
   T.irPara("plano"); T.renderPlano();
-  if (T.S.kadePrevisao !== "silenciosa" || !/\?\?\?/.test(els["t-plano"].innerHTML)) falha("a previsão do Kade não apareceu");
+  if (T.S.kadePrevisao !== "silenciosa" || !/\?\?\?/.test(els["t-plano"].innerHTML)) falha("a previsão do Crasso não apareceu");
   T.S.plano.abordagem = "barulhenta"; T.renderPlano();
-  if (T.S.kadePrevisao !== "silenciosa") falha("a previsão do Kade deveria ficar fixa");
+  if (T.S.kadePrevisao !== "silenciosa") falha("a previsão do Crasso deveria ficar fixa");
   let M = nova("barulhenta"); T.S.kadePrevisao = "silenciosa";
   T.fimMissao("morte");
   if (T.S.kadeErros !== 1 || T.S.kadePrevisao !== null || !M.R.consequencia.some((x) => /não previsto/.test(x.t))) falha("errar a previsão não foi registrado");
@@ -315,7 +315,7 @@ for (const p of planos) for (const r of ["forte", "matar", "morrer"]) {
   if (!gd.pediu || gd.morto) falha("o guarda deveria se render");
   M.jog.x = gd.x + 0.8; M.jog.y = gd.y; T.teclas["e"] = false; passo(); T.teclas["e"] = true; passo(); T.teclas["e"] = false;
   if (!gd.poupado || !T.S.nem.conhecida) falha("poupar o guarda não revelou a fraqueza");
-  // deixar o núcleo no cofre (renúncia): sem partilha, Rosa −1, nêmesis intrigado, Kade neutro
+  // deixar o núcleo no cofre (renúncia): sem partilha, Rosa −1, nêmesis intrigado, Crasso neutro
   M = nova(); T.S.nucleoDeixado = 0; T.S.confianca = 5; T.S.halvardK = 1.10; T.S.kadePrevisao = null;
   M.fase = "cofre"; M.nemesis.ativo = true; M.jog.x = M.saida.x + 0.5; M.jog.y = M.saida.y;
   T.teclas["e"] = false; passo(); T.teclas["e"] = true; passo(); T.teclas["e"] = false;
@@ -346,7 +346,7 @@ for (const p of planos) for (const r of ["forte", "matar", "morrer"]) {
   T.S.noite = true; T.S.confianca = 4; T.irPara("rosa"); T.iniciarRosa(); T.rMostrar("rsil");
   if (T.S.silencioRosa !== 1) falha("o silêncio com a Rosa não foi contado");
   T.S.noite = false; T.irPara("nave");
-  console.log("mecânicas novas OK (Kade prevê, clemência, guarda, núcleo no cofre, diário, drone, silêncio)");
+  console.log("mecânicas novas OK (Crasso prevê, clemência, guarda, núcleo no cofre, diário, drone, silêncio)");
 }
 console.log("missões:", JSON.stringify(resumo), "| nêmesis derrubados:", totalNemMortos, "de", rodadas);
 console.log("TESTE CONCLUÍDO SEM EXCEÇÕES");

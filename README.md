@@ -8,7 +8,7 @@ RPG de ação espacial em primeira pessoa, com visual retrô de pixels. Você co
 
 Abra [`demo.html`](demo.html) no navegador. É um arquivo só (HTML + JavaScript puro), sem instalação nem servidor.
 
-A demo cobre o fluxo completo: **criação de personagem → nave que você percorre a pé (`E` usa o que está na frente, `M` abre o menu) → quadro de assalto → missão em primeira pessoa (com troca entre Kai, Rosa e Ferro) → nêmesis → implantes (cada um custa "orgânico") → conversas com a Rosa e o Ferro**.
+A demo cobre o fluxo completo: **criação de personagem → nave que você percorre a pé (`E` usa o que está na frente, `M` abre o menu) → quadro de assalto → missão em primeira pessoa (com troca entre Caio, Rosa e Ferro) → nêmesis → implantes (cada um custa "orgânico") → conversas com a Rosa e o Ferro**.
 
 | | PC | Celular (deitado) |
 |---|---|---|
