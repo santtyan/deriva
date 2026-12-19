@@ -46,7 +46,7 @@ Referências escolhidas (só mecânica e tema, nunca nomes ou arte): **Detroit: 
 - **GDD com ~700 linhas:** separar `ELENCO.md` (6.1 a 6.4) e `FILOSOFIA.md` (1.3, 1.4) quando o usuário quiser.
 - **Fontes a conferir cresceram:** Heidegger (*A Coisa*, *Serenidade*), Deleuze (*Post-scriptum*), Espinosa (*Tratado Político*), Kant (*Conflito das Faculdades*), Aquino (a "palha"), Nietzsche (*Gaia Ciência* §341) e as de Platão e Plotino.
 - **Romance só com humanos:** o "espelho no romance" passa a vir das reações da Rosa e da Vela ao seu corpo e ao que você faz com androides. Em aberto: se Clara, Cassiano ou Bento têm romance.
-- **Artefato público** atualizado em 2026-12-19 (versão `1797650526-2f89`, commit `047116f`); qualquer mudança nova da demo o deixa velho, atualizar só se o usuário pedir.
+- **Artefato público** atualizado em 2026-12-19 (versão `1797651693-87fa`, commit `a60a0c3`); qualquer mudança nova da demo o deixa velho, atualizar só se o usuário pedir.
 - **Playtest humano continua sem acontecer.**
 
 **Quick wins levados para a demo em 2026-12-19 (FEITOS, verificados por simulação e fotos; falta jogar):** a Rosa decide pelo que valoriza e a ECO lembra; "visão do alto" e "faria tudo de novo?" na tela de resultado; Ferro e a 3ª conversa (nome contra número); desligar implante na bancada; medidor da Halvard no quadro. Do roteiro filosófico da revisão 3, ficam feitos os itens 1, 2, 4 e 5; **o 3, "deixar o núcleo no cofre", saiu na 2ª leva (mesmo dia)**. A 2ª leva também trouxe: androide que pede para não ser desligado, guarda humano que se rende, perspectivismo, Kade prevê, diário de bordo (verdade ou versão útil), nome do drone e silêncio com a Rosa (GDD seção 12).
@@ -127,7 +127,7 @@ Esta parte da sessão foi **só de design** (GDD, sem mexer no código). A ordem
 - A nave tem 7 pontos e salas vazias; rótulos pixelados ao longe; sem textura de piso e teto.
 - O menu antigo (`M`) ficou como muleta: decidir se sai de vez quando a nave estiver completa.
 - **Sem teste de navegador de verdade:** foto é estática e a simulação usa DOM falso. Pointer lock, foco de botão, clique nas respostas e toque real só o humano confirma. (Baixar um driver de navegador para automatizar vai contra a regra de não executar código baixado.)
-- O artefato público estava na versão `1797623238-2fac` (commit `3c97f27`) e foi atualizado em 2026-12-19 para `1797650526-2f89` (commit `047116f`).
+- O artefato público estava na versão `1797623238-2fac` (commit `3c97f27`) e foi atualizado em 2026-12-19 para `1797651693-87fa` (commit `a60a0c3`).
 - Rosa e Ferro estão em lugares que a missão ignora; o assalto sempre começa com Kai no noroeste.
 
 ## Esquecemos de algo? Revisão 1: depois do espelho (2026-12-18)
