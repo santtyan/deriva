@@ -168,3 +168,14 @@ Sessão de 2026-12-18: do "Hello, World" à demo jogável.
 ## Aprendizado (2026-12-19): não juntar símbolo e personagem
 - **Uma palavra para duas coisas confunde:** "Fundo" era a primeira IA e também a coluna do lado escuro de cada personagem. O usuário duvidou da ligação ("o Fundo é o lado reprimido de todos"), e ela era só metáfora, sem enredo, e ainda contradizia a proposta da IA com vontade própria. Separado: a IA virou **Prima**, a coluna virou **Avesso**. Ao propor uma ligação simbólica, dizer o que ela faz na história; se não faz nada, não ligar.
 - **Fase do filósofo:** o "fundo" como lado escuro da vontade vem sobretudo de 1809 (*Investigações sobre a essência da liberdade humana*), não da fase tardia; a fase tardia (Berlim) ficou com a Prima (a liberdade que nenhum sistema prevê). Conferir nas obras.
+
+## Resultados e aprendizados (2026-12-19, design: nomes, Prima, Trono, prólogo, 2ª fusão)
+
+**Resultados:** nomes românicos no jogo e nos documentos (a demo migra saves antigos); a primeira IA virou Prima e a coluna virou Avesso; quinto final "O Trono"; prólogo "A sombra sobre Cápua-4"; elenco de 10 tripulantes reduzido a um núcleo de 5 mais 3 que entram por escolhas. Artefato público atualizado com os nomes novos (`1797652533-3300`).
+
+**Aprendizados:**
+- **O usuário pensa por comparação com obras conhecidas** (Bebop, Chapéus de Palha, Duna). Responder com o fato da obra (quantos são, como termina), o que a estrutura ensina e o que não copiar; foi assim que o tamanho da tripulação e o Trono se decidiram.
+- **Tamanho de elenco é custo de escrita:** cada tripulante pede lealdade, avesso, conversas, reações ao corpo e falas de passagem. Melhor um núcleo pequeno que cresce por arcos do que dez rasos.
+- **Fundir personagem exige varredura:** o nome aparece nas tabelas do elenco, no banco de lentes (1.4), nos sistemas (6.2), nas aplicações (6.3b), nos finais e nas cenas; manter a tabela "O que a fusão fez" com setas (Lume → Ferro) para nada se perder.
+- **Regra de nomes muda saves:** trocar um nome sorteado exige migrar o save antigo (`iniciar`), senão o jogador continua vendo o nome velho; a foto revelou isso.
+- **Fase do filósofo importa:** o "fundo" é do Schelling de 1809; o ser-para-a-morte é do Heidegger inicial. Rotular "tardio" sem conferir espalha erro pelo GDD.

@@ -20,7 +20,7 @@ Referências escolhidas (só mecânica e tema, nunca nomes ou arte): **Detroit: 
 8. [ ] **Mapa de escolhas** no fim da missão e **escolhas com tempo** nos diálogos. O mapa pode ser a "visão do alto" (lente dos estoicos tardios, GDD 1.4): a missão vista de cima, com o que foi decidido e por quem.
 9. [ ] **Negociação com chance na tela** e **androides que despertam** (desertam e voltam como aliados ou informantes).
 10. [ ] **Missão de lealdade da Rosa** (e rever o romance: a Rosa pode recusar mesmo com confiança alta; hoje 8/10 de confiança sempre libera o romance; GDD 1.4, lente de Srinivasan)**:** quitar o contrato de servidão da irmã (hoje só é citado).
-11. [ ] **Elenco filosófico** (GDD seção 6.1): depois da fusão de 2026-12-18, **10 tripulantes, 4 coadjuvantes e 4 antagonistas**, cada um com filosofia, missão de lealdade (enredo), mecânica e um contrato de comportamento ("age estritamente segundo a filosofia"). Ordem: aprofundar Rosa, Ferro e ECO (já existem) e depois **um recruta novo por vez** com sua missão de lealdade; **missão final com perdas** no fim.
+11. [ ] **Elenco filosófico** (GDD seção 6.1): depois das fusões de 2026-12-18 e 2026-12-19, **núcleo de 5 tripulantes, mais a ECO e o drone, 3 que podem entrar depois, 2 coadjuvantes e 4 antagonistas**, cada um com filosofia, missão de lealdade (enredo), mecânica e um contrato de comportamento ("age estritamente segundo a filosofia"). Ordem: aprofundar Rosa, Ferro e ECO (já existem) e depois **um recruta novo por vez** com sua missão de lealdade; **missão final com perdas** no fim.
 11b. [ ] **Todas as mecânicas entram** (decisão do usuário, 2026-12-18), organizadas em 12 sistemas na seção 6.2 do GDD: Voltar, Soltar, Laços, Conversa, Encontro com androide, Corpo, Assalto, Combate, Mundo que lembra, A Vigília, Finais, Mundo e ritmo. Os itens 3 a 18 desta lista são faces desses sistemas.
 11d. [ ] **Escrever a espinha do enredo em atos** (GDD 2.1): o que dá a partida, o que o Caio quer, o plano do Crasso, o segredo do arquivo da Cisão e o que é o Último Corredor, usando as peças escolhidas (virada de ponto de vista, facções, ameaça ignorada, hospitalidade violada, a honra que mata, mortes por consequência, informantes, sucessão). Há um rascunho de três atos na conversa de 2026-12-18 (a dívida, o espelho, o Último Corredor), não registrado.
 11e. [ ] **Escalas de tempo da vida real** (GDD 1.2, aprovadas em 2026-12-18, tudo entra): epílogo em escalas, notícias atrasadas pela luz, limite do calor, provar que é humano nas mensagens, lixo em órbita (faces dos sistemas da seção 6.2). Conferir os números antes de virar texto.
@@ -35,6 +35,32 @@ Referências escolhidas (só mecânica e tema, nunca nomes ou arte): **Detroit: 
 17. [ ] **O que o jogo quer dizer** (GDD seção 1.2): **decidido em 2026-12-18, entram os dois**, o **medidor da Vigília** (escala de Kardashev, com entradas de assaltos, promoções, propaganda de Crasso e escolhas sombrias (inversões); quadro e janela da ponte com o enxame crescendo) e a **escala como progressão da nave**. Primeiro quick win sugerido: o medidor no quadro da Vigília, mexido só pelos assaltos. Escrever os finais por combinação (Ascensão, Apagão, Herança, Convivência) quando existir a missão final.
 18. [ ] **Soltar: renúncia e compaixão** (Eckhart e Schopenhauer, a Silêncio; GDD 6.2): **não pegar** (deixar o núcleo, recusar um implante, abrir mão da vingança) e **poupar quem sofre** (inimigo ferido conta algo ou baixa o alarme); contam juntos no mapa de escolhas e pesam no final Convivência. Depende do item 8.
 15. [ ] **Som e trilha sonora:** tiros, hack, alarme; jazz e blues com sintetizadores lentos.
+
+## Esquecemos de algo? Revisão 6: nomes, Prima, Trono, prólogo e 2ª fusão (2026-12-19)
+
+**Feito nesta parte (só design, menos os nomes, que também mudaram a demo):** nomes só românicos e brasileiros (Caio, Crasso, Tomás Andrade, Vigília, Cápua-4); Damáscio na Clara (6.3c); a primeira IA virou **Prima** e a coluna do lado escuro virou **Avesso**; quinto final **"O Trono"** (estrutura do fim de Duna); **prólogo na infância** (apagão de Cápua-4, nome riscado na parede); **2ª fusão do elenco**: núcleo de 5 (Rosa, Ferro com o Lume, Tomás, Vela, Irmã Dalva com o Cassiano), a ECO e o drone, e até 3 que entram depois conforme as escolhas (Clara, Bento com a Silêncio, Hino); teto de 8.
+
+**Decisões que o usuário ainda precisa tomar (a espinha depende delas):**
+1. A ECO votou sim na Cisão?
+2. O Crasso foi capitão da Vagalume, ou só começou como o Caio?
+3. Aprovar a base da espinha: núcleos dos cofres como memória da Prima, o contrato anônimo dela que dá a partida, a tentativa do Crasso de apagá-la no ato 3, os três atos ("A dívida", "O arquivo", "A Prima"). Com isso saem o "Age assim" e o Avesso da Prima, hoje "a definir".
+4. Schelling na demo: o Avesso do Ferro (recomendado), o da Rosa, a contagem de inversões ou nada.
+5. Esc e pausa como próximo passo técnico (recomendado), partir pela escotilha ou quebrar o `demo.html`.
+6. GitHub Pages; licença do repositório; engine; Skyrim; ECO jogável.
+
+**Buracos que achei:**
+- **Habilidade de combate da Vela e da Dalva:** a tabela "Os quatro primeiros" (GDD 6) só tem Rosa, ECO, Tomás e Ferro. A Dalva como médica pede uma habilidade de cura; a Vela, algo de contrabandista (distração, rota alternativa). Propor e registrar com o sim.
+- **Quem planeja o assalto no ato 1:** com a Clara entrando só depois, o "plano ideal contra execução" fica sem dono no começo; a ECO assume o quadro de assalto até a Clara chegar? Decidir.
+- **Quem reage de perto aos seus implantes no ato 1:** era o Bento ("coração de máquina"), que agora pode nem entrar. Candidatos: o Tomás (medo de máquina) ou a Dalva (médica). Decidir.
+- **A facção IA Livre sem voz na tripulação** (a Silêncio saiu): fala pela Prima ou por um contato da Vela.
+- **Três avessos se perderam na fusão** (Lume: desprezar quem não despertou; Silêncio: desligar tudo; Cassiano: hack para ferir, que foi juntado ao da Dalva). Conferir se algum deve virar gatilho de outro personagem.
+- **A Dalva junta fé e revolta das colônias:** cuidar para não virar alegoria religiosa ou política da vida real.
+- **O tom:** a parte de design ficou pesada (apagão com criança, Trono, Prima presa). O jogo pede calor e humor (Bebop). Passada de humor: uma fala leve, um hábito e uma piada recorrente por tripulante.
+- **A demo está atrás do design:** pede o nome na tela de criação (o prólogo moveu o nome para a parede), não tem a Dalva nem a Vela, e os textos ainda falam de "Schelling" e "Fundo" só no GDD (nada visível no jogo). Candidatos de quick win: o prólogo como quarto escuro; a Dalva na nave.
+- **Fontes a conferir cresceram:** *Ser e Tempo* (ser-para-a-morte, o "a gente"); Schelling 1809 contra a fase tardia; Damáscio (529, 532, o Inefável); a frase de Frank Herbert sobre líderes carismáticos.
+- **GDD com ~800 linhas:** separar `ELENCO.md` e `FILOSOFIA.md` continua pendente.
+- **Playtest humano:** ainda nenhum.
+- **Push:** os commits do prólogo e desta revisão ainda não foram enviados.
 
 ## Prólogo e final O Trono (2026-12-19, registrados no GDD 2.2 e 6.4)
 - **Prólogo "A sombra sobre Cápua-4":** infância do Caio, controle só no apagão (ser-para-a-morte), nome riscado na parede, primeira escolha e a dívida do ar. **Na demo (candidato):** um quarto escuro no motor de raycasting, com a contagem do ar, o nome na parede e as três escolhas; a tela de criação passaria a escolher só a aparência.

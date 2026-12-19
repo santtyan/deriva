@@ -18,6 +18,9 @@ Um passo pequeno, jogável, que já roda no navegador. Prefira o primeiro item a
 - **Universalizar (rotina):** para cada filósofo na fase tardia: o que pensa, o que já está no GDD, universais novos, aplicação em personagens, mecânicas e finais, cuidados; juntar sobreposições; registrar só com o sim. O Heidegger e o Nietzsche tardios já estão no GDD 6.3b.
 - Mudança de design que afeta a demo (ex.: a Rosa poder recusar) vira item em `PROXIMOS_PASSOS.md`, não mudança silenciosa no código.
 
+- **Fundir ou renomear personagem (checklist):** tabelas do elenco (6.1) e "O que a fusão fez" com seta, banco de lentes (1.4), sistemas (6.2), aplicações (6.3, 6.3b, 6.3c), finais e cenas (6.4), espinha (2.1, 2.2), seção 12, `CLAUDE.md`, `PROXIMOS_PASSOS.md`, memória; na demo, nomes visíveis e migração de saves em `iniciar`. Nomes só românicos ou brasileiros.
+- **Pergunta com obra de referência ("tipo Duna?", "quantos são os…?"):** dar o fato da obra, o que a estrutura ensina, como fica no Deriva e o que não copiar; registrar só com o sim.
+
 ## 2. Edite
 - Mudanças em `demo.html`: edições pontuais. O script é uma IIFE com seções comentadas: utilidades, dados do mundo (`IMPLANTES`, `PERSONAGENS`), estado, retratos, telas, cena da Rosa, cena do Ferro, missão (raycasting, `M.time`), desenho, HUD, loop e cenas de foto (`cenaDepuracao`).
 - Texto do jogo em português do Brasil. Romance: sensual e intenso até o corte de cena, nunca explícito.
