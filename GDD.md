@@ -336,7 +336,16 @@ A voz de cada uma (falas de exemplo):
 | Vela | No meio de um golpe, sem aviso | "Agora. Sem mala. Vem?" | Nunca parar |
 | Clara | Na véspera do Último Corredor | Mostra uma rota desenhada com dois lugares: "É o único plano que eu não recomendo." | Salvar o que dá para salvar |
 
-- **Aceitar encerra o jogo numa Ascensão:** ninguém detém o Crasso, e vocês dois escapam. Quase só trágico, com um fio de beleza: ela está com você e a tripulação ficou. É a opção sombria que funciona; o melhor final exige **recusar** o convite de quem se ama.
+- **Aceitar passa o jogo para o Ferro** [decisão do usuário em 2026-12-19, que **substitui** a de o jogo acabar ali]: o Caio vai embora e a história fica com quem foi deixado. Sem o capitão, o Ferro tem de responder à própria pergunta ("posso ser outra coisa além do que fui feito para ser?").
+
+| Situação | O que acontece |
+|---|---|
+| Caio aceita, **Ferro leal** | Você passa a jogar com o Ferro e leva o que sobrou da tripulação ao Último Corredor |
+| Caio aceita, **Ferro não leal** | Ninguém assume, e o jogo acaba na Ascensão |
+
+  - **Finais com o Ferro:** **Herança** (vence e solta o enxame, e os androides assumem), **Apagão** (vence e trava o enxame) ou **Ascensão** (perde). A **Convivência fica fechada** e o Trono também: o melhor final exige que o Caio **recuse** o convite de quem ama.
+  - **A cena da passagem:** o Ferro senta na cadeira do Caio, e o nome que aparece na tela é o que você deu a ele. Mais adiante, chega pelo rádio a voz do Caio, de muito longe, e o jogador, agora Ferro, decide se responde.
+  - **O círculo:** o jogo começa quando o Caio ganha o controle, e aqui ele o perde por escolha própria. A demo já deixa jogar com o Ferro (`Q`); o trecho final com ele é um ato a mais para escrever.
 - **Recusar não acaba o romance** nem baixa a confiança dela (a mesma regra de quando é ela quem diz não).
 
 - **Diálogos com 3 respostas** em geral (empática, pragmática, provocadora), sem certo/errado óbvio, e uma **4ª resposta rara** que dissolve a pergunta, só nas perguntas grandes (seção 6.2, "Conversa").
@@ -703,7 +712,7 @@ Todos os finais são **belos e trágicos**: o pior é mais trágico do que belo,
 
 | Final | O que exige | Dificuldade |
 |---|---|---|
-| Ascensão | Nada: é o que acontece se você não parar o enxame, ou se fugir com quem ama | nenhuma |
+| Ascensão | Nada: é o que acontece se ninguém parar o enxame (inclusive se o Caio fugir e o Ferro não for leal) | nenhuma |
 | Trono | Vencer o Crasso e pegar o enxame | baixa |
 | Apagão | Vencer o Crasso e segurar o enxame sem ficar com ele | média |
 | Herança | Vencer o Crasso e ter o Ferro leal, para os androides continuarem | alta |
