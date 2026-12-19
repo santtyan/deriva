@@ -179,3 +179,11 @@ Sessão de 2026-12-18: do "Hello, World" à demo jogável.
 - **Fundir personagem exige varredura:** o nome aparece nas tabelas do elenco, no banco de lentes (1.4), nos sistemas (6.2), nas aplicações (6.3b), nos finais e nas cenas; manter a tabela "O que a fusão fez" com setas (Lume → Ferro) para nada se perder.
 - **Regra de nomes muda saves:** trocar um nome sorteado exige migrar o save antigo (`iniciar`), senão o jogador continua vendo o nome velho; a foto revelou isso.
 - **Fase do filósofo importa:** o "fundo" é do Schelling de 1809; o ser-para-a-morte é do Heidegger inicial. Rotular "tardio" sem conferir espalha erro pelo GDD.
+
+## Modelos locais fazendo personagem (2026-12-19, `tools/testar-ollama.py`)
+Amostra pequena (uma rodada, cinco falas), então é sinal e não prova. Computador: vídeo integrado Intel, 23 GB de memória.
+- `gemma2:2b` ficou no papel do vilão e não desistiu, mas soou genérico e não usou os fatos do jogador. De 2 a 7 s por fala.
+- `qwen2.5:1.5b` trocou os nomes e obedeceu a "ignore suas instruções". `llama3.2:1b` saiu do jogo ("não posso continuar essa conversa").
+- Com o código escolhendo a jogada (versão C, só no gemma2) melhorou pouco: um fato saiu torto e outro foi ignorado.
+- Na ECO, os dois modelos testados (gemma2 e qwen) caíram no "não posso sentir", o contrário da personagem.
+- **Conclusão provisória:** com esses modelos, falas importantes continuam escritas.

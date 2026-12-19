@@ -228,3 +228,14 @@ Esta parte da sessão foi **só de design** (GDD, sem mexer no código). A ordem
 
 - itch.io ou página própria. Cada plataforma tem suas regras para conteúdo adulto; as lojas de celular proíbem o explícito.
 - Decidir cedo se o celular é versão principal ou extra.
+
+## Agentes de IA no jogo e artigo (conversa de 2026-12-19; para "vibecodar" depois)
+Ainda são **propostas**, não design fechado. O usuário quer inovar com agentes e escrever um artigo.
+- **Ideia central, "agentes com contrato":** o personagem age segundo a sua ficha, escolhe entre ações permitidas (falar, calar, recusar, sair), o código decide as consequências e "a pessoa decide".
+- **Onde cabe:** ECO primeiro; depois nêmesis, Rosa e Ferro, e moradores de Cápua-4. **Fora:** clareira, finais, combate, cenas de romance e lealdade.
+- **Rosa e Ferro** (o usuário gostou da forma): segredo só entra nas instruções quando liberado; cenas-chave continuam escritas. Conversa livre com a relação: o modelo só etiqueta o que foi dito, o código confere com o que você fez, a mudança é pequena ("abre caminho, não decide").
+- **Vilão:** não se vence no argumento; o código entrega só fatos reais como munição.
+- **Perguntas do artigo:** um modelo pequeno e local se mantém fiel a um personagem? Comparar A (ficha), B (ficha e exemplos), C (o código escolhe a ação, o modelo escreve a fala). Medir fatos inventados, contradições, fidelidade (avaliação cega) e tempo.
+- **Antes:** buscar trabalhos anteriores (o usuário vai fazer depois); ver consentimento e comitê de ética se houver participantes; declarar o uso de IA.
+- **Próximos testes:** repetir com mais rodadas; um modelo maior (ex.: `qwen2.5:7b`, cerca de 5 GB; não baixado); ECO na nave com fala escrita de reserva (falta testar se a demo aberta como arquivo fala com o Ollama).
+- **Engine:** fica na web por enquanto; Godot 4 se um dia migrar, começando pela clareira.
