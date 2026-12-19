@@ -51,7 +51,7 @@ Sessão de 2026-12-18: do "Hello, World" à demo jogável.
 
 ## Resultados da sessão (2026-12-19, parte 7: Heidegger aplicado, Nietzsche e romance só humanos)
 
-- Heidegger tardio aplicado em 13 personagens, 7 momentos de jogo e nos finais; Nietzsche tardio com o protocolo completo; romance restrito a humanos (Rosa e Vela); lente de Nietzsche no banco 1.4.
+- Heidegger tardio aplicado em 13 personagens, 7 momentos de jogo e nos finais; Nietzsche tardio com o protocolo completo; romance restrito a humanos (Rosa e Iara); lente de Nietzsche no banco 1.4.
 - Quick wins filosóficos escolhidos para a demo: Rosa decide, ECO lembra, visão do alto, "faria tudo de novo?", Ferro e o nome, desligar implante, medidor da Vigília.
 
 ## Resultados da demo (2026-12-19): quick wins filosóficos

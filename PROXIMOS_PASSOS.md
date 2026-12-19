@@ -42,11 +42,11 @@ Referências escolhidas (só mecânica e tema, nunca nomes ou arte): **Detroit: 
 - **A clareira (aprovada, GDD 6.4):** a Convivência só se abre pelo evento de "só um deus ainda pode nos salvar", preparado pelas suas escolhas. **Decidido em 2026-12-19:** a escada de exigências (GDD 6.4), com a Convivência como o final mais difícil. O último momento tem **três gestos** (pegar, travar, soltar e esperar), também decididos. **Pendente:** escrever os sinais que a tripulação dá pelo caminho; **datar a Cisão** (tem de ser recente: a Clara, hoje com 20 a 30 anos, viu a catástrofe anterior a ela); a cena de morte da Clara. Falta também o momento em que um implante é **oferecido** e pode ser recusado (deixar de comprar na bancada não conta).
 - **Regra candidata para o final (agora só como parte da preparação):** muitos núcleos recuperados, a Prima volta lembrando e a Convivência fica aberta; poucos, volta cega e a Convivência fecha; os outros quatro finais não dependem disso.
 - **"Age assim" e avesso da Prima (candidatos):** nunca decide por outra pessoa, mostra o custo e espera; sem memória, decide por todos.
-- **Decidido depois:** Clara (estoicos, Kant, Edith Stein), Hino (Heidegger, Schürmann), Velasco (só Hegel). **A confirmar:** Nietzsche na Vela e na Íris. Pergunta, atrito e mania de Clara e Hino registrados (GDD 6.1).
+- **Decidido depois:** Clara (estoicos, Kant, Edith Stein), Hino (Heidegger, Schürmann), Velasco (só Hegel). **A confirmar:** Nietzsche na Iara e na Íris. Pergunta, atrito e mania de Clara e Hino registrados (GDD 6.1).
 
 ## Esquecemos de algo? Revisão 6: nomes, Prima, Trono, prólogo e 2ª fusão (2026-12-19)
 
-**Feito nesta parte (só design, menos os nomes, que também mudaram a demo):** nomes só românicos e brasileiros (Caio, Crasso, Tomás Andrade, Vigília, Cápua-4); Damáscio na Clara (6.3c); a primeira IA virou **Prima** e a coluna do lado escuro virou **Avesso**; quinto final **"O Trono"** (estrutura do fim de Duna); **prólogo na infância** (apagão de Cápua-4, nome riscado na parede); **2ª fusão do elenco**: núcleo de 5 (Rosa, Ferro com o Lume, Tomás, Vela, Irmã Dalva com o Cassiano), a ECO e o drone, e até 3 que entram depois conforme as escolhas (Clara, Bento com a Silêncio, Hino); teto de 8.
+**Feito nesta parte (só design, menos os nomes, que também mudaram a demo):** nomes só românicos e brasileiros (Caio, Crasso, Tomás Andrade, Vigília, Cápua-4); Damáscio na Clara (6.3c); a primeira IA virou **Prima** e a coluna do lado escuro virou **Avesso**; quinto final **"O Trono"** (estrutura do fim de Duna); **prólogo na infância** (apagão de Cápua-4, nome riscado na parede); **2ª fusão do elenco**: núcleo de 5 (Rosa, Ferro com o Lume, Tomás, Iara, Irmã Dalva com o Cassiano), a ECO e o drone, e até 3 que entram depois conforme as escolhas (Clara, Bento com a Silêncio, Hino); teto de 8.
 
 **Decisões que o usuário ainda precisa tomar (a espinha depende delas):**
 1. A ECO votou sim na Cisão?
@@ -57,14 +57,14 @@ Referências escolhidas (só mecânica e tema, nunca nomes ou arte): **Detroit: 
 6. GitHub Pages; licença do repositório; engine; Skyrim; ECO jogável.
 
 **Buracos que achei:**
-- **Habilidade de combate da Vela e da Dalva:** a tabela "Os quatro primeiros" (GDD 6) só tem Rosa, ECO, Tomás e Ferro. A Dalva como médica pede uma habilidade de cura; a Vela, algo de contrabandista (distração, rota alternativa). Propor e registrar com o sim.
+- **Habilidade de combate da Iara e da Dalva:** a tabela "Os quatro primeiros" (GDD 6) só tem Rosa, ECO, Tomás e Ferro. A Dalva como médica pede uma habilidade de cura; a Iara, algo de contrabandista (distração, rota alternativa). Propor e registrar com o sim.
 - **Quem planeja o assalto no ato 1:** com a Clara entrando só depois, o "plano ideal contra execução" fica sem dono no começo; a ECO assume o quadro de assalto até a Clara chegar? Decidir.
 - **Quem reage de perto aos seus implantes no ato 1:** era o Bento ("coração de máquina"), que agora pode nem entrar. Candidatos: o Tomás (medo de máquina) ou a Dalva (médica). Decidir.
-- **A facção IA Livre sem voz na tripulação** (a Silêncio saiu): fala pela Prima ou por um contato da Vela.
+- **A facção IA Livre sem voz na tripulação** (a Silêncio saiu): fala pela Prima ou por um contato da Iara.
 - **Três avessos se perderam na fusão** (Lume: desprezar quem não despertou; Silêncio: desligar tudo; Cassiano: hack para ferir, que foi juntado ao da Dalva). Conferir se algum deve virar gatilho de outro personagem.
 - **A Dalva junta fé e revolta das colônias:** cuidar para não virar alegoria religiosa ou política da vida real.
 - **O tom:** a parte de design ficou pesada (apagão com criança, Trono, Prima presa). O jogo pede calor e humor (Bebop). Passada de humor: uma fala leve, um hábito e uma piada recorrente por tripulante.
-- **A demo está atrás do design:** pede o nome na tela de criação (o prólogo moveu o nome para a parede), não tem a Dalva nem a Vela, e os textos ainda falam de "Schelling" e "Fundo" só no GDD (nada visível no jogo). Candidatos de quick win: o prólogo como quarto escuro; a Dalva na nave.
+- **A demo está atrás do design:** pede o nome na tela de criação (o prólogo moveu o nome para a parede), não tem a Dalva nem a Iara, e os textos ainda falam de "Schelling" e "Fundo" só no GDD (nada visível no jogo). Candidatos de quick win: o prólogo como quarto escuro; a Dalva na nave.
 - **Fontes a conferir cresceram:** *Ser e Tempo* (ser-para-a-morte, o "a gente"); Schelling 1809 contra a fase tardia; Damáscio (529, 532, o Inefável); a frase de Frank Herbert sobre líderes carismáticos.
 - **GDD com ~800 linhas:** separar `ELENCO.md` e `FILOSOFIA.md` continua pendente.
 - **Playtest humano:** ainda nenhum.
@@ -80,14 +80,14 @@ Referências escolhidas (só mecânica e tema, nunca nomes ou arte): **Detroit: 
 
 ## Esquecemos de algo? Revisão 5: depois das lentes tardias e do Nietzsche (2026-12-19)
 
-**Feito nesta parte (documentos):** Heidegger tardio aplicado a personagens, momentos de jogo e finais (GDD 6.3b); **Nietzsche tardio** com o mesmo protocolo (universais, personagens, finais, cuidados); **romance só com humanos** (Rosa e Vela; ECO e Ferro saíram); lente de Nietzsche no banco (1.4).
+**Feito nesta parte (documentos):** Heidegger tardio aplicado a personagens, momentos de jogo e finais (GDD 6.3b); **Nietzsche tardio** com o mesmo protocolo (universais, personagens, finais, cuidados); **romance só com humanos** (Rosa e Iara; ECO e Ferro saíram); lente de Nietzsche no banco (1.4).
 
 **Buracos:**
 - **O design cresceu muito mais rápido que a demo:** são dezenas de universais e nenhum playtest. **Definir um núcleo mínimo do motor de reações** (poucas etiquetas e 3 personagens: Rosa, Ferro, ECO) antes de ampliar, para saber se o "Age assim" funciona jogando.
 - **Sobreposições novas para juntar:** "nada se desfaz" (Voltar) e o eterno retorno (juntados: a pergunta "faria de novo?" é a tela dessa face); a "virada" do Hino e "o que não me mata me fortalece"; "você vira o que repete" (Aristóteles) e o motor de reações; "esperar" (Heidegger) e "vencer sem lutar" (juntados).
 - **GDD com ~700 linhas:** separar `ELENCO.md` (6.1 a 6.4) e `FILOSOFIA.md` (1.3, 1.4) quando o usuário quiser.
 - **Fontes a conferir cresceram:** Heidegger (*A Coisa*, *Serenidade*), Deleuze (*Post-scriptum*), Espinosa (*Tratado Político*), Kant (*Conflito das Faculdades*), Aquino (a "palha"), Nietzsche (*Gaia Ciência* §341) e as de Platão e Plotino.
-- **Romance só com humanos:** o "espelho no romance" passa a vir das reações da Rosa e da Vela ao seu corpo e ao que você faz com androides. Desde a decisão seguinte do mesmo dia, o romance é **só com mulheres humanas, sem a Irmã Dalva**: Rosa, Vela e Clara.
+- **Romance só com humanos:** o "espelho no romance" passa a vir das reações da Rosa e da Iara ao seu corpo e ao que você faz com androides. Desde a decisão seguinte do mesmo dia, o romance é **só com mulheres humanas, sem a Irmã Dalva**: Rosa, Iara e Clara.
 - **Artefato público** atualizado em 2026-12-19 (versão `1797652533-3300`, commit `9db4922`); qualquer mudança nova da demo o deixa velho, atualizar só se o usuário pedir.
 - **Playtest humano continua sem acontecer.**
 
@@ -105,7 +105,7 @@ Referências escolhidas (só mecânica e tema, nunca nomes ou arte): **Detroit: 
 **Aguardando o sim do usuário:**
 - ~~**Crasso como vilão principal e final, e como o Diretor**~~ e ~~**a fusão do elenco**~~: **confirmados pelo usuário em 2026-12-18.** A lente de Hegel ficou no Arconte Velasco, junto com Proclo.
 - ~~**Sugestões novas**~~: **todas aceitas pelo usuário em 2026-12-18** (tabela no fim do GDD 6.2): Crasso prevê você, promessas, greve, o que vai para o arquivo, sonhos na nave, contar a verdade ou a versão útil.
-- ~~Continuam em aberto~~: **decididos pelo usuário em 2026-12-18** (GDD 6, 6.2 e 1.4): a Rosa diz "ainda não" antes da missão de lealdade e depois decide pelo que valoriza (recusar não baixa confiança, insistir baixa); o romance é **só com mulheres humanas, sem a Irmã Dalva: Rosa, Vela e Clara** (decidido em 2026-12-19; as versões anteriores foram trocadas); morrer não tira saque; o Ubuntu entra como terceira lente do Lume.
+- ~~Continuam em aberto~~: **decididos pelo usuário em 2026-12-18** (GDD 6, 6.2 e 1.4): a Rosa diz "ainda não" antes da missão de lealdade e depois decide pelo que valoriza (recusar não baixa confiança, insistir baixa); o romance é **só com mulheres humanas, sem a Irmã Dalva: Rosa, Iara e Clara** (decidido em 2026-12-19; as versões anteriores foram trocadas); morrer não tira saque; o Ubuntu entra como terceira lente do Lume.
 - **Mecanismos universais** (GDD 6.3, aprovados em 2026-12-18): "a pessoa decide", o "Age assim" como motor de reações, o mundo lembra, soltar, o espelho para todos, ânimo dos inimigos, promessas, hiperstição, hospitalidade, partilha e visão do alto. Ficam restritos: a 4ª resposta, as previsões do Crasso, as cenas de romance e os santuários.
 
 **Buracos que ainda existem:**
@@ -129,7 +129,7 @@ Esta parte da sessão foi **só de design** (GDD, sem mexer no código). A ordem
 **Buracos que achei no design:**
 - ~~**Seção 6 do GDD desatualizada:**~~ (resolvido na revisão 4) diz romance com confiança ≥ 7 "e a conversa certa"; a demo usa 8; e a regra nova (Srinivasan) diz que a confiança não compra o romance. Reescrever o sistema de relações.
 - ~~**Seção 8 (hierarquia da Vigília) não inclui os antagonistas do elenco**~~ (resolvido na revisão 4) (o Diretor, a Prima, Arconte Velasco, Íris Vidal). Decidir onde ficam nos 10 postos; a Íris é caçadora rival, fora da hierarquia?
-- ~~**Três mecânicas falam de morrer e voltar:**~~ (unificado no sistema "Voltar") pontos seguros (Irmã Dalva), morrer volta ao ponto seguro sem desfazer escolhas (Íris), cada tentativa muda (Vela). Juntar num sistema só, com três faces.
+- ~~**Três mecânicas falam de morrer e voltar:**~~ (unificado no sistema "Voltar") pontos seguros (Irmã Dalva), morrer volta ao ponto seguro sem desfazer escolhas (Íris), cada tentativa muda (Iara). Juntar num sistema só, com três faces.
 - ~~**Renúncia (Eckhart) e compaixão (Schopenhauer, se entrar) se parecem:**~~ (unificado no sistema "Soltar") separar (não pegar x poupar quem sofre).
 - ~~**Afetos como potência (Spinoza) e confiança**~~ (unificado no sistema "Laços": o ânimo vem da confiança) podem virar dois medidores para a mesma coisa: decidir se a alegria da equipe é a média das confianças.
 - ~~**Diálogos com 3 opções** x **4ª opção**~~ (resolvido: 3 em geral, a 4ª rara nas perguntas grandes)

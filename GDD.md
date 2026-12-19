@@ -110,7 +110,7 @@ Ideias de filosofia usadas **só como lente para escrever as vozes**. Nenhum aut
 | **A pergunta não se sustenta** | Nagarjuna (recusa as quatro posições: o mundo tem fim, não tem, as duas, nenhuma; tudo depende de outra coisa) | Dissolver a pergunta em vez de responder |
 | **O fim do humano é etapa** (só antagonista) | Nick Land tardio (o tecnocapital acelera rumo a uma inteligência que escapa do humano) | A humanidade como meio; "é inevitável" no grau máximo |
 
-**Vozes do jogo:** cada lente vive num personagem, com enredo, mecânica e um contrato de comportamento ("Age assim"), no **elenco filosófico (seção 6.1)**. Depois das fusões de 2026-12-18 e 2026-12-19: **núcleo de 5 tripulantes no ato 1** (Rosa: Srinivasan; Ferro: Heidegger, estoicos tardios, Abhinavagupta, Fichte tardio e Ubuntu; Tomás Andrade: feministas e Marx tardio; Vela: Deleuze e Spinoza; Irmã Dalva: Aquino, Aristóteles, Fanon e Husserl tardios), **a ECO** (Whitehead e Ibn Arabi) e o drone, **3 que podem entrar depois** (Clara: Platão, Plotino tardio e Damáscio tardio; Bento: taoísmo clássico, Nagarjuna, Eckhart e Schopenhauer tardio; Hino: Hölderlin), **2 coadjuvantes** (Celeste: taoísmo tardio; Embaixadora Iolanda: Kant tardio) e **4 antagonistas** (Crasso: Nick Land tardio; Arconte Velasco: Proclo e Hegel; Íris Vidal: Nietzsche; a Prima: Schelling tardio). O Caio não tem lente fixa. Nenhuma voz é a "certa". **Atenção:** em 2026-12-19 o usuário redistribuiu as lentes da tripulação; as tabelas da seção 6.1 prevalecem sobre este resumo.
+**Vozes do jogo:** cada lente vive num personagem, com enredo, mecânica e um contrato de comportamento ("Age assim"), no **elenco filosófico (seção 6.1)**. Depois das fusões de 2026-12-18 e 2026-12-19: **núcleo de 5 tripulantes no ato 1** (Rosa: Srinivasan; Ferro: Heidegger, estoicos tardios, Abhinavagupta, Fichte tardio e Ubuntu; Tomás Andrade: feministas e Marx tardio; Iara: Deleuze e Spinoza; Irmã Dalva: Aquino, Aristóteles, Fanon e Husserl tardios), **a ECO** (Whitehead e Ibn Arabi) e o drone, **3 que podem entrar depois** (Clara: Platão, Plotino tardio e Damáscio tardio; Bento: taoísmo clássico, Nagarjuna, Eckhart e Schopenhauer tardio; Hino: Hölderlin), **2 coadjuvantes** (Celeste: taoísmo tardio; Embaixadora Iolanda: Kant tardio) e **4 antagonistas** (Crasso: Nick Land tardio; Arconte Velasco: Proclo e Hegel; Íris Vidal: Nietzsche; a Prima: Schelling tardio). O Caio não tem lente fixa. Nenhuma voz é a "certa". **Atenção:** em 2026-12-19 o usuário redistribuiu as lentes da tripulação; as tabelas da seção 6.1 prevalecem sobre este resumo.
 
 - **O enxame de Dyson** (se adotado): é a "armação" da técnica em escala de estrela, tudo virando estoque de energia.
 - **Migrar todos para máquinas**, como o Diretor oferece, pode ser lido de duas maneiras que o jogador percebe por conta própria, sem ninguém dizer: como fugir da morte própria em vez de vencê-la, ou como esquecer o que se é sem notar.
@@ -184,7 +184,7 @@ A **espinha em atos ainda não está escrita** (falta: o que dá a partida ao pr
 | **A hospitalidade violada** (Game of Thrones): a traição mais grave é atacar quem foi recebido em paz | O mecanismo de hospitalidade (Kant, seção 6.3) vira um momento do enredo. Uma reunião de paz, talvez o tratado da Iolanda, é traída, e quem traiu paga por isso o resto do jogo | Liga com a Iolanda |
 | **A honra pode matar** (Game of Thrones): quem nunca mente perde num mundo que mente | O contrato "Age assim" da Iolanda ("nunca mente") pode custar a vida dela, e o jogador decide se tenta salvá-la mentindo no lugar dela | O "Age assim" com peso |
 | **Ninguém está a salvo, mas cada morte é consequência e não susto** (Game of Thrones) | Tripulantes podem morrer no meio da história, não só no final, e sempre por uma escolha anterior. Sem morte aleatória | A missão final com perdas |
-| **Informação é poder** (Game of Thrones: espiões, informantes) | Os nêmesis poupados que viram informantes e a rede sem centro da Vela | O sistema nêmesis |
+| **Informação é poder** (Game of Thrones: espiões, informantes) | Os nêmesis poupados que viram informantes e a rede sem centro da Iara | O sistema nêmesis |
 | **Sucessão** (Game of Thrones): quando quem manda cai, todos disputam o lugar | Se o Velasco cair, os capitães brigam pelo posto, e você pode apoiar um deles | As promoções do nêmesis (seção 8) |
 
 **Não copiar:** gigantes, muralhas como símbolo central, nomes de casas, tronos, dragões, frases conhecidas, cenas específicas (a traição na reunião de paz é um mecanismo, não a cena da obra) e a trama de extermínio do final de Attack on Titan. **Sem alegoria étnica:** a fronteira em Deriva é humano, androide e IA, nunca etnia. **Lição dos dois finais, que dividiram o público:** o fim precisa crescer do que foi plantado e das escolhas do jogador.
@@ -291,8 +291,8 @@ As durações são estimativas de ritmo [proposta], para ajustar depois de testa
 - Em Confiança 6, libera a **missão de lealdade**. Completá-la torna o tripulante **Leal** (bônus em combate e assaltos, sobrevive mais fácil no final).
 - **Romance: a confiança abre a conversa, não garante o sim.** Na demo, a conversa da noite com a Rosa abre com confiança 8 e hoje sempre leva ao romance. A regra nova (lente de Srinivasan) é que **a pessoa decide pelo que ela quer** e pode recusar mesmo com confiança alta, sem que isso pareça erro do jogador nem punição. A regra vale para **todos os romances** e para todas as relações (seção 6.3). Um romance por vez. O limite continua: até o corte de cena, nunca explícito.
 - **Quando a Rosa recusa** (decisão do usuário, 2026-12-18): **antes da missão de lealdade, é "ainda não"**, por um motivo dela (não quer misturar as coisas enquanto o contrato da irmã não está quitado), e a conversa pode voltar depois. **Depois da missão, ela decide pelo que valoriza** ("Age assim": como você tratou um "não" antes, se foi cruel sem necessidade), não pela confiança. **Recusar nunca baixa a confiança; insistir baixa**, porque respeitar um "não" é algo que ela aprova. A demo já tem o caminho de amizade (`rAmizade`) para quem fica como amigo.
-- **Têm romance: só mulheres humanas, sem a Irmã Dalva** (decisão do usuário, 2026-12-19, que **substitui** a de 2026-12-18 com ECO e Ferro e a regra "só humanos" do mesmo dia): **Rosa**, **Vela** e **Clara**. Cada uma ama pela própria lente: a Rosa decide o que quer e recusa sem dever afeto; a Vela deseja sem possuir; a Clara ama sabendo que não está na mão dela guardar ninguém (e, como entra no ato 2 ou 3, esse romance começa tarde). ECO, Ferro, Lume e os outros androides e IAs **não têm romance** (a amizade e o cuidado com eles seguem). O espelho no romance vem das reações da Rosa e da Vela ao seu corpo (% orgânico) e ao que você faz com androides. Também não há romance com os homens (Tomás, Bento, Hino) nem com a Irmã Dalva.
-- **As três seguem a lente de Srinivasan** (decisão do usuário, 2026-12-19): ela governa **como** o romance acontece, e a filosofia de cada uma continua explicando **por que** diz sim ou não. Vale para Rosa, Vela e Clara:
+- **Têm romance: só mulheres humanas, sem a Irmã Dalva** (decisão do usuário, 2026-12-19, que **substitui** a de 2026-12-18 com ECO e Ferro e a regra "só humanos" do mesmo dia): **Rosa**, **Iara** e **Clara**. Cada uma ama pela própria lente: a Rosa decide o que quer e recusa sem dever afeto; a Iara deseja sem possuir; a Clara ama sabendo que não está na mão dela guardar ninguém (e, como entra no ato 2 ou 3, esse romance começa tarde). ECO, Ferro, Lume e os outros androides e IAs **não têm romance** (a amizade e o cuidado com eles seguem). O espelho no romance vem das reações da Rosa e da Iara ao seu corpo (% orgânico) e ao que você faz com androides. Também não há romance com os homens (Tomás, Bento, Hino) nem com a Irmã Dalva.
+- **As três seguem a lente de Srinivasan** (decisão do usuário, 2026-12-19): ela governa **como** o romance acontece, e a filosofia de cada uma continua explicando **por que** diz sim ou não. Vale para Rosa, Iara e Clara:
   - A confiança abre a conversa e não garante o sim.
   - Ninguém deve desejo, nem por favor recebido: cumprir a missão de lealdade não compra o romance.
   - Recusar não baixa a confiança; insistir baixa.
@@ -302,7 +302,7 @@ As durações são estimativas de ritmo [proposta], para ajustar depois de testa
 | Quem | Diz "ainda não" quando | Depois decide por |
 |---|---|---|
 | Rosa | O contrato da irmã não está quitado | Como você tratou um "não" antes |
-| Vela | Você tenta prendê-la: pede que fique ou decide por ela | Se você a deixou ir quando ela quis |
+| Iara | Você tenta prendê-la: pede que fique ou decide por ela | Se você a deixou ir quando ela quis |
 | Clara | É você quem manda no plano que pode custar a vida dela | Se você tratou alguém só como peça |
 
 - **Como o "ainda não" da Clara acaba** (decisão do usuário, 2026-12-19): o Caio é o capitão o jogo inteiro, então ele termina quando você deixa **a Clara escolher o próprio papel no Último Corredor**, mesmo que seja o mais perigoso. Só então a conversa abre, na véspera da missão, e ela decide.
@@ -311,7 +311,7 @@ As durações são estimativas de ritmo [proposta], para ajustar depois de testa
 
 As três são adultas, entre **20 e 30 anos**, a faixa do Caio. Elas se diferenciam na escrita e em **como o romance é jogado**.
 
-| | Rosa | Vela | Clara |
+| | Rosa | Iara | Clara |
 |---|---|---|---|
 | Que amor é | De parceria: "comigo, de igual para igual" | De encontro: "hoje, sem promessa" | De confiança: "eu coloco isto nas suas mãos" |
 | Jeito | Sarcástica, direta, esquenta rápido | Leve, brincalhona, escorregadia | Contida, formal, fala pouco |
@@ -323,7 +323,7 @@ As três são adultas, entre **20 e 30 anos**, a faixa do Caio. Elas se diferenc
 
 A voz de cada uma (falas de exemplo):
 - **Rosa:** "Eu gosto de você. Não fica convencido, eu também gosto deste painel, e olha o que eu falo pra ele."
-- **Vela:** "Não me espera. Se eu vier, é porque eu quis vir."
+- **Iara:** "Não me espera. Se eu vier, é porque eu quis vir."
 - **Clara:** "Não posso prometer o que não está na minha mão. Esta noite está."
 
 **Regra de escrita:** se uma fala ou uma cena servir para duas delas, está errada e precisa ser reescrita.
@@ -333,7 +333,7 @@ A voz de cada uma (falas de exemplo):
 | Quem | Quando convida | Como convida | O que a fuga significa |
 |---|---|---|---|
 | Rosa | Quando a irmã fica livre | "A gente pega a nave e some. Nós três. Você vem?" | Começar uma vida |
-| Vela | No meio de um golpe, sem aviso | "Agora. Sem mala. Vem?" | Nunca parar |
+| Iara | No meio de um golpe, sem aviso | "Agora. Sem mala. Vem?" | Nunca parar |
 | Clara | Na véspera do Último Corredor | Mostra uma rota desenhada com dois lugares: "É o único plano que eu não recomendo." | Salvar o que dá para salvar |
 
 - **Aceitar passa o jogo para o Ferro** [decisão do usuário em 2026-12-19, que **substitui** a de o jogo acabar ali]: o Caio vai embora e a história fica com quem foi deixado. Sem o capitão, o Ferro tem de responder à própria pergunta ("posso ser outra coisa além do que fui feito para ser?").
@@ -355,11 +355,11 @@ Recusar mantém os cinco finais abertos, e cada uma recebe o "não" do seu jeito
 | Quem | O que ela diz | O que ela faz | O jeito errado de recusar |
 |---|---|---|---|
 | Rosa | "Tá. Eu fico. Só não me pede pra achar bonito hoje." | Manda a irmã para um lugar seguro e volta para a nave, com uma raiva que é justa | "Depois de tudo que a gente fez, fica por mim" (cobrar afeto) |
-| Vela | "Eu sabia." | Vai embora sozinha e reaparece na véspera do Último Corredor | "Não vou. Fica você" (prendê-la) |
+| Iara | "Eu sabia." | Vai embora sozinha e reaparece na véspera do Último Corredor | "Não vou. Fica você" (prendê-la) |
 | Clara | "Era a resposta certa. Eu queria que fosse a errada." | Apaga os dois lugares da rota e a usa para tirar outras pessoas | "Depois a gente vai" (prometer o que não está na sua mão) |
 
-- **Recusar do jeito errado** (a exceção à regra de que recusar não baixa a confiança): com a Rosa e a Clara, a confiança cai 1; a **Vela não volta**, e como é uma das cinco, **a Convivência se fecha**.
-- **Sem surpresa:** a tripulação mostra bem antes que pedir para a Vela ficar é o que a afasta.
+- **Recusar do jeito errado** (a exceção à regra de que recusar não baixa a confiança): com a Rosa e a Clara, a confiança cai 1; a **Iara não volta**, e como é uma das cinco, **a Convivência se fecha**.
+- **Sem surpresa:** a tripulação mostra bem antes que pedir para a Iara ficar é o que a afasta.
 - **A vida que não aconteceu:** no epílogo, mesmo na Convivência, cada uma a menciona uma única vez.
 
 - **Diálogos com 3 respostas** em geral (empática, pragmática, provocadora), sem certo/errado óbvio, e uma **4ª resposta rara** que dissolve a pergunta, só nas perguntas grandes (seção 6.2, "Conversa").
@@ -409,7 +409,7 @@ Cada filosofia ou movimento vive num **personagem**: a **missão de lealdade (ou
 | Platão, Plotino, Proclo e Damáscio (fases tardias) | **Ferro** (androide, ex-segurança da Vigília; já existe; absorve Constância e, em 2026-12-19, o **Lume**) | Encarar o nêmesis que o construiu, que guarda as peças que **prolongariam a vida útil** dele: buscar as peças ou aceitar o fim; aprender o que depende dele. Ele despertou sozinho e desertou; mantém a **escola clandestina** onde androides aprendem a dizer "eu". **O arco segue o caminho do próprio Heidegger:** começa em encarar a morte (fase inicial, o relógio de vida útil) e termina em **habitar** (fase tardia): a nave e a escola viram casa dele | **Corpo:** relógio de vida útil. **Combate:** estamina e aparar. **Assalto:** "visão do alto" no resultado. **Androides:** despertar e chamamento (falar com um androide como alguém aumenta a chance de ele despertar; com o Ubuntu, desperta mais fácil quando a tripulação o trata como um dos seus) | Encara o fim sem fugir e sem pressa; separa o que depende dele do que não depende; desconfia de quem trata tudo e todos como estoque (ele já foi estoque) e de toda hierarquia que não explica o próprio topo; pergunta se o "eu" está no corpo; fala com todo androide como alguém livre, inclusive inimigo. **Nunca** finge que vai durar para sempre, nem reclama do que não pode mudar, nem diz a alguém "você é só programa" | O medo do fim: agarra a vida a qualquer custo e pega as peças mesmo que outro pague por isso |
 | Whitehead e Stirner | **ECO** (IA da nave; já existe; absorve Zahra; **não ocupa vaga no assalto**: cuida do hack e das câmeras de longe) | Conseguir um corpo androide, ou decidir que não precisa; guarda **o arquivo da Cisão**, o que todos esqueceram | **Mundo que lembra:** registros coletáveis, consequências que voltam. **Assalto:** disfarce-espelho (cada guarda vê o que espera ver) | Lembra tudo e devolve na hora certa; vê cada instante como novo, então ninguém está preso ao que foi. **Nunca** apaga um registro | Volta a ser quem votou "sim": nada acima dela, só ela conta. Decide sozinha o que os outros podem saber, ou expõe um segredo para ganhar |
 | Marx, Fanon e Husserl (tardios) | **Tomás Andrade** (humano, engenheiro do sindicato; absorve Graça Lima) | Salvar a estação natal de um despejo; a greve das minas contra a troca de mineiros por androides. Arco: começa com medo dos androides e aprende a separar a máquina de quem é dono dela | **Laços:** cuidar (reviver colegas, consertar androides e a nave). **Assalto:** a partilha (quem trabalhou e quem lucra). **Androides:** verificação por empatia e hack como apropriação (o androide hackeado pode ser usado ou libertado, e lembra) | Conserta antes de jogar fora; cuida de quem caiu, até de inimigo; pergunta sempre quem fez o trabalho e quem ficou com o lucro. parte da experiência de quem está na frente, não da ficha; vê no "quem é gente" uma divisão feita por quem manda. Medroso, mas **nunca** abandona ninguém | Foge: o medo vence e, uma vez, ele abandona alguém |
-| Deleuze, Espinosa e Nietzsche (tardios) | **Vela** (humana, contrabandista nômade, nova; absorve Benedita) | A rede sem centro que vende os golpes; foi expulsa de uma guilda por dizer que o universo não tem propósito | **Laços:** ânimo como potência. **Voltar:** cada nova tentativa muda | Afirma o que aconteceu, sem ressentimento; julga tudo pelo que aumenta ou diminui a força de agir, não por "bem e mal"; não tem chefe nem centro. **Nunca** repete o mesmo plano | Some com o golpe: vende o plano para quem paga mais |
+| Deleuze, Espinosa e Nietzsche (tardios) | **Iara** (humana, contrabandista nômade, nova; absorve Benedita; chamada Vela até 2026-12-19) | A rede sem centro que vende os golpes; foi expulsa de uma guilda por dizer que o universo não tem propósito | **Laços:** ânimo como potência. **Voltar:** cada nova tentativa muda | Afirma o que aconteceu, sem ressentimento; julga tudo pelo que aumenta ou diminui a força de agir, não por "bem e mal"; não tem chefe nem centro. **Nunca** repete o mesmo plano | Some com o golpe: vende o plano para quem paga mais |
 | Tomás de Aquino, Ibn Arabi e Shankara | **Irmã Dalva** (humana, médica e capelã da Vagalume; ex-perita da verificação da Vigília; era coadjuvante e entrou na tripulação em 2026-12-19, absorvendo o **Doutor Cassiano**) | Capelã que estudou três tradições; desertou da Vigília e mantém santuários nas estações, entre as colônias em revolta | **Voltar:** a enfermaria da Vagalume e os santuários são os pontos seguros. **Laços:** você vira o que repete, e ela nota | Acha que razão e fé não brigam; vê o mesmo "eu" em todos, humano ou androide, e se vê nos outros; cura quem chegar. **Nunca** nega cura, nem a inimigo | Julga: nega cura a quem ela acha culpado, como um agente da Vigília ferido |
 
 **Podem entrar depois** (até 3; cada entrada tem um arco e depende das suas escolhas)
@@ -426,14 +426,14 @@ Cada filosofia ou movimento vive num **personagem**: a **missão de lealdade (ou
 | **Tomás** | Quem decide quem é gente? | **Ferro** | Conversa com as ferramentas |
 | **Rosa** | O que eu devo a quem? | **Dalva**, que cura até quem prendeu gente como a irmã dela | Xinga o painel da nave |
 | **Irmã Dalva** | Quem merece cura? Todo mundo? | **Rosa** | Receita chá para tudo |
-| **Vela** | Isso me deixa mais forte ou mais fraco? | **Bento** | Nunca senta no mesmo lugar |
-| **Bento** | E se não for preciso agir? | **Vela** | Dá nome às plantas |
+| **Iara** | Isso me deixa mais forte ou mais fraco? | **Bento** | Nunca senta no mesmo lugar |
+| **Bento** | E se não for preciso agir? | **Iara** | Dá nome às plantas |
 | **ECO** | Quem eu fui ainda sou? | **A Prima**, que disse "não" quando ela disse "sim" | Informa a hora exata de tudo |
-| **Clara** | O que está mesmo na minha mão? | **Vela**, que improvisa | Desenha o plano em qualquer superfície |
+| **Clara** | O que está mesmo na minha mão? | **Iara**, que improvisa | Desenha o plano em qualquer superfície |
 | **Hino** | O que vem quando a ordem cai? | **Velasco**, que acha que ela nunca cai | Dá boa-noite no rádio mesmo sem ouvinte |
 
 - As brigas em pares viram falas na nave e cenas em que o jogador toma partido. A mais forte é **Rosa contra Dalva**: um dia a Dalva cuida de um agente da Vigília ferido, a Rosa quer deixá-lo morrer, e você decide.
-- **Distribuição das lentes (2026-12-19), toda escolhida pelo usuário:** Ferro, Rosa, Tomás, Vela, Bento, ECO, Dalva, **Clara** (estoicos, Kant, Edith Stein), **Hino** (Heidegger, Schürmann) e **Velasco** (só Hegel; o Proclo fica com o Ferro, e a herança de poderes por posto continua como mecânica). **Sugestão do Claude, a confirmar:** o Nietzsche na Vela **e** na Íris (espelho rival). O Kant da Clara (ninguém é só meio) divide a fonte com a Iolanda (promessas e paz).
+- **Distribuição das lentes (2026-12-19), toda escolhida pelo usuário:** Ferro, Rosa, Tomás, Iara, Bento, ECO, Dalva, **Clara** (estoicos, Kant, Edith Stein), **Hino** (Heidegger, Schürmann) e **Velasco** (só Hegel; o Proclo fica com o Ferro, e a herança de poderes por posto continua como mecânica). **Sugestão do Claude, a confirmar:** o Nietzsche na Iara **e** na Íris (espelho rival). O Kant da Clara (ninguém é só meio) divide a fonte com a Iolanda (promessas e paz).
 - **As mecânicas não mudam:** o relógio de vida, o nome e o habitar do Ferro, o despertar, o chamar o androide e o cuidar continuam. Menções antigas no GDD como "(Heidegger, Ferro)", "(Fichte, Ferro)" ou "(Husserl, Dalva)" indicam a origem da mecânica; para quem defende qual lente, vale esta tabela e as de cima (a verificação por empatia passou para o Tomás). Fichte, Ubuntu e as filósofas do cuidado deixam de ser rótulo de personagem.
 - **Fontes a conferir:** Stirner quase não tem fase tardia (o livro central é *O Único e sua Propriedade*, 1844); Shankara (Advaita, c. séc. VIII) tem cronologia incerta. Sínteses de memória.
 
@@ -461,7 +461,7 @@ Cada filosofia ou movimento vive num **personagem**: a **missão de lealdade (ou
 | (candidata) | Ubuntu | Lume (decidido em 2026-12-19, ao revisar a regra de nomes: o Tomás tem nome português, então o Ubuntu fica no Lume, onde já estava; na 2ª fusão foi com o Lume para o Ferro) |
 | Ninguém (candidato) | Nagarjuna | Bento |
 | Augusto (candidato) | Schopenhauer tardio | Silêncio → Bento (2ª fusão) |
-| Benedita | Spinoza | Vela |
+| Benedita | Spinoza | Iara |
 | Doutora Marta Vieira (candidata) | Husserl tardio | Doutor Cassiano → Irmã Dalva (2ª fusão) |
 | o Diretor (lente de Hegel) | Hegel | Arconte Velasco; o papel de Diretor passa ao Crasso (confirmado) |
 | Irmã Dalva, Celeste, Hino, Embaixadora Iolanda | Aquino, taoísmo tardio, Hölderlin, Kant tardio | coadjuvantes |
@@ -470,7 +470,7 @@ Cada filosofia ou movimento vive num **personagem**: a **missão de lealdade (ou
 | (novo, 2026-12-19) | Damáscio tardio | Clara (a dúvida sobre o topo do próprio plano); Velasco e o Crasso levam a falha do topo da hierarquia |
 | **Lume** (2ª fusão, 2026-12-19) | Abhinavagupta, Fichte tardio, Ubuntu | **Ferro** (o despertar, o chamamento e a escola). O avesso do Lume (desprezar quem não despertou) saiu; fica o do Ferro |
 | **Doutor Cassiano** (2ª fusão) | Fanon tardio, Husserl tardio | **Irmã Dalva** (dois médicos; a verificação por empatia, o hack e a revolta das colônias passam para ela) |
-| **Silêncio** (2ª fusão) | Eckhart, Schopenhauer tardio | **Bento** (a música, a renúncia e a compaixão). A IA Livre na tripulação some: a facção fala pela Prima ou por um contato da Vela. O avesso da Silêncio (desligar tudo) saiu; fica o do Bento |
+| **Silêncio** (2ª fusão) | Eckhart, Schopenhauer tardio | **Bento** (a música, a renúncia e a compaixão). A IA Livre na tripulação some: a facção fala pela Prima ou por um contato da Iara. O avesso da Silêncio (desligar tudo) saiu; fica o do Bento |
 
 ### 6.2 Sistemas do jogo: todas as mecânicas, unificadas [decisão do usuário em 2026-12-18: todas entram no jogo]
 
@@ -480,7 +480,7 @@ O usuário decidiu que **todas as mecânicas propostas até aqui entram no jogo*
 - ○ **Santuários** (Aquino, Irmã Dalva): pontos seguros nas missões e estações; cura e salvamento; os inimigos comuns voltam.
 - ○ **Nada se desfaz** (Nietzsche, Íris): morrer leva ao último santuário, mas tudo o que você escolheu continua valendo.
 - **Morrer não tira saque nem créditos** (decisão do usuário, 2026-12-18, coerente com "sem morte com custo"): o custo vem do mundo (o nêmesis que te venceu é promovido, o medidor da Vigília sobe, as escolhas ficam).
-- ○ **A volta é diferente** (Deleuze, Vela): a tentativa seguinte muda (guardas trocam de posto, o nêmesis lembra, uma rota nova abre).
+- ○ **A volta é diferente** (Deleuze, Iara): a tentativa seguinte muda (guardas trocam de posto, o nêmesis lembra, uma rota nova abre).
 - ○ **A rival que volta** (Íris): aparece em qualquer missão e, a cada derrota, volta diferente, nunca com rancor.
 
 **2. Soltar (renúncia e compaixão)**: antes eram duas mecânicas parecidas; agora são as duas faces de abrir mão.
@@ -490,7 +490,7 @@ O usuário decidiu que **todas as mecânicas propostas até aqui entram no jogo*
 
 **3. Laços (confiança, ânimo, cuidado e romance)**: a confiança é a única medida; o ânimo é calculado a partir dela.
 - ✅ **Confiança 0–10** por tripulante, lealdade em 6.
-- ○ **Ânimo como potência** (Spinoza e Deleuze, Vela): o ânimo da equipe na missão é a média da confiança de quem foi, mais o que aconteceu há pouco (vitória, perda, partilha justa, a música do Bento). Ânimo alto aumenta cadência e recarga; baixo diminui.
+- ○ **Ânimo como potência** (Spinoza e Deleuze, Iara): o ânimo da equipe na missão é a média da confiança de quem foi, mais o que aconteceu há pouco (vitória, perda, partilha justa, a música do Bento). Ânimo alto aumenta cadência e recarga; baixo diminui.
 - ◐ **Romance que a pessoa decide** (Srinivasan, Rosa; universal, seção 6.3): a confiança abre a conversa e a pessoa pode recusar; com a Rosa, "ainda não" antes da lealdade e decisão pelo que ela valoriza depois (seção 6). Hoje a demo sempre libera com 8.
 - ○ **Cuidar** (feministas, Tomás): reviver colega caído ficando perto, consertar androides e a nave.
 - ○ **Música** (Schopenhauer, Bento): tocar na nave antes de partir levanta o ânimo.
@@ -609,7 +609,7 @@ Alguns mecanismos nasceram de um personagem, mas valem para **todo mundo**. O us
 | **Bem comum** (Tomás de Aquino) | Critério para julgar facções e acordos: quem ganha com isso? | Facções, negociação |
 | **Controle por dívida e acesso** (Deleuze tardio, *Post-scriptum sobre as sociedades de controle*, 1990) | "Não está mais preso, está endividado": a Vigília controla por dívida e códigos de acesso, não por muros. A dívida vale para todos (a Vagalume, a irmã da Rosa, os implantes) | A Vigília, Corpo, Assalto |
 | **A força da multidão** (Espinosa tardio, *Tratado Político*) | Facções e estações são mais fortes quanto mais gente age junto | Facções, greve, rádio do Hino |
-| **O homem livre não pensa na morte** (Espinosa, *Ética* IV) | Tensão de propósito com o Ferro, que pensa nela o tempo todo; a Vela reage a isso | Laços, conversas |
+| **O homem livre não pensa na morte** (Espinosa, *Ética* IV) | Tensão de propósito com o Ferro, que pensa nela o tempo todo; a Iara reage a isso | Laços, conversas |
 | **Princípio da publicidade** (Kant tardio, *À paz perpétua*) | Um plano que não pode ser tornado público é injusto; expor o plano de uma facção ou do Crasso (pelo rádio do Hino) o enfraquece | A Vigília, hiperstição, rádio |
 | **Dizer sim e não à técnica** (Heidegger tardio, *Serenidade*, 1959) | Usar o implante sem depender dele: todo implante pode ser desligado, com custo e ganho | Corpo |
 | **Tratar como estoque** (Heidegger tardio, *A questão da técnica*, 1953) | Etiqueta do motor de reações para quem trata gente e coisas só como recurso | Motor de reações |
@@ -635,7 +635,7 @@ Alguns mecanismos nasceram de um personagem, mas valem para **todo mundo**. O us
 **Ficam restritos** (perdem a força se aparecerem sempre):
 - **A 4ª resposta** (Nagarjuna): rara, só nas perguntas grandes.
 - **As previsões do Crasso:** poucas, para assustar quando acertam.
-- **As cenas de romance:** a regra é universal, mas as cenas são de poucos personagens, **só mulheres humanas** (Rosa, Vela e Clara).
+- **As cenas de romance:** a regra é universal, mas as cenas são de poucos personagens, **só mulheres humanas** (Rosa, Iara e Clara).
 - **Os santuários:** lugares escolhidos, não espalhados.
 
 **No código:** os dois primeiros ("a pessoa decide" e "Age assim") viram **dados**: etiquetas nas ações e uma tabela de reações por personagem, no lugar das reações escritas à mão de hoje (`ECO_CORPO`, `ROSA_CORPO`, `NOS_F.espelho`). Personagem novo passa a ser uma linha de dados. Construir logo depois de quebrar `demo.html` em arquivos.
@@ -650,7 +650,7 @@ Alguns mecanismos nasceram de um personagem, mas valem para **todo mundo**. O us
 | **Rosa** | Rápido não é perto: as conversas importantes com ela são **só em pessoa**, nunca pelo rádio; a coisa que a reúne pode ser algo da irmã, como uma carta |
 | **Tomás** | Coisas que reúnem: conserta em vez de comprar; a mesa da nave pode ser obra dele |
 | **Bento** | Esperar e pensar que medita, e esperar sem esperar nada (a palavra de Heidegger para serenidade, *Gelassenheit*, vem de Eckhart, outra lente dele); a horta é o jeito dele de habitar |
-| **Vela** | Contraponto: nômade, não habita nem guarda coisas; o arco dela termina achando casa ou seguindo |
+| **Iara** | Contraponto: nômade, não habita nem guarda coisas; o arco dela termina achando casa ou seguindo |
 | **Irmã Dalva** | Pensar que medita: a verificação por empatia é o oposto do teste por números |
 | **Clara** | Pensar que calcula: o avesso dela (impor o plano) é o cálculo em excesso; o arco ensina a parar e perceber |
 | **Hino** | O rádio diz os **nomes** dos mortos, não os números |
@@ -684,7 +684,7 @@ Alguns mecanismos nasceram de um personagem, mas valem para **todo mundo**. O us
 | **Torna-te quem tu és** (*Ecce Homo*) | Os arcos e o Caio sem lente fixa: você se torna quem é pelas escolhas | Arcos, o Caio |
 | **O que não me mata me fortalece** (*Crepúsculo dos Ídolos*) | Quem sobrevive a um quase-fim ou à irrupção do próprio avesso ganha um traço; funde com a **virada** do Hino (quem sobra de pé fica mais forte) | Missão final, Hino |
 
-- **Personagens:** Íris (já: volta sempre e ama cada derrota); Vela (o Nietzsche lido por Deleuze: afirmar); Rosa (raiva justa que age contra ressentimento que só reage); Ferro (amor fati lido junto de Heidegger); Crasso (o niilismo, em que nada vale nada).
+- **Personagens:** Íris (já: volta sempre e ama cada derrota); Iara (o Nietzsche lido por Deleuze: afirmar); Rosa (raiva justa que age contra ressentimento que só reage); Ferro (amor fati lido junto de Heidegger); Crasso (o niilismo, em que nada vale nada).
 - **Finais:** **"Faria tudo de novo?"** nos créditos; na Ascensão o ruim ganha a imagem do **"último homem"** (conforto sem desejo, ninguém quer nada); a Convivência e a Herança **criam valores novos** em vez de herdar os da Vigília.
 - **Cuidados:** *A Vontade de Poder* é compilação póstuma montada pela irmã e **não** é citada como livro dele; a apropriação nazista e o "super-homem" racial ficam **fora**; o próprio Nietzsche rejeitava o antissemitismo; "Além do bem e do mal" não é "vale tudo", e o jogo não o lê assim. **Sobreposições resolvidas:** "nada se desfaz" (Voltar) e o eterno retorno são a mesma face: a pergunta "faria de novo?" é a tela dessa face.
 
@@ -714,7 +714,7 @@ Alguns mecanismos nasceram de um personagem, mas valem para **todo mundo**. O us
 | # | Final | O ruim | O bom |
 |---|---|---|---|
 | 1 (pior) | **Ascensão** (o Crasso vence; a Vigília chega ao tipo II e todos migram) | A humanidade orgânica acaba; ninguém sabe se quem migrou ainda é "alguém"; a Vigília fica sem rival | Quem migrou não sente mais fome nem dor e está em paz; é o final que melhor sobrevive ao Sol; se você cuidou da tripulação, alguém que você amou continua com você, à sua maneira |
-| 2 | **Trono** (você derruba o Crasso e fica com o que era dele; decisão do usuário em 2026-12-19, estrutura inspirada no fim de Duna) | Para segurar o enxame e as facções você precisa **prever e controlar todos**: vira o que combatia, com o modelo que prevê pessoas na mão. A tripulação reage pelo Avesso de cada um (a Rosa vai embora, a Vela some com a rede, o Ferro fica sem saber se por lealdade ou por medo) | Ninguém é forçado a migrar, o Sol não é tomado de uma vez e a espécie sobrevive; você usa o poder para **espalhar a humanidade em mil centros**, para que nenhum modelo, nem o seu, consiga prever todos de novo |
+| 2 | **Trono** (você derruba o Crasso e fica com o que era dele; decisão do usuário em 2026-12-19, estrutura inspirada no fim de Duna) | Para segurar o enxame e as facções você precisa **prever e controlar todos**: vira o que combatia, com o modelo que prevê pessoas na mão. A tripulação reage pelo Avesso de cada um (a Rosa vai embora, a Iara some com a rede, o Ferro fica sem saber se por lealdade ou por medo) | Ninguém é forçado a migrar, o Sol não é tomado de uma vez e a espécie sobrevive; você usa o poder para **espalhar a humanidade em mil centros**, para que nenhum modelo, nem o seu, consiga prever todos de novo |
 | 3 | **Apagão** (você segura o enxame) | Fome e frio nas estações; planetas definham; para uma parte das pessoas, você é a causa disso | A Vigília cai; ninguém é dono da energia; as estrelas voltam ao céu; a civilização fica menor, mas livre |
 | 4 | **Herança** (os androides continuam) | A humanidade orgânica se apaga aos poucos, sem violência, numa última geração | Os androides são livres, contam as histórias humanas e cuidam dos últimos humanos como pais de quem se orgulham |
 | 5 (melhor) | **Convivência** (a humanidade muda e continua; o mais difícil) | **Quem escolheu migrar foi embora para sempre:** famílias divididas, e nos mil anos os migrados estão "do outro lado", sem contato (a pessoa decide, e você não pôde impedir). **Só se abre com a clareira** (abaixo). **E uma escolha sua no fim:** libertar a Prima, a primeira IA (com risco), ou mantê-la presa, e então a convivência fica construída sobre alguém que ninguém libertou | Luz para todos (o enxame dividido); a tripulação em casa; gente de todos os tipos junto; partir, no futuro distante, é decidido em conjunto |
@@ -750,7 +750,7 @@ Todos os finais são **belos e trágicos**: o pior é mais trágico do que belo,
 **Para a Convivência, todas:**
 1. Vencer o Crasso.
 2. Praticar os seis cuidados ao longo do jogo: dar nomes, poupar quem pede, cuidar da nave como casa e saber esperar (pelo menos três vezes cada); deixar um núcleo no cofre e **recusar um implante oferecido** (ao menos uma vez cada).
-3. Cumprir a missão de lealdade dos cinco do ato 1 (Rosa, Ferro, Tomás, Vela e Irmã Dalva).
+3. Cumprir a missão de lealdade dos cinco do ato 1 (Rosa, Ferro, Tomás, Iara e Irmã Dalva).
 4. **Os cinco sobreviverem** à missão final.
 5. No último momento, soltar o enxame e esperar, sem saber se vai dar certo.
 
@@ -760,7 +760,7 @@ Todos os finais são **belos e trágicos**: o pior é mais trágico do que belo,
 **O Trono** [decisão do usuário em 2026-12-19]: é o **Caio virando o novo Crasso** (a proposta de Attack on Titan que tinha ficado de fora na seção 2.1 entra aqui, como final). Fica **acima da Ascensão** porque a humanidade orgânica continua, e **abaixo do Apagão** porque alguém continua dono de tudo, e esse alguém é você.
 - **Como se chega:** você vence o Crasso, mas fica com o enxame, a Vigília e o **modelo que prevê as pessoas** (o mesmo "???" que hoje adivinha a sua abordagem na demo) e decide usá-los para impedir a Ascensão. Caminho provável na combinação da seção 6.2: muitas inversões suas (ficar com tudo, desligar quem pede) com o Crasso derrotado.
 - **Do fim de Duna, só a estrutura:** a vitória que vira tragédia (ganhar é o começo do problema); ver as consequências e não conseguir desviar; o herói como perigo (Frank Herbert dizia que o livro era um aviso contra líderes carismáticos); o domínio longo usado para espalhar a humanidade, para que ninguém a controle de novo. **Não copiar:** especiaria, vermes, deserto, profecia mística, nomes de casas e povos, o "Caminho" e a guerra santa em nome do herói. **No Deriva a previsão é cálculo, não visão.**
-- **Por que combina:** o Crasso prevê você e o fim é tornar a humanidade **imprevisível** (a liberdade que nenhum sistema prevê, a lente da Prima); a rede sem centro é a da Vela; a sociedade de controle é a do Deleuze. É o espelho do Caio com o Crasso levado até o fim.
+- **Por que combina:** o Crasso prevê você e o fim é tornar a humanidade **imprevisível** (a liberdade que nenhum sistema prevê, a lente da Prima); a rede sem centro é a da Iara; a sociedade de controle é a do Deleuze. É o espelho do Caio com o Crasso levado até o fim.
 
 **Duas camadas de gradação**
 - **O final define o mundo** (a escada acima), pela combinação da seção 6.2, "Finais".
@@ -791,7 +791,7 @@ A frase "só um deus ainda pode nos salvar" (Heidegger, entrevista à *Der Spieg
 
   "Preparo completo" é tudo o que a escada de exigências pede. A **Ascensão** fica para quem não chega a esse momento vencendo: o Crasso vence.
 - **O que prepara a abertura** (não é sorte nem milagre de última hora): dar nomes, poupar quem pede, cuidar da nave como casa (habitar), saber esperar, saber deixar um núcleo no cofre e saber recusar um implante (quanto de cada: escada de exigências, acima). **Sem preparação o momento não vem**, a Convivência não se abre e o final cai nos outros caminhos. Se a regra da memória da Prima (candidata) for aprovada, ela entra como **parte** da preparação, não como a chave sozinha.
-- **Ninguém desempata:** Dalva diz que foi Deus; Vela, que foi acaso e o acaso basta; Bento não diz nada e volta para a horta; o Hino dá a notícia sem explicar. Como na pergunta sobre o androide, o jogo não responde.
+- **Ninguém desempata:** Dalva diz que foi Deus; Iara, que foi acaso e o acaso basta; Bento não diz nada e volta para a horta; o Hino dá a notícia sem explicar. Como na pergunta sobre o androide, o jogo não responde.
 - **A perda continua:** a clareira **não traz de volta quem migrou**. E a escolha de libertar ou manter a Prima presa (tabela acima) segue com o jogador.
 - **O círculo:** o jogo começa com uma sombra, em que o jogador **ganha** o controle, e termina com uma clareira, em que ele o **solta**.
 - **Cuidados:** do autor entra só o conceito, sem nome nem citação dentro do jogo (regra das ideologias odiosas, seção 1.4: a mesma entrevista trata do envolvimento dele com o nazismo); a cena não pode parecer quebra-cabeça escondido nem castigo; frase e sentido citados de memória, a conferir.
@@ -806,14 +806,14 @@ A frase "só um deus ainda pode nos salvar" (Heidegger, entrevista à *Der Spieg
 
 **O destino de cada companheiro em cada final** [aprovado pelo usuário em 2026-12-19]
 
-Supõe que todos sobreviveram ao Último Corredor; quem morreu, a lealdade de cada um e o romance com a Rosa ou a Vela mudam os detalhes.
+Supõe que todos sobreviveram ao Último Corredor; quem morreu, a lealdade de cada um e o romance com a Rosa ou a Iara mudam os detalhes.
 
 | | Ascensão | Trono | Apagão | Herança | Convivência |
 |---|---|---|---|---|---|
 | **Rosa** | Migra de mãos dadas com a irmã, e você não sabe se ainda é ela | Vai embora, e o painel da nave fica sem quem o xingue | Leva socorro entre estações escuras, e às vezes chega tarde | Pilota até envelhecer, e ensina a última rota a um androide | A irmã sai livre; ela segue pilotando, e algumas rotas acabam em casas vazias |
 | **Ferro** | Guarda estações vazias, contando os passos para ninguém | Fica, sem saber se por lealdade ou medo, e é o único que ainda chama você pelo nome | A vida dele encurta, e ele a gasta dando nome aos corredores | A escola dele vira cidade, onde já quase não nasce gente de carne | Acha casa, e sabe que tem pouco tempo para morar nela |
 | **Tomás** | O último a migrar: deixa as ferramentas arrumadas para quem não vem | O medo vence e ele foge, deixando a mesa que fez | Mantém a estação natal de pé, sem ter peça para tudo | Ensina androides a consertar; a última lição é conversar com a ferramenta | A estação dele está salva, com bancadas demais para quem ficou |
-| **Vela** | Some numa rota sem volta, livre até o fim | Some com a rede, salvando gente de você | Contrabandeia remédio e calor, e nunca é o bastante | Segue viagem, e cada porto tem menos gente | Liga as colônias sem centro, e continua sem casa |
+| **Iara** | Some numa rota sem volta, livre até o fim | Some com a rede, salvando gente de você | Contrabandeia remédio e calor, e nunca é o bastante | Segue viagem, e cada porto tem menos gente | Liga as colônias sem centro, e continua sem casa |
 | **Irmã Dalva** | Fica com quem recusou migrar, e o chá vai acabando | Nega cura a você, e ainda deixa uma xícara de chá na porta | Enfermaria cheia: onde falta remédio, sobra companhia | Cuida da última geração, um por um, até não haver quem cuidar | Cura até gente da Vigília, e há quem nunca a perdoe |
 | **ECO** | É absorvida no enxame; a última coisa que diz é a hora exata | Guarda para si o que sabe, e só responde a você com a hora | Protege o arquivo apagando partes de si para caber | Entrega o arquivo aos androides, porque já quase não há humano para ouvir | Abre o arquivo inteiro, com o próprio voto, e nem todos voltam a falar com ela |
 | **Clara** | Desenha nas paredes de corredores vazios planos que ninguém cumpre | Planeja para você, e anota num canto o nome de cada sacrificado | O racionamento dela salva quase todos | Ajuda a erguer cidades que outros vão habitar | Ajuda a montar a federação, e deixa no mapa um lugar para quem partiu |
@@ -822,13 +822,13 @@ Supõe que todos sobreviveram ao Último Corredor; quem morreu, a lealdade de ca
 
 - **A lógica:** na Convivência cada um responde à própria pergunta; no **Trono** cada um cai no próprio **Avesso** (é o custo de o Caio mandar em tudo); nos outros três o mundo decide as condições e cada um faz o que sabe.
 - **Quem pode ter entrado depois** (Clara, Bento, Hino) só tem a sua linha se estiver a bordo ou tiver sido salvo.
-- **A Ascensão diz que todos migram:** quem fica de fora (Ferro, que é androide; a Vela numa rota sem volta; a Dalva com os que recusam) é a exceção que encolhe, não um segundo povo. Ajustar ao escrever as cenas.
+- **A Ascensão diz que todos migram:** quem fica de fora (Ferro, que é androide; a Iara numa rota sem volta; a Dalva com os que recusam) é a exceção que encolhe, não um segundo povo. Ajustar ao escrever as cenas.
 
 **Com romance: o que muda para você** [aprovado pelo usuário em 2026-12-19]
 
-Um romance por vez. O romance **não muda o que cada uma faz** (tabela acima), só o que isso custa ou vale para o Caio: a Rosa não fica por gratidão e a Vela não vira posse de ninguém, então no Trono você perde as duas, com ou sem amor. A Clara é a única que fica, e paga por isso. A coluna dela só vale se ela estiver a bordo.
+Um romance por vez. O romance **não muda o que cada uma faz** (tabela acima), só o que isso custa ou vale para o Caio: a Rosa não fica por gratidão e a Iara não vira posse de ninguém, então no Trono você perde as duas, com ou sem amor. A Clara é a única que fica, e paga por isso. A coluna dela só vale se ela estiver a bordo.
 
-| Final | Rosa | Vela | Clara |
+| Final | Rosa | Iara | Clara |
 |---|---|---|---|
 | Ascensão | Pede que você vá junto. Depois, a voz dela volta, educada: não xinga mais o painel | Chama você uma vez e não espera resposta | O último plano dela tem o seu nome, e ninguém o cumpre |
 | Trono | Diz que ainda ama você, e vai mesmo assim | É a única que o seu modelo não consegue prever, e você nunca sabe onde ela está | Põe a si mesma entre os sacrifícios do plano, e quem assina é você |
@@ -966,7 +966,7 @@ Cada marco é **jogável** e cabe em poucas sessões de código.
 - **Tamanho do jogo:** quantos sistemas/estações? Quantas horas?
 - **Título:** "Deriva" é provisório.
 - **Mouse para mirar** ou só teclado (atira na direção em que anda)?
-- ~~Quantos tripulantes no total?~~ Decidido em 2026-12-19: núcleo de 5, até 3 que entram depois, teto de 8 a bordo, mais o Caio (seção 6.1). Romance **só com mulheres humanas**, sem a Irmã Dalva: Rosa, Vela e Clara (decisão de 2026-12-19).
+- ~~Quantos tripulantes no total?~~ Decidido em 2026-12-19: núcleo de 5, até 3 que entram depois, teto de 8 a bordo, mais o Caio (seção 6.1). Romance **só com mulheres humanas**, sem a Irmã Dalva: Rosa, Iara e Clara (decisão de 2026-12-19).
 - ~~**Morte do jogador**~~: resolvido pelo sistema "Voltar" (seção 6.2): volta ao último santuário, as escolhas ficam e a tentativa seguinte muda. Não perde saque (decidido em 2026-12-18).
 - ~~**Vilão final**~~: decidido em 2026-12-18, Crasso (ideia do usuário); um só vilão no topo, com outros abaixo defendendo respostas diferentes (seção 8).
 
