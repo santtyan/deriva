@@ -49,8 +49,19 @@ Referências escolhidas (só mecânica e tema, nunca nomes ou arte): **Detroit: 
 - **Candidatos, ainda sem o "sim":** nenhum gesto trancado (o passado muda o preço); uma cena e um conflito por final; o homem do romance dela como filho do parceiro do primeiro roubo (que agora é o Crasso: seria o filho dele); o que cada mãe passa ao filho.
 - **ECO no menu (aprovada):** quick win na demo, o menu com uma fala da ECO que muda conforme o que foi feito (o estado salvo já guarda escolhas em `S`).
 - **Voz da herdeira (aprovada):** testar na demo, antes de ela existir na tela. **Rever** os textos de mil e um bilhão de anos (6.4) com o gesto dela.
-- **Aliança com o Crasso (candidatos, sem o "sim"):** caminho dentro da Ascensão; oferta "você não deve mais nada" e o contador de ar; ato curto de três missões jogando o Crasso.
+- **Aliança com o Crasso (candidatos, sem o "sim"):** o caminho dentro da Ascensão foi **aprovado** (GDD 6.4); falta: oferta "você não deve mais nada" e o contador de ar; ato curto de três missões jogando o Crasso.
 - **Teste barato (proposta):** uma escolha na infância e um eco dela na nave, antes de construir qualquer era.
+
+## Esquecemos de algo? Revisão 7: depois das três eras (2026-12-19)
+- **Espinha da era 2** (atos, Prima, o que dá partida ao assalto): ainda sem o "sim"; as três eras dependem dela.
+- **Fora da era 3:** Prima (o que faz 20 anos depois de liberta ou presa), Velasco e Íris.
+- **Mãe do Caio e Guaraci:** sem lugar nas eras (ideia: a mãe cria a herdeira quando o Caio só ajuda de longe).
+- **Companheiros sem romance:** onde estão 20 anos depois.
+- **ECO no menu na Ascensão:** ela é absorvida no enxame (ideia: o menu passa a dizer só a hora).
+- **Crasso:** idade e como chega a Diretor.
+- **Missão da era 3:** o assalto central não foi definido.
+- **Textos de mil e um bilhão de anos (6.4):** rever com o gesto da herdeira.
+- **Teste:** nada das eras foi jogado.
 
 ## Esquecemos de algo? Revisão 6: nomes, Prima, Trono, prólogo e 2ª fusão (2026-12-19)
 
