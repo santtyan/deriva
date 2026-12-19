@@ -70,7 +70,7 @@ Sessão de 2026-12-18: do "Hello, World" à demo jogável.
 
 ## Resultados da sessão (2026-12-18 e 19, parte 6: enredo, escalas, finais e lentes tardias)
 
-- Peças do enredo de Attack on Titan e Game of Thrones (GDD 2.1); escalas de tempo da vida real (1.2); finais em escada com bom e ruim em todos (6.4); a ética de Schelling em todo o jogo (coluna "Fundo"); as lentes tardias de dez filósofos universalizadas (6.3) e na estrutura do final (6.4); Aristóteles na Irmã Dalva.
+- Peças do enredo de Attack on Titan e Game of Thrones (GDD 2.1); escalas de tempo da vida real (1.2); finais em escada com bom e ruim em todos (6.4); a ética de Schelling em todo o jogo (coluna "Fundo", renomeada "Avesso" em 2026-12-19); as lentes tardias de dez filósofos universalizadas (6.3) e na estrutura do final (6.4); Aristóteles na Irmã Dalva.
 - Tudo só em documentos; o código e o artefato seguem em `3c97f27`.
 
 ## Aprendizados do processo (enredo e finais)
@@ -78,7 +78,7 @@ Sessão de 2026-12-18: do "Hello, World" à demo jogável.
 - **Final sombrio demais assusta:** quando os quatro finais ficaram escuros, o usuário reagiu ("nenhum final bom?"). O tom do jogo é calor com fundo melancólico, e o GDD já pedia "dar saída". Conferir o tom antes de propor.
 - **Bom e ruim em todos, em escada** resolve "sem nota moral" e "dar saída" ao mesmo tempo: a escada mede o que acontece com as pessoas, não o jogador.
 - **Universalizar** é a pergunta mais produtiva para filosofia: um mecanismo de um personagem que vale para todos vira dado do motor de reações, não código novo.
-- **Exceção escrita não quebra o "age estritamente":** o fundo tem gatilho fixo e é igual para todos.
+- **Exceção escrita não quebra o "age estritamente":** o avesso (antes "fundo") tem gatilho fixo e é igual para todos.
 - **Autores com obra ou vida problemática** (Nick Land, Fichte, Heidegger, a escravidão em Aristóteles, a censura nas *Leis*): usar só a ideia que serve, registrar o que fica fora e, quando couber, dar o pior ao antagonista.
 
 ## Resultados da sessão (2026-12-18, parte 5: fusão do elenco e sistemas unificados)
@@ -164,3 +164,7 @@ Sessão de 2026-12-18: do "Hello, World" à demo jogável.
 - **Drone como ponto:** transformar o drone em `NV.pontos` simplificou o alvo do E, mas exigiu excluí-lo (`robo`) do bloqueio de movimento, do caminho das pessoas e do teste de "jogador dentro de móvel".
 - **Foto pega o instante:** o clarão de rendição apareceu como retângulo enorme na primeira foto; efeitos de um quadro precisam ser pequenos e curtos ou a cena de foto precisa limpá-los (`M.fx.length = 0`).
 - **Ainda não testado por humano:** o equilíbrio do guarda (hp 14) e se a carência de 1 s basta no dedo.
+
+## Aprendizado (2026-12-19): não juntar símbolo e personagem
+- **Uma palavra para duas coisas confunde:** "Fundo" era a primeira IA e também a coluna do lado escuro de cada personagem. O usuário duvidou da ligação ("o Fundo é o lado reprimido de todos"), e ela era só metáfora, sem enredo, e ainda contradizia a proposta da IA com vontade própria. Separado: a IA virou **Prima**, a coluna virou **Avesso**. Ao propor uma ligação simbólica, dizer o que ela faz na história; se não faz nada, não ligar.
+- **Fase do filósofo:** o "fundo" como lado escuro da vontade vem sobretudo de 1809 (*Investigações sobre a essência da liberdade humana*), não da fase tardia; a fase tardia (Berlim) ficou com a Prima (a liberdade que nenhum sistema prevê). Conferir nas obras.
